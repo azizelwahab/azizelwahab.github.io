@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Aziz El Wahab, backend developer</title>
-<meta name="description" content="Aziz El Wahab, computer science student and backend developer in Karachi, looking for an internship. Try his projects without leaving the page.">
-<meta property="og:type" content="website"><meta property="og:title" content="Aziz El Wahab, backend developer"><meta property="og:description" content="Break a sample service, watch an incident open, then read the code behind it."><meta property="og:url" content="https://azizelwahab.github.io/"><meta property="og:site_name" content="Aziz El Wahab"><meta property="og:image" content="https://azizelwahab.github.io/img/social.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Aziz El Wahab, backend developer looking for an internship, above a status line that dips red and recovers"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Aziz El Wahab is a computer science student in Karachi bringing an operations mindset to backend projects. Explore Uptime Monitor, SafeOps, SkyCast, Budgify and PixelQuest.">
+<meta property="og:type" content="website"><meta property="og:title" content="Aziz El Wahab, backend developer"><meta property="og:description" content="An operations mindset. A backend builder’s curiosity. Explore real projects and interactive demos."><meta property="og:url" content="https://azizelwahab.github.io/"><meta property="og:site_name" content="Aziz El Wahab"><meta property="og:image" content="https://azizelwahab.github.io/img/social.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Aziz El Wahab, backend developer looking for an internship, above a status line that dips red and recovers"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://azizelwahab.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a4be0'/%3E%3Cpath d='M4 22h14l14 20 14-20h14' fill='none' stroke='%23fff' stroke-width='9'/%3E%3C/svg%3E">
 <link rel="preload" href="img/figtree.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,15 +40,40 @@ header a,#state{white-space:nowrap}@media(max-width:900px){header .wide-only{dis
 @media (prefers-reduced-motion:no-preference){.run{animation:run 4s cubic-bezier(.45,.05,.4,1) .5s backwards}@keyframes run{from{offset-distance:0%}}}
 @media(min-width:721px){.hero h1{font-size:clamp(58px,min(13.2vw,17.5vh),184px)}.hero{padding-top:clamp(28px,min(6vw,6vh),84px)}.hero p,.hero nav{margin-top:clamp(18px,2.6vh,28px)}.hero svg.wide{height:auto;margin-top:16px}}@media(min-width:721px) and (max-width:1100px){.hero .wide text{font-size:25px}}
 .hero .narrow{display:none}@media(max-width:720px){.hero .wide{display:none}.hero .narrow{display:block;height:auto}}
+/* v2.6: Personal introduction - only the hero section changes. */
+.hero .hero-kicker{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:13px;line-height:1.4;font-weight:800;letter-spacing:.065em;text-transform:uppercase}
+.hero-kicker>span:first-child{color:rgba(255,255,255,.92)}
+.hero-kicker>span:first-child span{opacity:.65;padding:0 7px}
+.hero .hero-availability{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.55);border-radius:100px;padding:8px 13px;letter-spacing:.015em;text-transform:none;background:rgba(0,0,0,.08)}
+.hero-availability i{width:9px;height:9px;flex:none;border-radius:100%;background:#bfffe0}
+.hero h1{margin-top:24px}
+.hero .hero-hook{font-size:clamp(23px,2.7vw,34px);font-weight:850;line-height:1.15;letter-spacing:-.018em;max-width:34ch;margin-top:22px;text-wrap:balance}
+.hero .hero-summary{font-size:clamp(16px,1.65vw,19px);line-height:1.45;font-weight:500;max-width:64ch;margin-top:12px;color:rgba(255,255,255,.91);text-wrap:pretty}
+.hero nav{margin-top:21px}
+.hero .hero-facts{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px 26px;max-width:1100px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.35)}
+.hero-facts>div{min-width:0}
+.hero-facts span{display:block;font-size:11px;line-height:1.3;font-weight:800;letter-spacing:.09em;color:rgba(255,255,255,.73)}
+.hero-facts strong{display:block;margin-top:6px;font-size:15px;line-height:1.35;font-weight:750;overflow-wrap:break-word}
+@media(min-width:721px){.hero{padding-top:clamp(22px,4.5vh,54px)}.hero h1{font-size:clamp(64px,min(12vw,15.8vh),172px)}.hero .hero-hook,.hero .hero-summary,.hero nav{margin-top:16px}.hero .hero-summary{margin-top:9px}.hero svg.wide{margin-top:8px}}
+@media(max-width:900px){.hero .hero-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.hero .hero-kicker{font-size:11px;gap:10px}.hero .hero-availability{padding:7px 10px}.hero h1{margin-top:20px}.hero .hero-facts{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px;padding-top:16px}.hero-facts>div{padding:0 0 10px;border-bottom:1px solid rgba(255,255,255,.16)}.hero-facts>div:last-child{border-bottom:0;padding-bottom:0}.hero .hero-hook{margin-top:18px}.hero .hero-summary{margin-top:10px}}
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="in"><a class="me" href="#top">Aziz El Wahab</a><a href="#projects">Projects</a><a class="wide-only" href="#how">Architecture</a><a href="#about">About</a><a class="wide-only" href="#ai">AI workflow</a><a href="#contact">Contact</a><div id="state" role="status"><i></i><span id="stateText" class="state-text">Demo: all healthy</span></div></div></header>
 <main id="main" tabindex="-1">
-<section class="hero" id="top"><div class="in"><h1>Aziz<br>El Wahab</h1>
-<p><b>Backend developer looking for an internship.</b> I’m a computer science student in Karachi, building with Node.js, Express and databases, and testing what happens when things fail.</p>
-<nav><a class="btn solid" href="#projects">Try my projects here</a><a class="btn" href="https://github.com/azizelwahab" target="_blank" rel="noopener">GitHub</a><span id="cta" hidden></span></nav></div>
-<svg class="wide" viewBox="0 36 1400 230" aria-hidden="true"><path d="M0 110H560L690 240H850L980 110H1400" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/><path d="M560 110L690 240H850L980 110" fill="none" stroke="#e6261f" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/><g fill="#0a4be0" stroke="#fff" stroke-width="8"><circle cx="220" cy="110" r="19"/><circle cx="690" cy="240" r="19"/><circle cx="1180" cy="110" r="19"/></g><circle class="run" r="10"/><text x="220" y="68" text-anchor="middle">Up</text><text x="770" y="206" text-anchor="middle">Incident open</text><text x="1180" y="68" text-anchor="middle">Recovered</text></svg>
-<svg class="narrow" viewBox="0 0 400 185" aria-hidden="true"><path d="M-40 70H110L180 140H235L305 70H440" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="round"/><path d="M110 70L180 140H235L305 70" fill="none" stroke="#e6261f" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/><g fill="#0a4be0" stroke="#fff" stroke-width="6"><circle cx="60" cy="70" r="13"/><circle cx="208" cy="140" r="13"/><circle cx="350" cy="70" r="13"/></g><circle class="run" r="7"/><text x="60" y="42" text-anchor="middle">Up</text><text x="208" y="112" text-anchor="middle">Incident</text><text x="340" y="42" text-anchor="middle">Recovered</text></svg>
+<section class="hero" id="top"><div class="in">
+<div class="hero-kicker"><span>Karachi, Pakistan <span aria-hidden="true">/</span> BS Computer Science, Bahria University</span><span class="hero-availability"><i aria-hidden="true"></i> Open to paid backend internships</span></div>
+<h1>Aziz<br>El Wahab</h1>
+<p class="hero-hook">An operations mindset. A backend builder’s curiosity.</p>
+<p class="hero-summary">I study computer science and work in vendor operations. I build and test Node.js applications that make problems visible and workflows easier to manage—from outage monitoring to role-based safety tools.</p>
+<nav aria-label="Portfolio actions"><a class="btn solid" href="#projects">Explore my projects</a><a class="btn" href="https://github.com/azizelwahab" target="_blank" rel="noopener">View GitHub</a><span id="cta" hidden></span></nav>
+<div class="hero-facts" aria-label="My work and goals">
+<div><span>WHAT I WORK WITH</span><strong>Node.js · Express · PostgreSQL</strong></div>
+<div><span>PROJECTS TO EXPLORE</span><strong>Uptime Monitor · SafeOps · PixelQuest</strong></div>
+<div><span>WHAT I’M LOOKING FOR</span><strong>A paid backend internship</strong></div>
+</div></div>
+<svg class="wide" viewBox="0 36 1400 230" aria-hidden="true"><path d="M0 110H560L690 240H850L980 110H1400" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/><path d="M560 110L690 240H850L980 110" fill="none" stroke="#e6261f" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/><g fill="#0a4be0" stroke="#fff" stroke-width="8"><circle cx="220" cy="110" r="19"/><circle cx="690" cy="240" r="19"/><circle cx="1180" cy="110" r="19"/></g><circle class="run" r="10"/><text x="220" y="68" text-anchor="middle">Detect</text><text x="770" y="206" text-anchor="middle">Investigate</text><text x="1180" y="68" text-anchor="middle">Recover</text></svg>
+<svg class="narrow" viewBox="0 0 400 185" aria-hidden="true"><path d="M-40 70H110L180 140H235L305 70H440" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="round"/><path d="M110 70L180 140H235L305 70" fill="none" stroke="#e6261f" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/><g fill="#0a4be0" stroke="#fff" stroke-width="6"><circle cx="60" cy="70" r="13"/><circle cx="208" cy="140" r="13"/><circle cx="350" cy="70" r="13"/></g><circle class="run" r="7"/><text x="60" y="42" text-anchor="middle">Detect</text><text x="208" y="112" text-anchor="middle">Debug</text><text x="340" y="42" text-anchor="middle">Recover</text></svg>
 </section>
 
 <style>
