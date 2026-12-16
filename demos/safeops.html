@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeOps | Operations dashboard</title>
+  
+  
+<style>*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root {
+  font: 100%/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #142239;
+  background: #f2f5fa;
+  --navy: #102238;
+  --navy-deep: #0d1b2d;
+  --muted: #53647b;
+  --line: #dce4ed;
+  --teal: #007c75;
+  --teal-dark: #005f59;
+}
+body { margin: 0; min-height: 100vh; }
+button, input, summary { font: inherit; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2rem, 3.8vw, 3.25rem); line-height: 1.08; letter-spacing: -.045em; }
+h2 { font-size: 1.125rem; letter-spacing: -.02em; }
+:focus-visible { outline: 3px solid #2e71e1; outline-offset: 4px; }
+.skip-link { position: fixed; top: .75rem; left: .75rem; z-index: 5; transform: translateY(-200%); background: white; color: var(--navy); padding: .7rem 1rem; }
+.skip-link:focus { transform: none; }
+.eyebrow { color: var(--teal-dark); font-size: .875rem; text-transform: uppercase; font-weight: 750; letter-spacing: .13em; }
+.muted { color: var(--muted); }
+.brand { display: inline-flex; align-items: center; gap: .7rem; font-weight: 800; letter-spacing: -.04em; font-size: 1.65rem; color: #fff; }
+.brand-mark { position: relative; width: 2rem; height: 2rem; border-radius: .55rem; background: #63e2c8; display: inline-block; }
+.brand-mark::before { position: absolute; content: ""; inset: .35rem .48rem .42rem; border: .15rem solid #123045; border-radius: .2rem .2rem .6rem .6rem; }
+.brand-mark::after { position: absolute; content: ""; left: .79rem; top: .69rem; width: .42rem; height: .62rem; border: solid #123045; border-width: 0 .13rem .13rem 0; transform: translateY(-.1rem) rotate(42deg); }
+.login-shell { min-height: 100vh; display: grid; grid-template-columns: minmax(320px, 46%) 1fr; }
+.login-brand { color: #edf7ff; min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; padding: clamp(2rem, 6vw, 6rem); background: radial-gradient(ellipse at 100% 100%, #195659 0%, transparent 57%), linear-gradient(150deg, #0f1e35, #132c44); }
+.brand-story { max-width: 620px; }
+.login-brand .eyebrow { color: #81edda; }
+.brand-heading { margin: 1rem 0; color: #fff; font-size: clamp(2.6rem, 6.5vw, 6rem); font-weight: 770; line-height: .99; letter-spacing: -.065em; }
+.brand-story > :last-child { max-width: 34ch; color: #e1edf6; font-size: 1.125rem; }
+.login-main { display: grid; place-items: center; padding: 2.25rem; background: #fff; }
+.login-card { width: min(100%, 430px); }
+.login-card h1 { margin: .65rem 0 .9rem; }
+.login-card form { display: grid; gap: 1.2rem; margin-top: 2rem; }
+.field { display: grid; gap: .4rem; }
+.field label { font-size: .9375rem; font-weight: 650; }
+.field input { min-width: 0; min-height: 2.9rem; width: 100%; border: 1px solid #b3c2d3; border-radius: .55rem; padding: .62rem .75rem; color: #142239; background: #fff; }
+.field input::placeholder { color: #64758b; }
+.field select, .field textarea { font: inherit; min-width: 0; min-height: 2.9rem; width: 100%; border: 1px solid #b3c2d3; border-radius: .55rem; padding: .62rem .75rem; color: #142239; background: white; }
+.field textarea { resize: vertical; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; max-width: 100%; padding: .55rem .95rem; border: 1px solid #becbd9; border-radius: .55rem; color: #172940; background: #fff; font-weight: 650; cursor: pointer; text-align: center; overflow-wrap: anywhere; }
+.button:hover { background: #eef4f8; }
+.button:disabled { opacity: .65; cursor: wait; }
+.primary { background: var(--teal-dark); color: #fff; border-color: var(--teal-dark); }
+.primary:hover { background: #004c48; }
+.sign-in { margin-top: .4rem; width: 100%; }
+.notice { margin: 1rem 0; padding: .85rem 1rem; background: #e8f6f5; color: #15433f; border: 1px solid #bddbd8; border-radius: .65rem; }
+.notice.error { background: #fff1ef; color: #7e201b; border-color: #e7c3bc; }
+.notice .button { margin-top: .65rem; }
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 254px minmax(0, 1fr); }
+.sidebar { background: var(--navy-deep); color: #dce8f0; min-width: 0; display: flex; flex-direction: column; gap: 1.65rem; padding: 1.6rem 1.1rem; }
+.sidebar .brand { margin: .2rem .45rem; }
+.sidebar-menu { display: flex; flex: 1; flex-direction: column; gap: inherit; min-width: 0; }
+#navigation-toggle { display: none; }
+.workspace { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; padding: .7rem; background: #1a2e44; border: 1px solid #30485f; border-radius: .65rem; }
+.workspace-icon { width: 1.15rem; height: 1.15rem; border: 2px solid #85e8d4; border-radius: .28rem; }
+.workspace strong, .user-chip strong { font-size: .9375rem; color: white; display: block; overflow-wrap: anywhere; }
+.workspace span, .user-chip div > span { display: block; font-size: .875rem; color: #c0d2e1; overflow-wrap: anywhere; }
+.sidebar nav { display: grid; gap: .3rem; }
+.nav-link { padding: .58rem .72rem; display: flex; align-items: center; gap: .65rem; min-height: 2.65rem; border-radius: .5rem; color: #e1ebf5; text-decoration: none; font-size: .9375rem; }
+.nav-link::before { content: ""; flex: 0 0 .65rem; aspect-ratio: 1; border: 1.5px solid #a0b9ca; border-radius: .14rem; }
+.nav-link[data-section="risk"]::before, .nav-link[data-section="escalations"]::before { border-radius: 50%; }
+.nav-link:hover { background: #263d56; }
+.nav-link[aria-current] { background: #143f46; color: #a6f8e7; font-weight: 750; }
+.nav-link[aria-current]::before { background: #83e5d1; border-color: #83e5d1; }
+.sidebar-foot { margin-top: auto; display: grid; gap: .8rem; padding-top: 1rem; border-top: 1px solid #31445a; }
+.user-chip { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.avatar { flex: 0 0 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 50%; background: #c0f3e8; color: #15433f; font-size: .875rem; font-weight: 800; }
+.sign-out { color: #e4edf5; border-color: #4c647c; background: transparent; }
+.sign-out:hover { background: #253d53; }
+.dashboard { min-width: 0; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding: .8rem clamp(1rem, 3.4vw, 3.5rem); background: #fff; min-height: 3.8rem; border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
+.role-tag { color: #22405a; font-weight: 650; background: #ebf2fa; padding: .25rem .6rem; border-radius: .35rem; }
+.content { max-width: 84rem; margin: auto; padding: clamp(1rem, 3vw, 3rem); }
+.content :is(h1, h2, h3, legend), .chart-caption { overflow-wrap: anywhere; }
+.content .field, .content fieldset { min-width: 0; }
+.dashboard-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; }
+.dashboard-heading h1 { margin: .42rem 0 .55rem; }
+.toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.filter { position: relative; }
+.filter summary { list-style: none; }
+.filter summary::-webkit-details-marker { display: none; }
+.filter summary::after { content: ""; width: .43rem; height: .43rem; border: solid currentColor; border-width: 0 .12rem .12rem 0; transform: translateY(-.12rem) rotate(45deg); }
+.filter-content { position: absolute; z-index: 2; right: 0; top: calc(100% + .4rem); display: grid; gap: .7rem; width: min(280px, 83vw); padding: 1rem; background: white; border: 1px solid var(--line); border-radius: .65rem; box-shadow: 0 10px 25px #15213322; }
+.filter-buttons { display: flex; justify-content: end; gap: .5rem; }
+.form-error { color: #942a21; font-size: .875rem; }
+.snapshot { margin: 1.35rem 0 .65rem; font-size: .875rem; color: var(--muted); }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; }
+.kpi, .panel { background: white; border: 1px solid var(--line); border-radius: .85rem; }
+.kpi { --accent: #295caa; padding: 1rem 1.05rem; border-top: .2rem solid var(--accent); min-width: 0; scroll-margin: 1rem; }
+.kpi h2 { font-size: .9375rem; color: #34475e; }
+.kpi-value { font-size: clamp(2rem, 3vw, 3rem); font-weight: 800; line-height: 1.2; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.kpi-description { font-size: .875rem; color: var(--muted); margin-top: .3rem; }
+.charts { display: grid; grid-template-columns: 1.05fr 1fr; gap: .85rem; margin-top: .9rem; }
+.panel { min-width: 0; padding: 1.05rem; scroll-margin: 1rem; }
+.action-panel { grid-column: 1 / -1; }
+.action-panel .chart-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.2rem; }
+.chart-list { display: grid; gap: .65rem; padding: 0; list-style: none; margin: 1rem 0 0; }
+.chart-caption { display: flex; justify-content: space-between; gap: .5rem; font-size: .9375rem; }
+.bar { display: block; margin-top: .32rem; width: 100%; height: .55rem; appearance: none; border: 0; background: #e8eef5; border-radius: 2rem; overflow: hidden; }
+.bar::-webkit-meter-bar { background: #e8eef5; border: 0; border-radius: 2rem; height: .55rem; }
+.bar::-webkit-meter-optimum-value { background: var(--accent); border-radius: 2rem; }
+.bar::-moz-meter-bar { background: var(--accent); border-radius: 2rem; }
+.blue { --accent: #3972c0; } .teal { --accent: #178981; } .green.kpi { --accent: #2d845e; } .green.bar { --accent: #2d845e; }
+.amber { --accent: #a46b13; } .orange.kpi, .orange.bar { --accent: #bd5b25; } .red.kpi, .red.bar { --accent: #bc4a51; } .slate { --accent: #6a7e94; }
+.risk-sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; padding-top: .65rem; border-top: 1px solid var(--line); margin: .95rem 0 0; }
+.risk-sources dt { font-size: .875rem; color: var(--muted); }
+.risk-sources dd { margin: 0; font-weight: 750; }
+@media (max-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .app-shell, .login-shell { grid-template-columns: 1fr; }
+  .app-shell, .login-shell { align-content: start; }
+  .sidebar { gap: .75rem; padding: 1rem; }
+  .sidebar-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  #navigation-toggle { display: inline-flex; }
+  .sidebar-header:has(#navigation-toggle[aria-expanded="false"]) + .sidebar-menu { display: none; }
+  .sidebar nav { display: flex; flex-wrap: wrap; }
+  .sidebar-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .login-brand { padding: 1.5rem; gap: 1.3rem; }
+  .login-brand .brand-story { display: none; }
+  .brand-heading { font-size: clamp(2.2rem, 8vw, 3.6rem); }
+  .login-main { padding: 1.75rem 1.25rem; }
+  .filter-content { left: 0; right: auto; }
+  .topbar { overflow-wrap: anywhere; }
+  .role-tag { flex-shrink: 0; }
+  .hazard-record-link, .sidebar .nav-link { min-height: 2.75rem; }
+}
+@media (max-width: 520px) {
+  .charts, .action-panel .chart-list { grid-template-columns: 1fr; }
+  .kpi { padding: .8rem; }
+  .kpi-description { overflow-wrap: anywhere; }
+}
+.hazard-heading { margin-bottom: 1.2rem; }
+.hazard-heading h1 { margin-bottom: .65rem; }
+.hazard-filters { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); gap: .85rem; }
+.hazard-filter-buttons, .hazard-form-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.hazard-filter-buttons { grid-column: 1 / -1; }
+.hazard-results { margin-top: 1rem; padding: 0; overflow: hidden; }
+.hazard-list-columns, .hazard-row { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(7.2rem, .95fr) minmax(0, 1fr) minmax(0, 1fr) minmax(6.3rem, .8fr); gap: .85rem; align-items: center; padding: .8rem 1rem; }
+.hazard-list-columns { background: #eaf1f7; color: #34475e; font-size: .875rem; font-weight: 700; }
+.hazard-records { margin: 0; padding: 0; list-style: none; }
+.hazard-row { border-top: 1px solid var(--line); min-height: 3.8rem; overflow-wrap: anywhere; }
+.hazard-row:hover { background: #f8fbfd; }
+.hazard-row time, .hazard-category-cell, .hazard-location-cell { color: var(--muted); font-size: .9375rem; }
+.hazard-record-link { padding: .2rem 0; color: var(--teal-dark); background: none; border: 0; text-align: left; font-weight: 700; text-decoration: underline; text-underline-offset: .19em; cursor: pointer; }
+.hazard-badge { display: inline-flex; width: fit-content; font-size: .875rem; font-weight: 700; border-radius: 1rem; padding: .22rem .55rem; color: #35455c; background: #ebeff4; }
+.status-reported { background: #e8f0ff; color: #264f8a; }
+.status-under_review { background: #fff1d6; color: #724900; }
+.status-confirmed { background: #dff4f3; color: #005f59; }
+.status-closed { background: #e1f4e8; color: #1e5f40; }
+.hazard-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .8rem; margin: 1rem 0; }
+.hazard-detail-card { margin-top: 1rem; padding: clamp(1rem, 3vw, 2rem); }
+.hazard-detail-card h1 { font-size: clamp(1.7rem, 3.1vw, 2.65rem); margin-bottom: .65rem; overflow-wrap: anywhere; }
+.hazard-detail-card fieldset { min-width: 0; padding: 0; border: 0; margin: 0; display: grid; gap: .9rem; }
+.hazard-detail-card fieldset > button { justify-self: start; }
+.hazard-detail-card fieldset legend { margin-bottom: .55rem; font-weight: 700; }
+#hazard-editor, #action-form, #risk-ratings { max-width: 52rem; }
+.hazard-actions > .field { flex: 0 1 20rem; }
+.hazard-actions > button { flex-shrink: 0; }
+.hazard-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; padding: 1rem 0; margin: 1rem 0; border-block: 1px solid var(--line); }
+.hazard-facts dt { color: var(--muted); font-size: .875rem; font-weight: 650; }
+.hazard-facts dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
+.hazard-text { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .4rem; }
+.hazard-review { border-top: 1px solid var(--line); margin-top: 1.3rem; padding-top: 1rem; }
+.hazard-review > p, .hazard-review > button, .hazard-review > form { margin-top: .65rem; }
+.hazard-editor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+@media (max-width: 1050px) {
+  .hazard-filters, .hazard-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hazard-list-columns { display: none; }
+  .hazard-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .7rem; }
+  .hazard-row time { grid-column: 1 / -1; }
+}
+@media (max-width: 490px) {
+  .hazard-filters, .hazard-editor-grid { grid-template-columns: minmax(0, 1fr); }
+  .hazard-pagination { justify-content: space-between; gap: .35rem; }
+  .hazard-actions > .field { flex: 1 1 100%; }
+  .risk-sources { grid-template-columns: 1fr; }
+  .filter-content { position: static; margin-top: .5rem; box-shadow: none; }
+}
+
+.hazard-actions { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; margin-block: .75rem; }
+.risk-records { padding-left: 0; list-style: none; }
+.risk-records li { display: grid; gap: .35rem; padding-block: .7rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.risk-records button { justify-self: start; text-align: left; }
+#risk-picker .field { min-width: 0; max-width: 100%; }
+#risk-detail h3, #risk-ratings { margin-top: 1rem; }
+#risk-ratings > button { margin: .5rem .35rem 0 0; }
+
+.action-table-wrap { margin-top: 1rem; }
+.action-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.action-table th { text-align: left; background: #eaf1f7; }
+.action-table th, .action-table td { padding: .75rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.action-table th:first-child { width: 24%; }
+.action-mobile-label { display: none; }
+.action-in_progress, .action-pending_verification { background: #fff0ce; color: #684a09; }
+.action-verified { background: #d9f3e7; color: #17553c; }
+.action-description, #action-detail > h3, #action-form { margin-top: 1rem; }
+#action-directory { padding: .75rem; border: 1px solid var(--line); border-radius: .55rem; }
+#action-cancel { margin-top: .75rem; }
+#signup-switch-row { margin-top: 1rem; }
+#user-management { max-width: 76rem; }
+.users-heading { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.users-heading h1 { margin-bottom: .5rem; }
+.users-invite { min-width: 0; max-width: 100%; padding: .55rem .85rem; border: 1px solid var(--line); border-radius: .65rem; background: #eaf2f7; overflow-wrap: anywhere; }
+.users-invite span { display: block; color: var(--muted); font-size: .8125rem; }
+.users-directory { padding: 0; }
+.users-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.25rem; padding: 1rem; }
+#users-filters { display: flex; align-items: end; flex-wrap: wrap; gap: .55rem; }
+#users-filters .field { min-width: 9rem; }
+.users-filter-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+#users-filters .button { min-height: 2.9rem; }
+#users-notice { margin: .25rem 1rem 1rem; }
+.users-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(5.25rem, .68fr) minmax(6.4rem, .72fr) minmax(0, 1.5fr); gap: .75rem; align-items: center; padding: .8rem 1rem; }
+.users-columns { background: #f0f4f8; color: #3d5167; font-size: .8125rem; font-weight: 700; border-block: 1px solid var(--line); }
+.users-row + .users-row { border-top: 1px solid var(--line); }
+.users-row > [role="cell"] { min-width: 0; overflow-wrap: anywhere; }
+.users-identity { display: grid; gap: .12rem; }
+.users-identity span, .users-controls .muted { font-size: .875rem; }
+.users-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
+.users-controls .button { max-width: 100%; min-height: 2.25rem; padding: .35rem .65rem; font-size: .875rem; white-space: normal; }
+.users-badge { display: inline-block; padding: .16rem .55rem; border-radius: 1rem; background: #e9eef5; color: #394b62; font-size: .8125rem; font-weight: 700; }
+.users-badge--pending { background: #fff0ce; color: #684a09; }
+.users-badge--approved { background: #d9f3e7; color: #17553c; }
+.users-badge--rejected { background: #fbe6e4; color: #882c26; }
+.users-pagination { margin: 0; padding: .8rem 1rem; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.users-pagination .button { white-space: normal; }
+.users-cell-label { display: none; }
+@media (max-width: 1023px) {
+  .users-columns { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; border: 0; }
+  .users-grid.users-row { grid-template-columns: minmax(0, 1.45fr) minmax(0, .75fr) minmax(0, .85fr); align-items: start; }
+  .users-cell-label { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .8125rem; font-weight: 650; }
+  .users-action-cell { grid-column: 1 / -1; }
+  .users-controls .button { min-height: 2.75rem; }
+}
+@media (max-width: 599px) {
+  .users-heading { margin-bottom: 1rem; }
+  .users-toolbar, #users-filters { display: grid; gap: .65rem; }
+  .users-filter-actions > .button { flex: 1 1 auto; }
+  #users-list { display: grid; gap: .6rem; padding: 0 .65rem .65rem; }
+  .users-grid.users-row { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .75rem; border: 1px solid var(--line); border-radius: .65rem; }
+  .users-row > [role="cell"]:first-child { grid-column: 1 / -1; }
+}
+#show-hazard-closure { margin-top: 1rem; }
+.closure-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-block: .75rem; }
+.closure-comparison .panel, #closure-history li { min-width: 0; overflow-wrap: anywhere; }
+.closure-score { font-size: 1.2rem; color: var(--teal-dark); }
+.closure-identifier { overflow-wrap: anywhere; color: var(--muted); }
+#closure-evidence > section, #closure-evidence > form { margin-top: 1.2rem; }
+#closure-evidence form legend { font-weight: 700; }
+.closure-check-met { color: var(--teal-dark); }
+@media (max-width: 620px) {
+  .closure-comparison { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 820px) {
+  .action-table, .action-table tbody { display: block; }
+  .action-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .action-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; padding: .8rem; border-bottom: 1px solid var(--line); }
+  .action-table td { display: block; padding: 0; border: 0; }
+  .action-table td:first-child { grid-column: 1 / -1; }
+  .action-mobile-label { display: block; color: var(--muted); font-size: .85rem; font-weight: 650; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+#demo-strip{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 14px;background:#fff;color:#111;font:500 14px/1.35 system-ui,sans-serif;border-bottom:1px solid #d5d8de}
+#demo-strip span{flex:1 1 180px}#demo-strip button,#demo-strip select{font:600 14px system-ui,sans-serif;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid #111;background:#fff;color:#111;cursor:pointer}
+#demo-strip button.go{background:#c8102e;border-color:#c8102e;color:#fff}#demo-strip button.ok{background:#0b6b3a;border-color:#0b6b3a;color:#fff}
+#demo-strip button:disabled{opacity:.5;cursor:default}#demo-strip :focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+#demo-confirm{max-width:min(400px,calc(100vw - 32px));padding:20px;border:1px solid #111;border-radius:10px;background:#fff;color:#111;font:500 16px/1.45 system-ui,sans-serif}#demo-confirm::backdrop{background:#0b0d12a6}#demo-confirm p{margin:0 0 18px;overflow-wrap:anywhere}#demo-confirm div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}#demo-confirm button{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid #111;background:#fff;color:#111;cursor:pointer}#demo-confirm button[value=yes]{background:#0a36a8;border-color:#0a36a8;color:#fff}#demo-confirm :focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+</style></head>
+<body>
+<div id="demo-strip" role="region" aria-label="Demo controls"><span>Simulated backend, sample data. Switch role to see what each person can do.</span><label for="demo-role">View as</label><select id="demo-role"><option value="ADMIN">Administrator</option><option value="SAFETY_OFFICER">Safety officer</option><option value="EMPLOYEE">Employee</option></select></div>
+  <a class="skip-link" id="skip-link" href="#login-title">Skip to main content</a>
+  <div class="login-shell" id="login-view">
+    <aside class="login-brand">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span> SafeOps</div>
+      <div class="brand-story">
+        <p class="eyebrow">Workplace health &amp; safety</p>
+        <p class="brand-heading">Safety operations,<br>in focus.</p>
+        <p>See the hazards, risk levels, and corrective work that need your attention in one place.</p>
+      </div>
+    </aside>
+    <main class="login-main">
+      <div class="login-card">
+        <p class="eyebrow">Operations workspace</p>
+        <h1 id="login-title" tabindex="-1">Sign in to SafeOps</h1>
+        <p class="muted" id="login-description">Use your approved SafeOps account to open the operations dashboard.</p>
+        <noscript><p class="notice error">Enable JavaScript to sign in and use the dashboard.</p></noscript>
+        <form id="login-form" method="post">
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="username" maxlength="254" placeholder="name@organization.com" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="button primary sign-in" type="submit" id="login-button">Sign in</button>
+        </form>
+        <p id="signup-switch-row"><button class="button" id="show-signup" type="button" aria-expanded="false" aria-controls="signup-form">Request an account</button></p>
+        <form id="signup-form" method="post" hidden aria-label="Request an account">
+          <div class="field"><label for="signup-name">Name</label><input id="signup-name" name="name" autocomplete="name" maxlength="100" required></div>
+          <div class="field"><label for="signup-organization">Organization slug</label><input id="signup-organization" name="organizationSlug" autocapitalize="none" spellcheck="false" maxlength="80" required></div>
+          <div class="field"><label for="signup-email">Work email</label><input id="signup-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+          <div class="field"><label for="signup-password">Choose a password</label><input id="signup-password" name="password" type="password" autocomplete="new-password" aria-describedby="signup-password-hint" required><span id="signup-password-hint" class="muted">At least 12 characters and at most 72 UTF-8 bytes.</span></div>
+          <button class="button primary" id="signup-submit" type="submit">Request account</button>
+          <button class="button" id="signup-back" type="button">Back to sign in</button>
+        </form>
+        <p class="notice" id="login-notice" role="status" hidden></p>
+      </div>
+    </main>
+  </div>
+  <div class="app-shell" id="dashboard-view" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"></span> SafeOps</div>
+        <button class="button sign-out" id="navigation-toggle" type="button" aria-expanded="false" aria-controls="sidebar-menu">Menu</button>
+      </div>
+      <div id="sidebar-menu" class="sidebar-menu">
+      <div class="workspace">
+        <div class="workspace-icon" aria-hidden="true"></div>
+        <div><strong id="organization"></strong><span id="workspace-role"></span></div>
+      </div>
+      <nav aria-label="Workspace sections" id="navigation"></nav>
+      <div class="sidebar-foot">
+        <div class="user-chip"><span class="avatar" id="avatar" aria-hidden="true"></span><div><strong id="user-name"></strong><span id="user-role"></span></div></div>
+        <button class="button sign-out" type="button" id="logout">Sign out</button>
+      </div>
+      </div>
+    </aside>
+    <main class="dashboard" id="overview" tabindex="-1">
+      <header class="topbar"><span id="workspace-path">Operations / Dashboard</span><span id="top-role" class="role-tag"></span></header>
+      <div class="content" id="dashboard-content">
+        <header class="dashboard-heading">
+          <div>
+            <p class="eyebrow">Safety operations</p>
+            <h1 id="dashboard-title" tabindex="-1">Operational dashboard</h1>
+            <p class="muted" id="dashboard-scope"></p>
+          </div>
+          <div class="toolbar">
+            <details class="filter" id="filter">
+              <summary class="button" id="range-label">All time</summary>
+              <form id="range-form" class="filter-content">
+                <div class="field"><label for="from">From date (UTC)</label><input id="from" name="from" type="date"></div>
+                <div class="field"><label for="to">Through date (UTC)</label><input id="to" name="to" type="date"></div>
+                <p id="range-error" class="form-error" role="alert" hidden></p>
+                <div class="filter-buttons"><button type="button" class="button" id="reset-range">Clear</button><button type="submit" class="button primary">Apply</button></div>
+              </form>
+            </details>
+            <button class="button" type="button" id="refresh">Refresh</button>
+          </div>
+        </header>
+        <p class="snapshot" id="snapshot" hidden></p>
+        <div class="notice" id="dashboard-status" role="status" hidden>
+          <p id="dashboard-status-text"></p><button class="button" type="button" id="retry" hidden>Try again</button>
+        </div>
+        <div id="metrics" hidden>
+          <section class="kpi-grid" aria-label="Key metrics" id="key-metrics"></section>
+          <div class="charts">
+            <section class="panel" id="hazards">
+              <h2>Hazards by status</h2>
+              <div id="hazard-chart"></div>
+            </section>
+            <section class="panel" id="risk">
+              <h2>Risk distribution</h2>
+              <div id="risk-chart"></div>
+              <dl class="risk-sources" id="risk-sources"></dl>
+            </section>
+            <section class="panel action-panel" id="actions">
+              <h2>Corrective actions</h2>
+              <div id="action-chart"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div class="content" id="hazard-management" hidden>
+        <section id="hazard-list-view">
+          <header class="dashboard-heading hazard-heading">
+            <div><h1 id="hazard-list-title" tabindex="-1">Hazards</h1><p class="muted" id="hazard-scope"></p></div>
+            <button class="button primary" type="button" id="report-hazard">Report hazard</button>
+          </header>
+          <form id="hazard-filters" class="panel hazard-filters">
+            <div class="field"><label for="hazard-search">Search</label><input id="hazard-search" name="search" type="search" maxlength="200" placeholder="Title or description"></div>
+            <div class="field"><label for="hazard-status">Status</label><select id="hazard-status" name="status"><option value="">All statuses</option></select></div>
+            <div class="field"><label for="hazard-category">Category</label><select id="hazard-category" name="category"><option value="">All categories</option></select></div>
+            <div class="field"><label for="hazard-location">Location</label><input id="hazard-location" name="location" maxlength="200" placeholder="Any location"></div>
+            <div class="hazard-filter-buttons"><button type="submit" class="button primary">Apply filters</button><button id="clear-hazard-filters" type="button" class="button">Clear</button></div>
+          </form>
+          <div class="notice" id="hazard-list-notice" hidden><p role="status" id="hazard-list-message"></p><button class="button" id="retry-hazards" type="button" hidden>Try again</button></div>
+          <div id="hazard-results" class="panel hazard-results" hidden></div>
+          <nav class="hazard-pagination" id="hazard-pagination" aria-label="Hazard list pages" hidden>
+            <button class="button" type="button" id="previous-hazards">Previous</button>
+            <span id="hazard-page"></span>
+            <button class="button" type="button" id="next-hazards">Next</button>
+          </nav>
+        </section>
+
+        <section id="hazard-detail-view" hidden>
+          <button class="button" type="button" id="back-to-hazards">Back to hazards</button>
+          <p class="notice" id="hazard-detail-notice" role="status" hidden></p>
+          <button class="button" type="button" id="reload-hazard" hidden>Reload hazard</button>
+          <article class="panel hazard-detail-card" id="hazard-detail-card" hidden>
+            <header class="dashboard-heading">
+              <div><h1 id="hazard-detail-title" tabindex="-1"></h1><span id="hazard-detail-status"></span></div>
+              <button class="button" type="button" id="edit-hazard" hidden>Edit report</button>
+            </header>
+            <dl class="hazard-facts" id="hazard-detail-facts"></dl>
+            <h2>Description</h2>
+            <p class="hazard-text" id="hazard-detail-description"></p>
+            <section class="hazard-review" aria-labelledby="hazard-review-title">
+              <h2 id="hazard-review-title">Investigation</h2>
+              <p id="hazard-review-state" class="muted"></p>
+              <p class="hazard-text" id="hazard-review-notes" hidden></p>
+              <button class="button primary" type="button" id="start-hazard-review" hidden>Start review</button>
+              <form id="hazard-review-form" method="post" hidden>
+                <fieldset id="hazard-review-fields">
+                  <div class="field">
+                    <label for="hazard-review-input">Review notes</label>
+                    <textarea id="hazard-review-input" name="reviewNotes" maxlength="2000" rows="4" required aria-describedby="hazard-review-hint"></textarea>
+                    <p class="muted" id="hazard-review-hint">Describe your findings or justify dismissal. Use 10–2,000 characters.</p>
+                  </div>
+                  <div class="hazard-form-actions">
+                    <button class="button primary" type="submit" value="confirm">Confirm hazard</button>
+                    <button class="button" type="submit" value="dismiss">Dismiss hazard</button>
+                  </div>
+                </fieldset>
+              </form>
+            </section>
+            <button class="button" type="button" id="show-hazard-closure" aria-expanded="false" aria-controls="hazard-closure-panel" hidden>Residual risk and closure</button>
+            <section class="hazard-review" id="hazard-closure-panel" aria-labelledby="hazard-closure-title" hidden>
+              <h2 id="hazard-closure-title" tabindex="-1">Residual risk and closure</h2>
+              <p class="notice" id="closure-notice" role="status" hidden></p>
+              <button class="button" type="button" id="closure-reload" hidden>Reload closure data</button>
+              <div id="closure-evidence" hidden>
+                <div class="closure-comparison">
+                  <section class="panel" aria-labelledby="closure-baseline-title">
+                    <h3 id="closure-baseline-title">Baseline risk</h3>
+                    <div id="closure-baseline"></div>
+                  </section>
+                  <section class="panel" aria-labelledby="closure-residual-title">
+                    <h3 id="closure-residual-title">Latest residual risk</h3>
+                    <div id="closure-residual"></div>
+                  </section>
+                </div>
+                <p class="muted">Scoring bands are Low 1–4, Medium 5–9, High 10–16, and Critical 17–25.</p>
+                <section id="closure-decision" hidden>
+                  <h3>Latest closure decision</h3>
+                  <div id="closure-decision-record"></div>
+                </section>
+                <section id="closure-readiness" hidden>
+                  <h3>Closure readiness</h3>
+                  <ul id="closure-checks"></ul>
+                  <p class="muted">Record a fresh residual assessment if the baseline changes or additional corrective actions are verified. An escalation leaves the hazard confirmed and requires a fresh residual revision before another decision.</p>
+                </section>
+                <form id="residual-form" hidden>
+                  <fieldset id="residual-fields">
+                    <legend>Record residual risk</legend>
+                    <div class="hazard-editor-grid">
+                      <div class="field"><label for="residual-likelihood">Residual likelihood</label><input id="residual-likelihood" name="likelihood" type="number" min="1" max="5" step="1" required></div>
+                      <div class="field"><label for="residual-severity">Residual severity</label><input id="residual-severity" name="severity" type="number" min="1" max="5" step="1" required></div>
+                    </div>
+                    <div class="field"><label for="residual-rationale">Residual risk rationale</label><textarea id="residual-rationale" name="rationale" rows="3" maxlength="4000" required></textarea></div>
+                    <button class="button primary" type="submit">Save residual assessment</button>
+                  </fieldset>
+                  <p class="notice error" id="residual-form-error" role="alert" hidden></p>
+                </form>
+                <form id="closure-form" hidden>
+                  <fieldset id="closure-fields">
+                    <legend>Record a closure decision</legend>
+                    <p id="closure-decision-hint" class="muted"></p>
+                    <div class="field"><label for="closure-operation">Decision</label><select id="closure-operation" name="operation" required></select></div>
+                    <div class="field"><label for="closure-rationale">Closure decision rationale</label><textarea id="closure-rationale" name="rationale" rows="3" maxlength="4000" required></textarea></div>
+                    <button class="button primary" type="submit">Save closure decision</button>
+                  </fieldset>
+                  <p class="notice error" id="closure-form-error" role="alert" hidden></p>
+                </form>
+                <section id="closure-history-section">
+                  <h3>Residual risk revision history</h3>
+                  <p class="notice" id="closure-history-notice" role="status" hidden></p>
+                  <button class="button" type="button" id="closure-history-retry" hidden>Retry history</button>
+                  <ol class="risk-records" id="closure-history"></ol>
+                  <div class="hazard-pagination" id="closure-history-pages" hidden>
+                    <button class="button" type="button" id="closure-history-previous">Previous residual revisions</button><span id="closure-history-page"></span><button class="button" type="button" id="closure-history-next">Next residual revisions</button>
+                  </div>
+                </section>
+              </div>
+            </section>
+          </article>
+        </section>
+
+        <section id="hazard-editor-view" hidden>
+          <button class="button" type="button" id="cancel-hazard-edit">Cancel</button>
+          <div class="panel hazard-detail-card">
+            <h1 id="hazard-editor-title" tabindex="-1">Report hazard</h1>
+            <form id="hazard-editor" method="post">
+              <fieldset id="hazard-editor-fields">
+                <div class="field"><label for="report-title">Title</label><input id="report-title" name="title" maxlength="160" required></div>
+                <div class="field"><label for="report-description">Description</label><textarea id="report-description" name="description" rows="5" maxlength="4000" required></textarea></div>
+                <div class="hazard-editor-grid">
+                  <div class="field"><label for="report-category">Category</label><select id="report-category" name="category" required><option value="">Choose a category</option></select></div>
+                  <div class="field"><label for="report-location">Location</label><input id="report-location" name="location" maxlength="200" required></div>
+                </div>
+                <button class="button primary" type="submit" id="submit-hazard">Submit report</button>
+              </fieldset>
+              <p class="notice error" id="hazard-editor-error" role="alert" hidden></p>
+            </form>
+          </div>
+        </section>
+      </div>
+      <section class="content" id="risk-management" aria-labelledby="risk-workspace-title" hidden>
+        <header class="hazard-heading">
+          <h1 id="risk-workspace-title" tabindex="-1">Risk assessments</h1>
+          <p class="muted">Baseline assessments for hazards you can access.</p>
+        </header>
+        <p class="notice" id="risk-notice" role="status" hidden></p>
+        <button class="button" id="risk-retry" type="button" hidden>Retry</button>
+        <section class="panel hazard-detail-card" id="risk-list">
+          <button class="button primary" id="risk-new" type="button" hidden>New assessment</button>
+          <ul class="risk-records" aria-label="Assessments" id="risk-results"></ul>
+          <div class="hazard-actions" id="risk-pages" hidden>
+            <button class="button" id="risk-previous" type="button">Previous</button>
+            <span id="risk-page"></span>
+            <button class="button" id="risk-next" type="button">Next</button>
+          </div>
+        </section>
+        <section class="panel hazard-detail-card" id="risk-detail" hidden>
+          <button class="button" id="risk-back" type="button">Back to assessments</button>
+          <h2 id="risk-detail-title" tabindex="-1">Assessment details</h2>
+          <dl class="hazard-facts" id="risk-facts"></dl>
+          <button class="button" id="risk-edit" type="button" hidden>Edit ratings</button>
+          <button class="button" id="risk-create-action" type="button" hidden>Create corrective action</button>
+          <h3>Revision history</h3>
+          <ol class="risk-records" id="risk-history"></ol>
+          <p class="notice" id="risk-history-message" role="status" hidden></p>
+          <div class="hazard-actions" id="risk-history-pages" hidden>
+            <button class="button" id="risk-history-previous" type="button">Previous revisions</button>
+            <span id="risk-history-page"></span>
+            <button class="button" id="risk-history-next" type="button">Next revisions</button>
+          </div>
+        </section>
+        <section class="panel hazard-detail-card" id="risk-editor" hidden>
+          <h2 id="risk-editor-title" tabindex="-1">New assessment</h2>
+          <form id="risk-hazard-search" class="hazard-actions">
+            <div class="field"><label for="risk-search">Find confirmed hazards</label><input id="risk-search" name="search" type="search" maxlength="200"></div>
+            <button class="button" type="submit">Search hazards</button>
+          </form>
+          <p class="notice" id="risk-picker-message" role="status" hidden></p>
+          <form id="risk-ratings">
+            <fieldset id="risk-fields">
+              <legend id="risk-rating-legend">Ratings</legend>
+              <div id="risk-picker" class="hazard-actions">
+                <div class="field"><label for="risk-hazard">Confirmed hazard</label><select id="risk-hazard" name="hazardId"></select></div>
+                <button class="button" id="risk-picker-previous" type="button">Previous hazards</button>
+                <button class="button" id="risk-picker-next" type="button">Next hazards</button>
+              </div>
+              <div class="hazard-actions">
+                <div class="field"><label for="risk-likelihood">Likelihood</label><input id="risk-likelihood" name="likelihood" type="number" min="1" max="5" step="1" required></div>
+                <div class="field"><label for="risk-severity">Severity</label><input id="risk-severity" name="severity" type="number" min="1" max="5" step="1" required></div>
+              </div>
+              <p>Score ranges: Low 1–4, Medium 5–9, High 10–16, Critical 17–25.</p>
+              <button class="button primary" id="risk-save" type="submit">Save assessment</button>
+            </fieldset>
+            <p class="notice error" id="risk-save-error" role="alert" hidden></p>
+            <button class="button" id="risk-reload" type="button" hidden>Reload latest assessment</button>
+            <button class="button" id="risk-cancel" type="button">Cancel</button>
+          </form>
+        </section>
+      </section>
+      <section class="content" id="action-management" aria-labelledby="action-workspace-title" hidden>
+        <header class="hazard-heading"><h1 id="action-workspace-title" tabindex="-1">Corrective actions</h1></header>
+        <p class="notice" id="action-notice" role="status" hidden></p>
+        <button class="button" id="action-retry" type="button" hidden>Retry</button>
+        <section id="action-list">
+          <form class="panel hazard-filters" id="action-filters">
+            <div class="field"><label for="action-filter-hazard">Hazard ID</label><input id="action-filter-hazard" name="hazardId" maxlength="36"></div>
+            <div class="field"><label for="action-filter-assignee">Assignee ID</label><input id="action-filter-assignee" name="assigneeId" maxlength="36"></div>
+            <div class="field"><label for="action-filter-status">Status</label><select id="action-filter-status" name="status"><option value="">All statuses</option></select></div>
+            <div class="field"><label for="action-filter-overdue">Overdue</label><select id="action-filter-overdue" name="overdue"><option value="">Any due date</option><option value="true">Overdue only</option><option value="false">Not overdue</option></select></div>
+            <div class="hazard-filter-buttons">
+              <button class="button primary" type="submit">Apply filters</button>
+              <button class="button" id="action-clear" type="button">Clear filters</button>
+              <button class="button" id="action-new" type="button" hidden>New action</button>
+            </div>
+          </form>
+          <p class="notice error" id="action-filter-error" role="alert" hidden></p>
+          <div class="panel action-table-wrap" id="action-table" hidden>
+            <table class="action-table" role="table" aria-label="Corrective actions">
+              <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Title</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Assignee</th><th role="columnheader" scope="col">Due date</th><th role="columnheader" scope="col">Hazard</th></tr></thead>
+              <tbody role="rowgroup" id="action-results"></tbody>
+            </table>
+          </div>
+          <div class="hazard-pagination" id="action-pages" hidden>
+            <button class="button" type="button" id="action-previous">Previous actions</button><span id="action-page"></span><button class="button" type="button" id="action-next">Next actions</button>
+          </div>
+        </section>
+        <section class="panel hazard-detail-card" id="action-detail" hidden>
+          <button class="button" type="button" id="action-back">Back to actions</button>
+          <h2 id="action-title" tabindex="-1">Action details</h2>
+          <dl class="hazard-facts" id="action-facts"></dl>
+          <div id="action-text"></div>
+          <div class="hazard-actions" id="action-controls"></div>
+          <h3>Action history</h3>
+          <p class="notice" id="action-history-message" role="status" hidden></p>
+          <ol class="risk-records" id="action-history"></ol>
+          <div class="hazard-pagination" id="action-history-pages" hidden>
+            <button class="button" type="button" id="action-history-previous">Previous events</button><span id="action-history-page"></span><button class="button" type="button" id="action-history-next">Next events</button>
+          </div>
+        </section>
+        <section class="panel hazard-detail-card" id="action-editor" hidden>
+          <h2 id="action-editor-title" tabindex="-1"></h2>
+          <form id="action-form">
+            <fieldset id="action-fields">
+              <legend>Action information</legend>
+              <div class="field" data-action-field="hazardId"><label for="action-hazard-id">Confirmed and assessed hazard ID</label><input id="action-hazard-id" name="hazardId" maxlength="36"></div>
+              <div class="field" data-action-field="title"><label for="action-input-title">Title</label><input id="action-input-title" name="title" maxlength="160"></div>
+              <div class="field" data-action-field="description"><label for="action-description">Action plan</label><textarea id="action-description" name="description" maxlength="4000" rows="4"></textarea></div>
+              <div class="field" data-action-field="assigneeId">
+                <label for="action-assignee">Approved assignee ID</label><input id="action-assignee" name="assigneeId" maxlength="36" aria-describedby="action-assignee-help">
+                <p class="muted" id="action-assignee-help">Use your own account or enter an approved user’s ID. If you need another user’s ID, ask your administrator.</p>
+                <button type="button" class="button" id="action-assign-self">Assign to me</button>
+                <div id="action-directory" hidden>
+                  <div class="hazard-actions"><div class="field"><label for="action-user-search">Find approved users</label><input type="search" id="action-user-search" maxlength="254"></div><button type="button" class="button" id="action-find-users">Find users</button></div>
+                  <label for="action-user-options">Approved users</label><select id="action-user-options"></select>
+                  <div class="hazard-pagination"><button type="button" class="button" id="action-users-previous">Previous users</button><button type="button" class="button" id="action-users-next">Next users</button></div>
+                  <p id="action-user-message" role="status"></p>
+                </div>
+              </div>
+              <div class="field" data-action-field="dueAt"><label for="action-due">Due date and time (local)</label><input id="action-due" name="dueAt" type="datetime-local"></div>
+              <div class="field" data-action-field="workNotes"><label for="action-work-notes">Work notes</label><textarea id="action-work-notes" name="workNotes" maxlength="4000" rows="4"></textarea></div>
+              <div class="field" data-action-field="completionDetails"><label for="action-completion">Completion details</label><textarea id="action-completion" name="completionDetails" maxlength="4000" rows="4"></textarea></div>
+              <div class="field" data-action-field="reason"><label for="action-reason">Return reason</label><textarea id="action-reason" name="reason" maxlength="4000" rows="4"></textarea></div>
+              <button class="button primary" id="action-save" type="submit">Save</button>
+            </fieldset>
+            <p class="notice error" id="action-save-error" role="alert" hidden></p>
+            <button class="button" id="action-cancel" type="button">Cancel</button>
+          </form>
+        </section>
+      </section>
+      <section class="content" id="user-management" aria-labelledby="users-title" hidden>
+        <header class="users-heading">
+          <div><h1 id="users-title" tabindex="-1">User Management</h1><p class="muted">Review registration requests and manage access for your organization.</p></div>
+          <div id="users-organization" class="users-invite" hidden><span>Registration organization slug</span><strong id="users-slug"></strong></div>
+        </header>
+        <section class="panel users-directory" aria-labelledby="users-directory-title">
+        <div class="users-toolbar">
+        <h2 id="users-directory-title">Organization users</h2>
+        <form id="users-filters">
+          <div class="field"><label for="users-status">Filter by status</label><select id="users-status" name="status">
+            <option value="">All statuses</option><option value="PENDING">Pending</option><option value="APPROVED">Approved</option><option value="REJECTED">Rejected</option><option value="SUSPENDED">Suspended</option>
+          </select></div>
+          <div class="users-filter-actions"><button class="button" type="submit">Apply filter</button>
+          <button class="button" type="button" id="users-refresh">Refresh users</button></div>
+        </form>
+        </div>
+        <p class="notice" id="users-notice" role="status" tabindex="-1" hidden></p>
+        <div id="users-table" role="table" aria-labelledby="users-directory-title" hidden>
+          <div class="users-columns users-grid" role="row">
+            <span role="columnheader">Name and email</span><span role="columnheader">Role</span>
+            <span role="columnheader">Account status</span><span role="columnheader">Actions</span>
+          </div>
+          <div id="users-list" role="rowgroup"></div>
+        </div>
+        <div class="hazard-pagination users-pagination" id="users-pagination" hidden>
+          <button class="button" id="users-previous" type="button">Previous users</button><span id="users-page"></span><button class="button" id="users-next" type="button">Next users</button>
+        </div>
+        </section>
+      </section>
+    </main>
+  </div>
+<script>(()=>{var oe=()=>crypto.randomUUID?crypto.randomUUID():"00000000-0000-4000-8000-"+Math.random().toString(16).slice(2,14).padEnd(12,"0");var J=e=>new Date(Date.now()-e*864e5).toISOString(),X=()=>new Date().toISOString(),de={id:oe(),name:"Harbour Works",slug:"harbour-works"},Ae=(e,t,r,s="APPROVED",n=60)=>({id:oe(),organizationId:de.id,name:e,email:t,role:r,status:s,approvedAt:s==="APPROVED"?J(n):null,approvedById:null,createdAt:J(n),updatedAt:J(n),organization:de}),qe={ADMIN:Ae("Amna Siddiqui","admin@demo.example","ADMIN"),SAFETY_OFFICER:Ae("Bilal Khan","officer@demo.example","SAFETY_OFFICER"),EMPLOYEE:Ae("Sara Malik","employee@demo.example","EMPLOYEE")},he=[...Object.values(qe),Ae("Omar Farooq","omar@demo.example","EMPLOYEE","PENDING",1),Ae("Hina Raza","hina@demo.example","EMPLOYEE","APPROVED",40)],{ADMIN:Kr,SAFETY_OFFICER:me,EMPLOYEE:Ne}=qe,be=he[4],fe=[],ye=[],Ke=[],ht=[],Oe=[],Or=e=>e<=4?"LOW":e<=9?"MEDIUM":e<=16?"HIGH":"CRITICAL",Ze=(e,t)=>({likelihood:e,severity:t,score:e*t,level:Or(e*t)}),pe=(e,t,r,s,n,o,d)=>{let g={id:oe(),organizationId:de.id,reportedById:o.id,reviewedById:n==="REPORTED"?null:me.id,title:e,description:t,category:r,location:s,status:n,reviewNotes:["CONFIRMED","CLOSED","DISMISSED"].includes(n)?"Inspected on site and recorded.":null,reviewedAt:["CONFIRMED","CLOSED","DISMISSED"].includes(n)?J(d-.5):null,createdAt:J(d),updatedAt:J(d)};return fe.push(g),g},Le=(e,t,r,s)=>{let n={id:oe(),organizationId:de.id,hazardId:e.id,version:1,createdAt:J(s),updatedAt:J(s),revisions:[{version:1,assessedById:me.id,...Ze(t,r),createdAt:J(s)}]};return ye.push(n),n},Te=(e,t,r,s,n,o,d)=>{let g={id:oe(),organizationId:de.id,hazardId:e.id,assigneeId:s.id,createdById:me.id,submittedById:["PENDING_VERIFICATION","VERIFIED"].includes(n)?s.id:null,title:t,description:r,dueAt:J(-o),status:n,workNotes:null,completionDetails:["PENDING_VERIFICATION","VERIFIED"].includes(n)?"Work finished and checked against the plan.":null,version:1,createdAt:J(d),updatedAt:J(d),events:[{version:1,actorId:me.id,kind:"CREATED",fromStatus:null,toStatus:"OPEN",reason:null,completionDetails:null,createdAt:J(d)}]};return Ke.push(g),g};pe("Wet floor by loading bay","Water collects near door 3 after rain and the surface becomes slippery.","PHYSICAL","Warehouse, door 3","REPORTED",Ne,.2);pe("Frayed cable on pallet wrapper","Outer insulation is worn near the plug.","ELECTRICAL","Packing line 1","UNDER_REVIEW",be,2);var Je=pe("Loose guard on Line 2","A loose guard may allow contact with moving machine parts.","MECHANICAL","Workshop, line 2","CONFIRMED",Ne,6);Le(Je,5,5,5);Te(Je,"Secure the guarding","Secure the guard and inspect the mounting points.",Ne,"VERIFIED",2,4);var Pt=pe("Unlabelled solvent drums","Three drums in the store have no hazard labels.","CHEMICAL","Chemical store","CONFIRMED",be,12);Le(Pt,3,4,11);Te(Pt,"Label and log the drums","Identify contents, apply labels and update the register.",Ne,"IN_PROGRESS",-1,10);var Xe=pe("Blocked fire exit","Boxes stacked in front of the rear exit.","FIRE","Rear corridor","CLOSED",Ne,25);Le(Xe,4,4,24);Te(Xe,"Clear and mark the exit","Remove boxes and paint a keep-clear zone.",be,"VERIFIED",18,23);var _t=pe("Repeated manual lifting","Cartons over 25 kg are lifted by hand each shift.","ERGONOMIC","Dispatch","CONFIRMED",be,9);Le(_t,3,3,8);Te(_t,"Supply a lift table","Order and install an adjustable lift table.",be,"OPEN",6,7);pe("Noise complaint, office","Brief noise during scheduled maintenance.","PHYSICAL","Office","DISMISSED",be,15);var Ft=(e,t,r,s,n)=>ht.push({id:oe(),organizationId:de.id,hazardId:e.id,version:t,assessedById:me.id,rationale:n,baselineVersion:1,verifiedActionCount:1,...Ze(...r),createdAt:J(s)}),Ut=(e,t,r,s,n,o)=>Oe.push({id:oe(),organizationId:de.id,hazardId:e.id,residualVersion:t,decidedById:r.id,outcome:s,rationale:o,createdAt:J(n)});Ft(Xe,1,[1,3],20,"Exit is clear and marked.");Ut(Xe,1,me,"NOT_REQUIRED",20,"Low residual risk.");Ft(Je,1,[4,4],1,"Guard is secured, but exposure during adjustments remains.");Ut(Je,1,me,"ESCALATED",1,"Residual risk is still high. Administrator decision needed.");var Qe=class extends Error{constructor(t,r){super(r),this.s=t,this.c=r}},U=(e,t)=>{throw new Qe(e,t)},We=({events:e,...t})=>t,ft=e=>{let t=e.revisions[0],{revisions:r,...s}=e;return{...s,...t,version:e.version,assessedAt:t.createdAt,createdAt:e.createdAt}},Tt=e=>{e.status!=="CONFIRMED"&&U(409,"HAZARD_NOT_CONFIRMED");let t=ye.find(s=>s.hazardId===e.id)||U(409,"BASELINE_REQUIRED"),r=Ke.filter(s=>s.hazardId===e.id);return(!r.length||r.some(s=>s.status!=="VERIFIED"))&&U(409,"VERIFIED_ACTIONS_REQUIRED"),{bv:t.version,n:r.length}},ze=e=>ht.filter(t=>t.hazardId===e.id).sort((t,r)=>r.version-t.version),xt=e=>({...e,status:e.outcome==="ESCALATED"?"CONFIRMED":"CLOSED"});function Nr(e,t,r,s,n){let o=e?.role!=="EMPLOYEE",d=(h,R)=>{let E=+s.get("page")||1,l=+s.get("limit")||20;return{[R]:h.slice((E-1)*l,E*l),page:E,limit:l}},g=h=>[...h].sort((R,E)=>R.createdAt<E.createdAt?1:-1),c=()=>o||U(403,"FORBIDDEN"),[A,a,i,D]=r;if(A==="auth"){if(a==="signup")return he.unshift(Ae(n.name,n.email,"EMPLOYEE","PENDING",0)),{message:"ok"};if(a==="me")return e;let h=he.find(R=>R.email===n.email&&R.status==="APPROVED")||U(401,"INVALID_CREDENTIALS");return{accessToken:h.id,tokenType:"Bearer",expiresIn:3600,user:h}}let w=fe.filter(h=>o||h.reportedById===e.id),M=Ke.filter(h=>o||h.assigneeId===e.id||fe.find(R=>R.id===h.hazardId).reportedById===e.id);if(A==="dashboard"){let h=S=>(!s.get("from")||S.createdAt>=s.get("from"))&&(!s.get("to")||S.createdAt<s.get("to")),R=w.filter(h),E=M.filter(h),l=(S,p)=>Object.fromEntries(S.map(k=>[k,p(k)])),v=R.map(S=>{let p=ye.find(_=>_.hazardId===S.id);if(!p)return["unassessed"];let k=ze(S)[0],x=Ke.filter(_=>_.hazardId===S.id);return k&&k.baselineVersion===p.version&&k.verifiedActionCount===x.length&&x.every(_=>_.status==="VERIFIED")?["residual",k.level]:["baseline",p.revisions[0].level]}),T=l(["REPORTED","UNDER_REVIEW","CONFIRMED","DISMISSED","CLOSED"],S=>R.filter(p=>p.status===S).length);return{asOf:X(),range:{from:s.get("from"),to:s.get("to")},hazardsByStatus:T,riskLevels:l(["LOW","MEDIUM","HIGH","CRITICAL"],S=>v.filter(p=>p[1]===S).length),riskSources:l(["baseline","residual","unassessed"],S=>v.filter(p=>p[0]===S).length),correctiveActionsByStatus:l(["OPEN","IN_PROGRESS","PENDING_VERIFICATION","VERIFIED"],S=>E.filter(p=>p.status===S).length),overdueActions:E.filter(S=>S.status!=="VERIFIED"&&S.dueAt<X()).length,closedHazards:T.CLOSED,unresolvedEscalations:R.filter(S=>{let p=Oe.filter(k=>k.hazardId===S.id).sort((k,x)=>x.residualVersion-k.residualVersion)[0];return S.status==="CONFIRMED"&&p?.outcome==="ESCALATED"}).length}}if(A==="users"){if(e.role==="ADMIN"||U(403,"FORBIDDEN"),!a){let R=(s.get("search")||"").toLowerCase();return d(g(he).filter(E=>(!s.get("status")||E.status===s.get("status"))&&(E.name+E.email).toLowerCase().includes(R)),"users")}let h=he.find(R=>R.id===a)||U(404,"USER_NOT_FOUND");if(h.id===e.id&&U(409,"INVALID_ACCOUNT_STATE"),i==="role")h.role=n.role;else{let R={approve:["PENDING","APPROVED"],reject:["PENDING","REJECTED"],suspend:["APPROVED","SUSPENDED"],restore:["SUSPENDED","APPROVED"]}[i];(!R||h.status!==R[0])&&U(409,"INVALID_ACCOUNT_STATE"),h.status=R[1],i==="approve"&&(h.approvedAt=X(),h.approvedById=e.id)}return h}if(A==="hazards"){if(!a){if(t==="POST"){let l={id:oe(),organizationId:de.id,reportedById:e.id,reviewedById:null,...n,status:"REPORTED",reviewNotes:null,reviewedAt:null,createdAt:X(),updatedAt:X()};return fe.push(l),l}let E=l=>(l||"").toLowerCase();return d(g(w).filter(l=>(!s.get("status")||l.status===s.get("status"))&&(!s.get("category")||l.category===s.get("category"))&&E(l.location).includes(E(s.get("location")))&&E(l.title+l.description).includes(E(s.get("search")))),"hazards")}let h=w.find(E=>E.id===a)||U(404,"HAZARD_NOT_FOUND"),R=(E,l)=>(h.status!==E&&U(409,"INVALID_HAZARD_STATE"),Object.assign(h,l,{updatedAt:X()}));if(!i)return t==="PATCH"?h.reportedById===e.id?R("REPORTED",n):U(404,"HAZARD_NOT_FOUND"):h;if(i==="residual-risk"){if(D==="history")return d(ze(h),"revisions");if(t!=="POST")return ze(h)[0]||U(404,"RESIDUAL_RISK_NOT_FOUND");c();let E=Tt(h);(ze(h)[0]?.version??0)!==n.version&&U(409,"STALE_RESIDUAL_RISK");let l={id:oe(),organizationId:de.id,hazardId:h.id,version:n.version+1,assessedById:e.id,rationale:n.rationale,baselineVersion:E.bv,verifiedActionCount:E.n,...Ze(n.likelihood,n.severity),createdAt:X()};return ht.push(l),l}if(i==="closure"){let E=Oe.filter(l=>l.hazardId===h.id).sort((l,v)=>v.residualVersion-l.residualVersion)[0];return E?xt(E):U(404,"CLOSURE_DECISION_NOT_FOUND")}if(c(),i==="review")return R("REPORTED",{status:"UNDER_REVIEW",reviewedById:e.id});if(i==="confirm"||i==="dismiss")return R("UNDER_REVIEW",{status:i==="confirm"?"CONFIRMED":"DISMISSED",reviewNotes:n.reviewNotes,reviewedById:e.id,reviewedAt:X()});if(i==="close"){let E=Tt(h),l=ze(h)[0]||U(409,"RESIDUAL_RISK_REQUIRED");(l.version!==n.residualVersion||l.baselineVersion!==E.bv||l.verifiedActionCount!==E.n)&&U(409,"STALE_RESIDUAL_RISK"),Oe.some(S=>S.hazardId===h.id&&S.residualVersion===l.version)&&U(409,"CLOSURE_ALREADY_DECIDED");let v="NOT_REQUIRED";["HIGH","CRITICAL"].includes(l.level)?(n.decision||U(409,"RISK_DECISION_REQUIRED"),n.decision==="ACCEPTED"&&e.role!=="ADMIN"&&U(403,"RISK_ACCEPTANCE_FORBIDDEN"),v=n.decision):n.decision&&U(409,"RISK_DECISION_NOT_APPLICABLE"),v!=="ESCALATED"&&(h.status="CLOSED");let T={id:oe(),organizationId:de.id,hazardId:h.id,residualVersion:l.version,decidedById:e.id,outcome:v,rationale:n.rationale,createdAt:X()};return Oe.push(T),xt(T)}}if(A==="risk-assessments"){let h=ye.filter(E=>w.some(l=>l.id===E.hazardId));if(!a){if(t==="POST"){c();let E=fe.find(v=>v.id===n.hazardId)||U(404,"HAZARD_NOT_FOUND");E.status!=="CONFIRMED"&&U(409,"HAZARD_NOT_CONFIRMED"),ye.some(v=>v.hazardId===E.id)&&U(409,"RISK_ASSESSMENT_EXISTS");let l=Le(E,n.likelihood,n.severity,0);return l.revisions[0].assessedById=e.id,ft(l)}return d(g(h).filter(E=>!s.get("hazardId")||E.hazardId===s.get("hazardId")).map(ft),"assessments")}let R=h.find(E=>E.id===a)||U(404,"RISK_ASSESSMENT_NOT_FOUND");if(i==="history")return d(R.revisions,"revisions");if(t==="PATCH"){c(),fe.find(l=>l.id===R.hazardId).status==="CLOSED"&&U(409,"HAZARD_CLOSED"),R.version!==n.version&&U(409,"STALE_RISK_ASSESSMENT"),R.version++,R.updatedAt=X();let E=R.revisions[0];R.revisions.unshift({version:R.version,assessedById:e.id,...Ze(n.likelihood??E.likelihood,n.severity??E.severity),createdAt:X()})}return ft(R)}if(A==="corrective-actions"){if(!a){if(t==="POST"){c();let v=fe.find(p=>p.id===n.hazardId)||U(404,"HAZARD_NOT_FOUND");(v.status!=="CONFIRMED"||!ye.some(p=>p.hazardId===v.id))&&U(409,"HAZARD_NOT_ELIGIBLE");let T=he.find(p=>p.id===n.assigneeId)||U(404,"ASSIGNEE_NOT_FOUND");T.status!=="APPROVED"&&U(409,"ASSIGNEE_INELIGIBLE");let S=Te(v,n.title,n.description,T,"OPEN",0,0);return S.dueAt=new Date(n.dueAt).toISOString(),S.createdById=S.events[0].actorId=e.id,We(S)}return d(g(M).filter(v=>["hazardId","assigneeId","status"].every(T=>!s.get(T)||v[T]===s.get(T))&&(!s.get("overdue")||(v.status!=="VERIFIED"&&v.dueAt<X())==(s.get("overdue")==="true"))).map(We),"actions")}let h=M.find(v=>v.id===a)||U(404,"CORRECTIVE_ACTION_NOT_FOUND");if(i==="history")return d([...h.events].reverse(),"events");if(t==="GET")return We(h);!o&&h.assigneeId!==e.id&&U(403,"FORBIDDEN"),h.version!==n.version&&U(409,"STALE_CORRECTIVE_ACTION"),fe.find(v=>v.id===h.hazardId).status==="CLOSED"&&U(409,"HAZARD_CLOSED");let R={start:["OPEN","IN_PROGRESS","STARTED"],submit:["IN_PROGRESS","PENDING_VERIFICATION","SUBMITTED"],verify:["PENDING_VERIFICATION","VERIFIED","VERIFIED"],return:["PENDING_VERIFICATION","IN_PROGRESS","RETURNED"]}[i],E=h.status,l="UPDATED";if(i)R||U(404,"NOT_FOUND"),["verify","return"].includes(i)&&c(),h.status!==R[0]&&U(409,"INVALID_CORRECTIVE_ACTION_STATE"),i==="verify"&&(e.id===h.assigneeId||e.id===h.submittedById)&&U(403,"SELF_VERIFICATION_FORBIDDEN"),h.status=R[1],l=R[2],i==="submit"&&(h.completionDetails=n.completionDetails,h.submittedById=e.id),i==="return"&&(h.completionDetails=null,h.submittedById=null);else{h.status!=="IN_PROGRESS"&&!(o&&h.status==="OPEN")&&U(409,"INVALID_CORRECTIVE_ACTION_STATE");let{version:v,...T}=n;Object.assign(h,T)}return h.version++,h.updatedAt=X(),h.events.push({version:h.version,actorId:e.id,kind:l,fromStatus:E,toStatus:h.status,reason:n.reason||null,completionDetails:n.completionDetails||null,createdAt:X()}),We(h)}return U(404,"NOT_FOUND")}globalThis.fetch=async(e,t={})=>{await new Promise(d=>setTimeout(d,90));let r=new URL(e,"https://demo.example"),s=r.pathname.replace("/api/v1/","").split("/").map(decodeURIComponent),n=(t.headers?.Authorization||"").slice(7),o=he.find(d=>d.id===n);try{s[0]!=="auth"&&!o&&U(401,"UNAUTHENTICATED");let d=Nr(o,t.method||"GET",s,r.searchParams,t.body?JSON.parse(t.body):{});return Response.json({success:!0,data:structuredClone(d)})}catch(d){if(!(d instanceof Qe))throw d;return Response.json({success:!1,error:{code:d.c}},{status:d.s})}};var ce=document.createElement("dialog");ce.id="demo-confirm";ce.setAttribute("role","alertdialog");ce.setAttribute("aria-labelledby","demo-confirm-text");ce.innerHTML='<p id="demo-confirm-text"></p><div><button type="button" value="no">Cancel</button><button type="button" value="yes">Continue</button></div>';document.body.append(ce);var Ht=null,et=null;addEventListener("click",e=>{ce.contains(e.target)||(Ht=e.target.closest("button"))},!0);window.confirm=e=>{if(et===e)return et=null,!0;let t=Ht;return ce.firstChild.textContent=e,ce.onclick=r=>{let s=r.target.closest("button")?.value;s&&(ce.close(),!(s!=="yes"||!t?.isConnected)&&(et=e,t.click(),et=null))},ce.showModal(),!1};var xe=class extends Error{constructor(t,r){super("The SafeOps request failed."),this.status=t,this.code=r}};function Mt(e=globalThis.fetch){async function t(r,{token:s,body:n,method:o=n?"POST":"GET"}={}){let d={Accept:"application/json"};n&&(d["Content-Type"]="application/json"),s&&(d.Authorization=`Bearer ${s}`);let g=await e(`/api/v1${r}`,{method:o,headers:d,...n&&{body:JSON.stringify(n)},cache:"no-store",redirect:"error",signal:AbortSignal.timeout(15e3)}),c=await g.json().catch(()=>null);if(!g.ok||c?.success!==!0||!c.data)throw new xe(g.status,c?.error?.code);return c.data}return{login:r=>t("/auth/login",{body:r}),signup:r=>t("/auth/signup",{body:r}),profile:r=>t("/auth/me",{token:r}),dashboard:(r,s)=>{let n=s?`?${new URLSearchParams(s)}`:"";return t(`/dashboard/summary${n}`,{token:r})},listHazards:(r,s)=>t(`/hazards?${new URLSearchParams(s)}`,{token:r}),getHazard:(r,s)=>t(`/hazards/${encodeURIComponent(s)}`,{token:r}),reportHazard:(r,s)=>t("/hazards",{token:r,body:s}),editHazard:(r,s,n)=>t(`/hazards/${encodeURIComponent(s)}`,{token:r,method:"PATCH",body:n}),startHazardReview:(r,s)=>t(`/hazards/${encodeURIComponent(s)}/review`,{token:r,method:"PATCH"}),confirmHazard:(r,s,n)=>t(`/hazards/${encodeURIComponent(s)}/confirm`,{token:r,method:"PATCH",body:n}),dismissHazard:(r,s,n)=>t(`/hazards/${encodeURIComponent(s)}/dismiss`,{token:r,method:"PATCH",body:n}),listAssessments:(r,s)=>t(`/risk-assessments?${new URLSearchParams(s)}`,{token:r}),getAssessment:(r,s)=>t(`/risk-assessments/${encodeURIComponent(s)}`,{token:r}),assessmentHistory:(r,s,n)=>t(`/risk-assessments/${encodeURIComponent(s)}/history?${new URLSearchParams(n)}`,{token:r}),createAssessment:(r,s)=>t("/risk-assessments",{token:r,body:s}),updateAssessment:(r,s,n)=>t(`/risk-assessments/${encodeURIComponent(s)}`,{token:r,body:n,method:"PATCH"}),listActions:(r,s)=>t(`/corrective-actions?${new URLSearchParams(s)}`,{token:r}),getAction:(r,s)=>t(`/corrective-actions/${encodeURIComponent(s)}`,{token:r}),actionHistory:(r,s,n)=>t(`/corrective-actions/${encodeURIComponent(s)}/history?${new URLSearchParams(n)}`,{token:r}),createAction:(r,s)=>t("/corrective-actions",{token:r,body:s}),updateAction:(r,s,n,o="")=>t(`/corrective-actions/${encodeURIComponent(s)}${o?"/"+encodeURIComponent(o):""}`,{token:r,body:n,method:"PATCH"}),approvedUsers:(r,s)=>t(`/users?${new URLSearchParams({...s,status:"APPROVED"})}`,{token:r}),listUsers:(r,s)=>t(`/users?${new URLSearchParams(s)}`,{token:r}),changeUser:(r,s,n,o)=>t(`/users/${encodeURIComponent(s)}/${encodeURIComponent(n)}`,{token:r,body:o,method:"PATCH"}),residualRisk:(r,s)=>t(`/hazards/${encodeURIComponent(s)}/residual-risk`,{token:r}),residualHistory:(r,s,n)=>t(`/hazards/${encodeURIComponent(s)}/residual-risk/history?${new URLSearchParams(n)}`,{token:r}),closureDecision:(r,s)=>t(`/hazards/${encodeURIComponent(s)}/closure`,{token:r}),recordResidual:(r,s,n)=>t(`/hazards/${encodeURIComponent(s)}/residual-risk`,{token:r,body:n}),decideClosure:(r,s,n)=>t(`/hazards/${encodeURIComponent(s)}/close`,{token:r,body:n,method:"PATCH"})}}var Vt={EMPLOYEE:"Employee",SAFETY_OFFICER:"Safety Officer",ADMIN:"Administrator"};function $t(e){let t=e==="EMPLOYEE",r=[{target:"overview",label:"Overview"},{target:"hazard-management",label:t?"My hazards":"Hazards"},{target:"risk",label:t?"My hazard risk":"Risk distribution"},{target:"risk-management",label:"Risk assessments"},{target:"actions",label:t?"My action summary":"Action summary"},{target:"action-management",label:"Corrective actions"}];return(e==="ADMIN"||e==="SAFETY_OFFICER")&&r.push({target:"escalations",label:"Escalations"}),e==="ADMIN"&&r.push({target:"closures",label:"Hazard closures"},{target:"user-management",label:"User Management"}),r}function Pe(e){return Object.hasOwn(Vt,e)?Vt[e]:"Member"}function Gt(e){let t=Object.values(e.hazardsByStatus).reduce((s,n)=>s+n,0),r=Object.values(e.correctiveActionsByStatus).reduce((s,n)=>s+n,0);return{hazards:t,actions:r,empty:t===0&&r===0}}var Bt=864e5;function Yt(e,t){if(!e&&!t)return null;let r=/^\d{4}-\d{2}-\d{2}$/;if(!r.test(e)||!r.test(t))throw new RangeError("Choose both dates.");let s=new Date(`${e}T00:00:00Z`),n=new Date(`${t}T00:00:00Z`);if(!Number.isFinite(+s)||!Number.isFinite(+n)||s.toISOString().slice(0,10)!==e||n.toISOString().slice(0,10)!==t)throw new RangeError("Choose valid dates.");let o=new Date(+n+Bt);if(o<=s||o-s>366*Bt||o.getUTCFullYear()>9999)throw new RangeError("Choose an ordered date range of no more than 366 days.");return{from:s.toISOString(),to:o.toISOString()}}function jt(e,{onEnd:t,now:r=Date.now,schedule:s=setTimeout,cancel:n=clearTimeout}){let o;function d(a="signed-out"){o&&(n(o.timer),o=void 0,t(a))}async function g(a){let i=r(),{accessToken:D,expiresIn:w,user:M}=await e.login(a);if(typeof D!="string"||!D||!Number.isSafeInteger(w)||w<=0||!M)throw new xe(502);o&&n(o.timer);let h=i+w*1e3,R={token:D,expiresAt:h};return o=R,R.timer=s(()=>{o===R&&d("expired")},Math.max(0,h-r())),M}async function c(a){let i=o;if(!i||r()>=i.expiresAt)return d("expired"),null;try{let D=await a(i.token);return o!==i?null:r()>=i.expiresAt?(d("expired"),null):D}catch(D){if(o!==i)return null;if(D.status===401)return d("expired"),null;throw D}}async function A(a,i){let[D,w]=await Promise.all([e.profile(a),i]);return{user:D,data:w}}return{signIn:g,end:d,loadDashboard:a=>c(i=>A(i,e.dashboard(i,a))),loadHazards:a=>c(i=>A(i,e.listHazards(i,a))),loadHazard:a=>c(i=>A(i,e.getHazard(i,a))),reportHazard:a=>c(i=>e.reportHazard(i,a)),editHazard:(a,i)=>c(D=>e.editHazard(D,a,i)),startHazardReview:a=>c(i=>e.startHazardReview(i,a)),confirmHazard:(a,i)=>c(D=>e.confirmHazard(D,a,i)),dismissHazard:(a,i)=>c(D=>e.dismissHazard(D,a,i)),loadAssessments:a=>c(i=>A(i,e.listAssessments(i,a))),loadAssessment:a=>c(i=>A(i,e.getAssessment(i,a))),loadAssessmentHistory:(a,i)=>c(D=>e.assessmentHistory(D,a,i)),createAssessment:a=>c(i=>e.createAssessment(i,a)),updateAssessment:(a,i)=>c(D=>e.updateAssessment(D,a,i)),loadActions:a=>c(i=>A(i,e.listActions(i,a))),loadAction:a=>c(i=>A(i,e.getAction(i,a))),actionHistory:(a,i)=>c(D=>e.actionHistory(D,a,i)),actionHazard:a=>c(i=>e.getHazard(i,a)),createAction:a=>c(i=>e.createAction(i,a)),updateAction:(a,i,D)=>c(w=>e.updateAction(w,a,i,D)),approvedUsers:a=>c(i=>e.approvedUsers(i,a)),loadUsers:a=>c(i=>A(i,e.listUsers(i,a))),changeUser:(a,i,D)=>c(w=>e.changeUser(w,a,i,D)),closureBaseline:a=>c(i=>e.listAssessments(i,{hazardId:a,page:1,limit:1})),closureActions:(a,i)=>c(D=>e.listActions(D,{hazardId:a,page:i,limit:100})),residualRisk:a=>c(i=>e.residualRisk(i,a)),residualHistory:(a,i)=>c(D=>e.residualHistory(D,a,i)),closureDecision:a=>c(i=>e.closureDecision(i,a)),recordResidual:(a,i)=>c(D=>e.recordResidual(D,a,i)),decideClosure:(a,i)=>c(D=>e.decideClosure(D,a,i))}}var _e={REPORTED:"Reported",UNDER_REVIEW:"Under review",CONFIRMED:"Confirmed",DISMISSED:"Dismissed",CLOSED:"Closed"},ge={ELECTRICAL:"Electrical",CHEMICAL:"Chemical",FIRE:"Fire",MECHANICAL:"Mechanical",ERGONOMIC:"Ergonomic",BIOLOGICAL:"Biological",PHYSICAL:"Physical",PSYCHOSOCIAL:"Psychosocial",ENVIRONMENTAL:"Environmental",OTHER:"Other"},tt=1e4,Lr=10;function Ee(e,t=1){let r={page:Math.min(tt,Math.max(1,t)),limit:Lr};for(let s of["search","location"]){let n=(e[s]??"").trim();n&&(r[s]=n)}for(let[s,n]of[["status",_e],["category",ge]])Object.hasOwn(n,e[s])&&(r[s]=e[s]);return r}function Wt(e,t){let r=e?.role==="SAFETY_OFFICER"||e?.role==="ADMIN",s=!!e&&!!t&&e.organizationId===t.organizationId;return{edit:s&&t.reportedById===e.id&&t.status==="REPORTED",startReview:s&&r&&t.status==="REPORTED",decide:s&&r&&t.status==="UNDER_REVIEW"}}function Kt(e,t,r){return e.length>=t&&e.length<=r&&e.isWellFormed()&&!e.includes("\0")}function Zt(e){let t={};for(let[r,s]of[["title",160],["description",4e3],["location",200]]){let n=(e[r]??"").trim();if(!Kt(n,1,s))return{field:r,message:`Enter 1\u2013${s.toLocaleString()} characters.`};t[r]=n}return Object.hasOwn(ge,e.category)?{data:{...t,category:e.category}}:{field:"category",message:"Choose a category."}}function Qt(e){let t=e.trim();return!Kt(t,10,2e3)||(t.match(/[\p{L}\p{N}]/gu)?.length??0)<3?{field:"reviewNotes",message:"Enter 10\u20132,000 characters and include at least three letters or numbers."}:{data:{reviewNotes:t}}}var Tr=new Intl.DateTimeFormat(void 0,{dateStyle:"medium"});function K(e,t,r,s){let n=e.createElement(t);return r&&(n.className=r),s!==void 0&&(n.textContent=s),n}function mt(e,t){let r=Object.hasOwn(_e,t);return K(e,"span",`hazard-badge ${r?"status-"+t.toLowerCase():""}`,r?_e[t]:"Unknown status")}function qt(e,t,r){let s=K(e,"ul","hazard-records");for(let n of t){let o=K(e,"li","hazard-row"),d=K(e,"button","hazard-record-link",n.title);d.type="button",d.addEventListener("click",()=>r(n.id));let g=K(e,"time","",Tr.format(new Date(n.createdAt)));g.dateTime=n.createdAt,o.append(d,mt(e,n.status),K(e,"span","hazard-category-cell",ge[n.category]??"Unknown category"),K(e,"span","hazard-location-cell",n.location),g),s.append(o)}return s}async function ne(e,t,r,s,n){let o=await e(r);if(!o||!n())return null;if(!s||r<=1||t(o).length>0)return{result:o,end:!1};let d=await e(r-1);return d&&n()?{result:d,end:!0}:null}var xr={LOW:"Low",MEDIUM:"Medium",HIGH:"High",CRITICAL:"Critical"};function Fe(e,t){return["ADMIN","SAFETY_OFFICER"].includes(e?.role)&&(!t||t.status==="CONFIRMED")}function Jt(e,t){let{likelihood:r,severity:s}=e;if(![r,s].every(o=>/^[1-5]$/.test(o)))throw new RangeError("Choose whole-number ratings from 1 to 5.");let n={likelihood:Number(r),severity:Number(s)};if(t){if(!Number.isInteger(t.version)||t.version<1||t.version>2147483646)throw new RangeError("Reload the assessment before editing.");return{...n,version:t.version}}if(!e.hazardId)throw new RangeError("Choose a confirmed hazard.");return{...n,hazardId:e.hazardId}}function Ce(e){return`${xr[e.level]??"Unknown"} \xB7 ${e.score}/25`}function Xt({status:e,code:t}){return e===409?t==="STALE_RISK_ASSESSMENT"?{message:"This assessment changed. Reload the latest version before editing again.",reload:!0}:t==="RISK_ASSESSMENT_EXISTS"?{message:"This hazard already has an assessment. Open it from the assessments list."}:t==="HAZARD_CLOSED"?{message:"This assessment is read-only because its hazard is closed.",reload:!0}:{message:"The hazard is no longer eligible for this assessment. Check its status and try again."}:e===403||e===404?{message:"You no longer have access to make this change."}:e===400?{message:"The server rejected the submitted values. Check the ratings and try again."}:{message:"The assessment could not be saved. Check the latest record before retrying."}}function er(e,t,r){let s=K(e,"li");return s.append(K(e,"strong","",`Version ${t.version} \xB7 ${Ce(t)}`),K(e,"span","",`Likelihood ${t.likelihood} \xB7 Severity ${t.severity}`),K(e,"span","",r(t.createdAt)),K(e,"span","",`Assessor ID ${t.assessedById}`)),s}function pt(e,t){return!!e&&!!t&&e.organizationId===t.organizationId&&(e.role==="ADMIN"||e.role==="SAFETY_OFFICER")}function tr(e,t,r,s,n,o){let d=t.status==="CONFIRMED",g=!!r&&!!n&&s.verified&&n.baselineVersion===r.version&&n.verifiedActionCount===s.count,c=!!o&&!!n&&o.residualVersion===n.version,A=pt(e,t)&&d&&!!r&&s.verified,a=A&&g&&!c,i=n?.level==="HIGH"||n?.level==="CRITICAL",D=n?.level==="LOW"||n?.level==="MEDIUM";return{confirmed:d,current:g,alreadyDecided:c,canAssess:A,decisions:a?D?["close"]:i?e.role==="ADMIN"?["escalate","accept"]:["escalate"]:[]:[]}}function rr(e){let t=(e??"").trim();if(t.length<10||t.length>4e3||!t.isWellFormed()||t.includes("\0")||(t.match(/[\p{L}\p{N}]/gu)?.length??0)<3)throw new RangeError("Enter a rationale of 10 to 4,000 characters with at least three letters or numbers.");return t}function sr(e,t){if(![e.likelihood,e.severity].every(s=>/^[1-5]$/.test(s)))throw new RangeError("Enter whole-number ratings from 1 to 5.");let r=t?.version??0;if(!Number.isInteger(r)||r<0||r>2147483646)throw new RangeError("Reload the residual assessment.");return{version:r,likelihood:Number(e.likelihood),severity:Number(e.severity),rationale:rr(e.rationale)}}function nr(e,t,r){let s=t?.version;if(!Number.isInteger(s)||s<1||s>2147483647)throw new RangeError("Reload the latest residual assessment.");let n={residualVersion:s,rationale:rr(e.rationale)};return r==="accept"&&(n.decision="ACCEPTED"),r==="escalate"&&(n.decision="ESCALATED"),n}function ir({status:e,code:t}){let r={STALE_RESIDUAL_RISK:"The residual assessment or its evidence changed.",CLOSURE_ALREADY_DECIDED:"This revision already has a decision. A fresh residual revision is required.",VERIFIED_ACTIONS_REQUIRED:"At least one corrective action is required and all actions must be verified.",HAZARD_NOT_CONFIRMED:"This hazard is no longer confirmed.",BASELINE_REQUIRED:"A baseline assessment is required.",RESIDUAL_RISK_REQUIRED:"A current residual assessment is required.",RISK_DECISION_REQUIRED:"High or critical risk requires explicit acceptance or escalation.",RISK_DECISION_NOT_APPLICABLE:"Low and medium risk use the standard closure decision."};return e===409?{reload:!0,message:(Object.hasOwn(r,t)?r[t]:"The evidence or decision changed.")+" Reload closure data before trying again."}:e===403||e===404?{reload:!0,message:"This operation is no longer available. Reload closure data."}:e===400?{message:"The server rejected the form. Check the ratings and rationale."}:{reload:!0,message:"The outcome could not be confirmed. Reload closure data before trying again."}}async function ar(e,t=()=>!0){let r=0,s=new Set;for(let n=1;n<=1e4&&t();n++){let o=await e(n);if(!o||!t())return null;let{actions:d,limit:g}=o;for(let c of d){if(s.has(c.id))throw new Error("Corrective actions changed during pagination.");if(s.add(c.id),c.status!=="VERIFIED")return{count:1,verified:!1}}if(r+=d.length,d.length<g)return{count:r,verified:r>0}}if(t())throw new Error("Corrective-action evidence exceeds the available pages.");return null}var B=e=>document.getElementById(e),ee=(e,t,r)=>K(document,e,t,r),dr=new Intl.DateTimeFormat(void 0,{dateStyle:"medium",timeStyle:"short"}),Pr={NOT_REQUIRED:"Closed",ACCEPTED:"Closed with administrator acceptance",ESCALATED:"Escalated \xB7 hazard remains confirmed"},_r={close:"Close hazard",escalate:"Escalate residual risk",accept:"Accept residual risk and close"};async function or(e,t){try{return await e}catch(r){if(r.status===404&&r.code===t)return null;throw r}}function gt(e,t,r,s=!1){if(e.replaceChildren(),!t){e.append(ee("p","muted",r));return}e.append(ee("strong","closure-score",Ce(t)),ee("p","","Likelihood "+t.likelihood+" \xB7 Severity "+t.severity+" \xB7 Version "+t.version),ee("p","muted","Assessed "+dr.format(new Date(s?t.createdAt:t.assessedAt))),ee("p","closure-identifier","Assessor ID "+t.assessedById)),s&&e.append(ee("p","muted","Baseline version "+t.baselineVersion+" \xB7 Verified actions "+t.verifiedActionCount),ee("p","hazard-text",t.rationale))}function cr(e,t){let r=B("hazard-closure-panel"),s=B("residual-form"),n=B("closure-form"),o=0,d,g,c,A=!1,a=!1,i=1,D=1;function w(p,k="",x=!1){let _=B(p);_.textContent=k,_.hidden=!k,_.classList.toggle("error",x)}function M(p="",k=!1){w("closure-notice",p,k),B("closure-reload").hidden=!k}function h(){g=void 0,c=void 0,B("closure-evidence").hidden=!0,B("closure-history-pages").hidden=!0,B("closure-history-retry").hidden=!0;for(let p of["closure-baseline","closure-residual","closure-decision-record","closure-checks","closure-history"])B(p).replaceChildren();w("closure-history-notice");for(let[p,k]of[[s,"residual-form-error"],[n,"closure-form-error"]])p.reset(),p.hidden=!0,w(k)}function R(){B("residual-fields").disabled=A||a,B("closure-fields").disabled=A||a}function E(p){B("closure-decision").hidden=!p;let k=B("closure-decision-record");p&&k.replaceChildren(ee("strong","",Pr[p.outcome]??"Decision recorded"),ee("p","muted","Residual revision "+p.residualVersion+" \xB7 "+dr.format(new Date(p.createdAt))),ee("p","closure-identifier","Reviewer ID "+p.decidedById),ee("p","hazard-text",p.rationale))}function l(p,k){let x=[[c.confirmed,"Hazard is confirmed.","Hazard must be confirmed."],[!!p,"Baseline risk assessment recorded.","Create a baseline risk assessment."],[k.count>0,"At least one corrective action recorded.","Create at least one corrective action."],[k.verified,"All corrective actions verified.","Complete and independently verify every corrective action."],[c.current,"Residual risk reflects the current evidence.",g?"Record a fresh residual assessment for the current evidence.":"Record a residual assessment."]];B("closure-checks").replaceChildren(...x.map(([m,u,I])=>ee("li",m?"closure-check-met":"",(m?"Met \xB7 ":"Required \xB7 ")+(m?u:I)))),c.alreadyDecided&&B("closure-checks").append(ee("li","","Required \xB7 Record a new residual revision before making another decision.")),s.hidden=!c.canAssess;let _=c.decisions;n.hidden=!_.length;let H=n.elements.operation;H.replaceChildren(new Option("Choose a decision",""));for(let m of _)H.add(new Option(_r[m],m));_.length===1&&_[0]==="close"&&(H.value="close"),B("closure-decision-hint").textContent=_.includes("close")?"Low and medium residual risk can be closed with a rationale.":_.includes("accept")?"High and critical residual risk require explicit acceptance or escalation.":"An administrator must accept high or critical residual risk to close this hazard. You can escalate it for review."}async function v(p,k){D=p,B("closure-history").replaceChildren(),B("closure-history-pages").hidden=!0,B("closure-history-retry").hidden=!0,w("closure-history-notice","Loading residual revisions\u2026");try{let x=d,_=await ne(u=>e.residualHistory(x,{page:u,limit:10}),u=>u.revisions,p,p>i,()=>k===o);if(!_||k!==o)return;let{result:H,end:m}=_;i=H.page,B("closure-history").replaceChildren(...H.revisions.map(u=>{let I=ee("li");return gt(I,u,"",!0),I})),B("closure-history-pages").hidden=i===1&&H.revisions.length<H.limit,B("closure-history-page").textContent="Page "+i,B("closure-history-previous").disabled=i<=1,B("closure-history-next").disabled=m||i>=1e4||H.revisions.length<H.limit,w("closure-history-notice",m&&H.revisions.length?"You\u2019re on the last page of residual revisions.":H.revisions.length?"":"No residual revisions on this page.")}catch{if(k!==o)return;w("closure-history-notice","Residual risk history could not be loaded.",!0),B("closure-history-retry").hidden=!1}}async function T(p,k=""){let x=++o;d=p,a=!1,i=1,h(),R(),M("Loading closure data\u2026");try{let _=await e.loadHazard(p);if(x!==o||!_)return;let{data:H,user:m}=_;if(t(H,m),x!==o)return;if(H.status!=="CONFIRMED"&&H.status!=="CLOSED"){M("Closure evidence is available for confirmed or closed hazards.");return}let u=pt(m,H)&&H.status==="CONFIRMED",[I,z,P,L]=await Promise.all([e.closureBaseline(p),or(e.residualRisk(p),"RESIDUAL_RISK_NOT_FOUND"),or(e.closureDecision(p),"CLOSURE_DECISION_NOT_FOUND"),u?ar(W=>e.closureActions(p,W),()=>x===o):null]);if(x!==o||!I)return;let F=I.assessments[0];if(g=z,gt(B("closure-baseline"),F,"No baseline assessment has been recorded."),gt(B("closure-residual"),z,"No residual assessment has been recorded.",!0),E(P),B("closure-readiness").hidden=!u,u){if(!L)return;c=tr(m,H,F,L,z,P),l(F,L)}B("closure-evidence").hidden=!1,M(k||(H.status==="CLOSED"?"This hazard is closed and its assessment and decision are read-only.":"")),v(1,x)}catch{if(x!==o)return;M((k?k+" ":"")+"Closure data could not be loaded. The hazard may be outside your access.",!0)}}async function S(p){if(A||a||!c)return;let k=p===s,x=k?"residual-form-error":"closure-form-error",_=Object.fromEntries(new FormData(p));if(k?!c.canAssess:!c.decisions.includes(_.operation))return;let H;try{H=k?sr(_,g):nr(_,g,_.operation)}catch(I){w(x,I.message,!0);return}let m=o,u=d;A=!0,R(),M("Saving\u2026"),w(x);try{let I=await(k?e.recordResidual(u,H):e.decideClosure(u,H));if(m!==o||!I)return;let z=k?"Residual assessment saved.":I.outcome==="ESCALATED"?"Decision recorded. The hazard remains confirmed and requires a fresh residual assessment.":"Hazard closed.";T(u,z)}catch(I){if(m!==o)return;let z=ir(I);z.reload?(a=!0,M(z.message,!0),B("closure-reload").focus()):(M(""),w(x,z.message,!0))}finally{A=!1,R()}}for(let p of[s,n])p.addEventListener("submit",k=>{k.preventDefault(),S(p)});return B("closure-reload").addEventListener("click",()=>{d&&!A&&(B("hazard-closure-title").focus(),T(d))}),B("closure-history-previous").addEventListener("click",()=>void v(i-1,o)),B("closure-history-next").addEventListener("click",()=>void v(i+1,o)),B("closure-history-retry").addEventListener("click",()=>void v(D,o)),{show(p){r.hidden=!1,B("hazard-closure-title").focus(),T(p)},hide(){++o,d=void 0,r.hidden=!0,h(),M()}}}var N=e=>document.getElementById(e),Re=(e,t,r)=>K(document,e,t,r),lr=e=>Object.fromEntries(new FormData(e)),Et=new Intl.DateTimeFormat(void 0,{dateStyle:"medium",timeStyle:"short"});function vt(e,t){for(let[r,s]of Object.entries(t)){let n=Re("option","",s);n.value=r,e.append(n)}}function le(e,t,r=!1){let s=N(e);s.textContent=t,s.hidden=!t,s.classList.toggle("error",r)}function ur(e,t){let r=e.elements[t.field];r.setCustomValidity(t.message),r.reportValidity(),r.focus()}function rt(e){e.reset();for(let t of e.querySelectorAll("input, textarea, select"))t.setCustomValidity("")}function It(e,t){return e.status===404?"This hazard is unavailable or outside your access.":e.status===403?"You do not have permission for this operation.":e.status===400?"The server rejected the submitted values. Check the fields and try again.":t}function fr(e,t){let r=N("hazard-management"),s=N("hazard-filters"),n=N("hazard-editor"),o=N("hazard-review-form"),d=["hazard-list-view","hazard-detail-view","hazard-editor-view"],g=!1,c=0,A=null,a=Ee({}),i,D,w,M=cr(e,(m,u)=>{!g||i!==m.id||(l(u),S(m,u,!1))}),h=N("show-hazard-closure");function R(){M.hide(),h.setAttribute("aria-expanded","false")}vt(N("hazard-status"),_e),vt(N("hazard-category"),ge),vt(N("report-category"),ge);for(let m of[n,o])m.addEventListener("input",({target:u})=>u.setCustomValidity?.(""));function E(m){R();for(let u of d)N(u).hidden=u!==m}function l(m){t(m),le("hazard-scope",m.role==="EMPLOYEE"?"Review hazards you reported.":"Review hazards reported in your organization.")}function v(m,u=!1){let I=N("hazard-list-notice");I.hidden=!m,I.classList.toggle("error",u),N("hazard-list-message").textContent=m,N("retry-hazards").hidden=!u}async function T(m=!1,u=!1){let I=++c,z=u?{...a,page:a.page+1}:a;E("hazard-list-view"),m&&N("hazard-list-title").focus(),u?N("next-hazards").disabled=!0:(N("hazard-results").hidden=!0,N("hazard-pagination").hidden=!0),v("Loading hazards\u2026");try{let P=await e.loadHazards(z);if(!g||I!==c||!P)return;l(P.user);let{hazards:L,page:F,limit:W}=P.data;if(u&&L.length===0){v("You\u2019re on the last page of matching hazards.");return}a=z;let se=N("hazard-results"),f=Re("div","hazard-list-columns");f.setAttribute("aria-hidden","true"),f.append(...["Hazard","Status","Category","Location","Reported"].map(O=>Re("span","",O))),se.replaceChildren(f,qt(document,L,O=>void p(O))),se.hidden=L.length===0,N("hazard-pagination").hidden=L.length===0&&F===1,N("hazard-page").textContent=`Page ${F}`,N("previous-hazards").disabled=F<=1,N("next-hazards").disabled=F>=tt||L.length<W,v(L.length?"":"No hazards match these filters.")}catch(P){g&&I===c&&(u&&(N("next-hazards").disabled=!1),v(It(P,"Hazards could not be loaded. Try again."),!0))}}function S(m,u,I=!0){D=m;let z=Wt(u,m);N("hazard-detail-title").textContent=m.title,N("hazard-detail-status").replaceChildren(mt(document,m.status)),N("hazard-detail-description").textContent=m.description,N("hazard-detail-facts").replaceChildren(...[["Category",ge[m.category]??"Unknown category"],["Location",m.location],["Reported",Et.format(new Date(m.createdAt))],["Updated",Et.format(new Date(m.updatedAt))]].map(([P,L])=>{let F=Re("div");return F.append(Re("dt","",P),Re("dd","",L)),F})),N("hazard-review-state").textContent=m.reviewedAt?`Decision recorded ${Et.format(new Date(m.reviewedAt))}.`:m.status==="UNDER_REVIEW"?"Review is in progress.":"No review decision has been recorded.",le("hazard-review-notes",m.reviewNotes??""),N("edit-hazard").hidden=!z.edit,N("start-hazard-review").hidden=!z.startReview,o.hidden=!z.decide,h.hidden=m.status!=="CONFIRMED"&&m.status!=="CLOSED",N("hazard-detail-card").hidden=!1,I&&N("hazard-detail-title").focus()}async function p(m,u="",I=!1){let z=++c;i=m,D=void 0,E("hazard-detail-view"),N("hazard-detail-card").hidden=!0,N("reload-hazard").hidden=!0,rt(o),le("hazard-detail-notice","Loading hazard\u2026"),N("back-to-hazards").focus();try{let P=await e.loadHazard(m);if(!g||z!==c||!P)return;l(P.user),S(P.data,P.user),le("hazard-detail-notice",u,I)}catch(P){if(!g||z!==c)return;le("hazard-detail-notice",It(P,"This hazard could not be loaded."),!0),N("reload-hazard").hidden=P.status===404}}function k(m){if(!A){if(++c,w=m?.id,E("hazard-editor-view"),rt(n),le("hazard-editor-error",""),N("hazard-editor-title").textContent=w?"Edit hazard report":"Report hazard",N("submit-hazard").textContent=w?"Save changes":"Submit report",m)for(let u of["title","description","category","location"])n.elements[u].value=m[u];N("hazard-editor-title").focus()}}function x(m){for(let u of["hazard-editor-fields","hazard-review-fields","start-hazard-review","report-hazard","edit-hazard","cancel-hazard-edit"])N(u).disabled=m}async function _(m,{id:u,success:I,noticeId:z}){if(A)return;let P={};A=P;let L=c;x(!0),le(z,"Saving changes\u2026");try{let F=await m();g&&L===c&&F&&await p(F.id,I)}catch(F){if(!g||L!==c)return;u&&F.status===409?await p(u,"This hazard changed. The latest report has been loaded.",!0):le(z,It(F,"Changes could not be saved. Try again."),!0)}finally{A===P&&(A=null,x(!1))}}s.addEventListener("submit",m=>{m.preventDefault(),a=Ee(lr(s)),T()}),N("clear-hazard-filters").addEventListener("click",()=>{s.reset(),a=Ee({}),T()}),N("previous-hazards").addEventListener("click",()=>{a={...a,page:Math.max(1,a.page-1)},T(!0)}),N("next-hazards").addEventListener("click",()=>{a.page<tt&&T(!0,!0)}),N("retry-hazards").addEventListener("click",()=>void T(!0)),N("reload-hazard").addEventListener("click",()=>void p(i)),h.addEventListener("click",()=>{h.getAttribute("aria-expanded")==="true"?R():D&&(h.setAttribute("aria-expanded","true"),M.show(D.id))}),N("back-to-hazards").addEventListener("click",()=>void T(!0)),N("report-hazard").addEventListener("click",()=>k()),N("edit-hazard").addEventListener("click",()=>{D&&k(D)}),N("cancel-hazard-edit").addEventListener("click",()=>{w?p(w):T(!0)}),n.addEventListener("submit",m=>{if(m.preventDefault(),A)return;let u=Zt(lr(n));if(!u.data)return ur(n,u);let I=w;_(()=>I?e.editHazard(I,u.data):e.reportHazard(u.data),{id:I,success:I?"Hazard updated.":"Hazard reported.",noticeId:"hazard-editor-error"})}),N("start-hazard-review").addEventListener("click",()=>{let m=i;_(()=>e.startHazardReview(m),{id:m,success:"Review started.",noticeId:"hazard-detail-notice"})}),o.addEventListener("submit",m=>{if(m.preventDefault(),A||!m.submitter)return;let u=Qt(o.elements.reviewNotes.value);if(!u.data)return ur(o,u);let I=i,z=m.submitter.value==="confirm";_(()=>z?e.confirmHazard(I,u.data):e.dismissHazard(I,u.data),{id:I,success:z?"Hazard confirmed.":"Hazard dismissed.",noticeId:"hazard-detail-notice"})});function H(){g=!1,++c,R(),r.hidden=!0}return{show(m){g=!0,r.hidden=!1,m?p(m):T(!0)},hide:H,reset(){H(),s.reset(),rt(n),rt(o),a=Ee({}),i=D=w=void 0,A=null,x(!1),N("hazard-results").replaceChildren();for(let m of["hazard-detail-title","hazard-detail-status","hazard-detail-facts","hazard-detail-description","hazard-review-state","hazard-review-notes","hazard-scope"])N(m).replaceChildren();le("hazard-detail-notice",""),le("hazard-editor-error",""),v("")}}}var b=e=>document.getElementById(e),ve=(e,t,r)=>K(document,e,t,r),Fr=new Intl.DateTimeFormat(void 0,{dateStyle:"medium",timeStyle:"short"}),Ue=e=>Fr.format(new Date(e)),He=10,hr=1e4;function mr(e,t,r){let s=b("risk-management"),n=b("risk-ratings"),o=b("risk-hazard-search"),d=n.elements.hazardId,g=0,c=0,A=1,a=1,i=1,D="",w,M=!1,h=!1,R,E;function l(u,I="",z=!1){let P=b(u);P.textContent=I,P.hidden=!I,P.classList.toggle("error",z)}function v(u,I){R=I,l("risk-notice",u,!!I),b("risk-retry").hidden=!I}function T(u){for(let I of["risk-list","risk-detail","risk-editor"])b(I).hidden=I!==u;v("")}function S(u,I,z){b(`${u}-pages`).hidden=I===1&&z<He,b(`${u}-previous`).disabled=I<=1,b(`${u}-next`).disabled=I>=hr||z<He,b(`${u}-page`).textContent=`Page ${I}`}async function p(u=A){let I=++g;T("risk-list"),b("risk-new").hidden=!0,b("risk-results").replaceChildren(),b("risk-pages").hidden=!0,v("Loading assessments\u2026");try{let z=await ne(W=>e.loadAssessments({page:W,limit:He}),W=>W.data.assessments,u,u>A,()=>I===g);if(!z||I!==g)return;let{result:P,end:L}=z;t(P.user),A=P.data.page;let{assessments:F}=P.data;b("risk-new").hidden=!Fe(P.user),b("risk-results").replaceChildren(...F.map(W=>{let se=ve("li"),f=ve("button","button",`View ${Ce(W)} assessment`);return f.type="button",f.addEventListener("click",()=>void x(W.id)),se.append(f,ve("span","",`Hazard ID ${W.hazardId}`),ve("span","",`Updated ${Ue(W.updatedAt)}`)),se})),S("risk",A,F.length),L&&(b("risk-next").disabled=!0),v(L&&F.length?"You\u2019re on the last page of assessments.":F.length?"":"No assessments on this page.")}catch{I===g&&v("Assessments could not be loaded.",()=>p(u))}}async function k(u,I,z){b("risk-history").replaceChildren(),b("risk-history-pages").hidden=!0,l("risk-history-message","Loading revisions\u2026");try{let P=await ne(W=>e.loadAssessmentHistory(u,{page:W,limit:He}),W=>W.revisions,I,I>a,()=>z===g);if(!P||z!==g)return;let{result:L,end:F}=P;a=L.page,b("risk-history").replaceChildren(...L.revisions.map(W=>er(document,W,Ue))),S("risk-history",a,L.revisions.length),F&&(b("risk-history-next").disabled=!0),l("risk-history-message",F&&L.revisions.length?"You\u2019re on the last page of assessment revisions.":L.revisions.length?"":"No revisions on this page.")}catch{z===g&&(l("risk-history-message"),v("Revision history could not be loaded.",()=>k(u,I,z)))}}async function x(u,I=""){let z=++g;w=void 0,a=1,E=void 0,b("risk-edit").hidden=!0,b("risk-create-action").hidden=!0,T("risk-detail"),b("risk-detail-title").focus(),b("risk-facts").replaceChildren(),b("risk-history").replaceChildren(),b("risk-history-pages").hidden=!0,l("risk-history-message"),v("Loading assessment\u2026");try{let P=await e.loadAssessment(u);if(z!==g||!P)return;let L=P.data,F=await e.loadHazard(L.hazardId);if(z!==g||!F)return;t(F.user),w=L;let W=[["Hazard",F.data.title],["Current risk",Ce(L)],["Likelihood",L.likelihood],["Severity",L.severity],["Version",L.version],["Assessor ID",L.assessedById],["Assessed",Ue(L.assessedAt)],["Created",Ue(L.createdAt)],["Updated",Ue(L.updatedAt)]];b("risk-facts").replaceChildren(...W.map(([se,f])=>{let O=ve("div");return O.append(ve("dt","",se),ve("dd","",f)),O})),b("risk-edit").hidden=!Fe(F.user,F.data),Fe(F.user,F.data)&&(E=[L.hazardId,F.user],b("risk-create-action").hidden=!1),v(I),await k(u,1,z)}catch{z===g&&v("This assessment could not be loaded. It may be outside your access.",()=>x(u))}}async function _(u=1){let I=g,z=++c;d.replaceChildren(new Option("Choose a hazard","")),b("risk-picker-next").disabled=!0,b("risk-picker-previous").disabled=!0,l("risk-picker-message","Loading confirmed hazards\u2026");try{let P=()=>I===g&&z===c,L=D,F=await ne(O=>e.loadHazards(Ee({status:"CONFIRMED",search:L},O)),O=>O.data.hazards,u,u>i,P);if(!F||!P())return;let{result:W,end:se}=F;if(t(W.user),!Fe(W.user))return void p();i=W.data.page;let{hazards:f}=W.data;for(let O of f)d.add(new Option(`${O.title} \u2014 ${O.location}`,O.id));b("risk-picker-previous").disabled=i<=1,b("risk-picker-next").disabled=se||i>=hr||f.length<He,l("risk-picker-message",se&&f.length?"You\u2019re on the last page of confirmed hazards.":f.length?`Confirmed hazards \xB7 Page ${i}`:"No confirmed hazards on this page.")}catch{I===g&&z===c&&v("Confirmed hazards could not be loaded.",()=>_(u))}}function H(u){M||(++g,w=u,h=!1,T("risk-editor"),n.reset(),o.reset(),D="",b("risk-editor-title").textContent=u?"Edit assessment ratings":"New assessment",b("risk-rating-legend").textContent=u?`Ratings \xB7 Version ${u.version}`:"Ratings",b("risk-editor-title").focus(),b("risk-picker").hidden=!!u,d.disabled=!!u,d.required=!u,o.hidden=!!u,l("risk-picker-message"),l("risk-save-error"),b("risk-reload").hidden=!0,b("risk-fields").disabled=!1,u?(n.elements.likelihood.value=u.likelihood,n.elements.severity.value=u.severity):_())}n.addEventListener("submit",async u=>{if(u.preventDefault(),M||h)return;let I=w,z;try{z=Jt(Object.fromEntries(new FormData(n)),I)}catch(L){l("risk-save-error",L.message,!0);return}let P=g;M=!0,b("risk-fields").disabled=!0,b("risk-cancel").disabled=!0,l("risk-save-error"),v("Saving assessment\u2026");try{let L=await(I?e.updateAssessment(I.id,z):e.createAssessment(z));P===g&&L&&x(L.id,"Assessment saved.")}catch(L){if(P!==g)return;let F=Xt(L);h=!!F.reload,v(""),l("risk-save-error",F.message,!0),b("risk-reload").hidden=!h,h&&b("risk-reload").focus()}finally{M=!1,b("risk-fields").disabled=h,b("risk-cancel").disabled=!1}}),b("risk-edit").addEventListener("click",()=>H(w)),b("risk-create-action").addEventListener("click",()=>{E&&r(...E)}),b("risk-new").addEventListener("click",()=>H()),b("risk-back").addEventListener("click",()=>{b("risk-workspace-title").focus(),p()}),b("risk-cancel").addEventListener("click",()=>w?void x(w.id):void p()),b("risk-reload").addEventListener("click",()=>void x(w.id,"Latest assessment loaded.")),b("risk-retry").addEventListener("click",()=>R?.()),b("risk-previous").addEventListener("click",()=>void p(A-1)),b("risk-next").addEventListener("click",()=>void p(A+1)),b("risk-history-previous").addEventListener("click",()=>void k(w.id,a-1,g)),b("risk-history-next").addEventListener("click",()=>void k(w.id,a+1,g)),b("risk-picker-previous").addEventListener("click",()=>void _(i-1)),b("risk-picker-next").addEventListener("click",()=>void _(i+1)),o.addEventListener("submit",u=>{u.preventDefault(),!M&&(D=o.elements.search.value.trim(),_())});function m(){++g,s.hidden=!0}return{show(){s.hidden=!1,b("risk-workspace-title").focus(),p()},hide:m,reset(){m(),w=void 0,E=void 0,h=!1,A=1,n.reset(),o.reset(),d.replaceChildren();for(let u of["risk-results","risk-facts","risk-history"])b(u).replaceChildren();b("risk-edit").hidden=!0,b("risk-create-action").hidden=!0,l("risk-save-error"),l("risk-picker-message"),l("risk-history-message"),v("")}}}var ke={OPEN:"Open",IN_PROGRESS:"In progress",PENDING_VERIFICATION:"Pending verification",VERIFIED:"Verified"},Ur={CREATED:"Created",UPDATED:"Updated",STARTED:"Work started",SUBMITTED:"Submitted for verification",VERIFIED:"Verified",RETURNED:"Returned to work"};function Ve(e){return e?.role==="SAFETY_OFFICER"||e?.role==="ADMIN"}function pr(e,t,r){let s=Ve(e),n=e.role==="EMPLOYEE"&&e.id===t.assigneeId;if(r==="CLOSED"||!s&&!n)return[];switch(t.status){case"OPEN":return s?["plan","notes","start"]:["start"];case"IN_PROGRESS":return s?["plan","notes","submit"]:["notes","submit"];case"PENDING_VERIFICATION":return s?e.id===t.assigneeId||e.id===t.submittedById?["return"]:["verify","return"]:[];default:return[]}}var Hr=/^(?:[\da-f]{8}-[\da-f]{4}-[1-8][\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/i;function st(e,t){if(!Hr.test(e?.trim()))throw new RangeError("Enter a valid "+t+" UUID.");return e.trim().toLowerCase()}function it(e,t=1){let r={page:Math.min(1e4,Math.max(t,1)),limit:10};return e.hazardId?.trim()&&(r.hazardId=st(e.hazardId,"hazard")),e.assigneeId?.trim()&&(r.assigneeId=st(e.assigneeId,"assignee")),Object.hasOwn(ke,e.status)&&(r.status=e.status),(e.overdue==="true"||e.overdue==="false")&&(r.overdue=e.overdue),r}function Me(e,t,r,s=!1){let n=e?.trim()??"";if(!n||n.length>r||!n.isWellFormed()||n.includes("\0"))throw new RangeError(t+" must contain 1 to "+r+" valid characters.");if(s&&(n.length<10||(n.match(/[\p{L}\p{N}]/gu)?.length??0)<3))throw new RangeError(t+" must contain 10 to 4,000 characters and at least three letters or numbers.");return n}function nt(e){let t=new Date(e);return new Date(+t-t.getTimezoneOffset()*6e4).toISOString().slice(0,16)}function gr(e,t,r){let s={};if(e!=="create"){if(!Number.isInteger(r?.version)||r.version<1||r.version>2147483646)throw new RangeError("Reload the action before saving.");s.version=r.version}if(e==="create"||e==="plan"){let n={title:Me(t.title,"Title",160),description:Me(t.description,"Action plan",4e3),assigneeId:st(t.assigneeId,"assignee")},o=new Date(t.dueAt);if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(t.dueAt)||!Number.isFinite(+o)||nt(o)!==t.dueAt)throw new RangeError("Enter a valid local due date and time.");if(e==="create")return{...n,dueAt:o.toISOString(),hazardId:st(t.hazardId,"hazard")};for(let d of Object.keys(n))n[d]!==r[d]&&(s[d]=n[d]);if(t.dueAt!==nt(r.dueAt)&&(s.dueAt=o.toISOString()),Object.keys(s).length===1)throw new RangeError("Change at least one plan or assignment field.")}return e==="notes"&&(s.workNotes=Me(t.workNotes,"Work notes",4e3)),e==="submit"&&(s.completionDetails=Me(t.completionDetails,"Completion details",4e3,!0)),e==="return"&&(s.reason=Me(t.reason,"Return reason",4e3,!0)),s}function Er({status:e,code:t}){let r={STALE_CORRECTIVE_ACTION:"Someone changed this action after you opened it.",INVALID_CORRECTIVE_ACTION_STATE:"This operation is unavailable in the current state.",HAZARD_CLOSED:"The linked hazard is closed.",HAZARD_NOT_ELIGIBLE:"Choose a confirmed hazard with an existing risk assessment.",HAZARD_NOT_FOUND:"The hazard was not found or is outside your access.",ASSIGNEE_NOT_FOUND:"The assignee was not found in your organization.",ASSIGNEE_INELIGIBLE:"Choose an approved, undeleted assignee.",SELF_VERIFICATION_FORBIDDEN:"The assignee or submitter cannot verify this action."},s=Object.hasOwn(r,t)?r[t]:void 0;return e===409&&!["HAZARD_NOT_ELIGIBLE","ASSIGNEE_INELIGIBLE"].includes(t)?{reload:!0,message:(s??"The action changed or is no longer editable.")+" Reload current data before trying again."}:{reload:!1,message:s??(e===400?"The server rejected the submitted values.":e===403||e===404?"This operation is outside your access.":"The action could not be saved. Check its current state before trying again.")}}function vr(e,t,r){let s=K(e,"li"),n=(d,g)=>s.append(K(e,d,"",g));n("strong","Version "+t.version+" \xB7 "+(Ur[t.kind]??"Action updated"));let o=[t.fromStatus,t.toStatus].filter(Boolean).map(d=>ke[d]);return n("span",o.join(" \u2192 ")),n("span",r(t.createdAt)),n("span","Actor ID "+t.actorId),t.reason&&n("span","Return reason: "+t.reason),t.completionDetails&&n("span","Completion: "+t.completionDetails),s}var y=e=>document.getElementById(e),te=(e,t,r)=>K(document,e,t,r),Mr=new Intl.DateTimeFormat(void 0,{dateStyle:"medium",timeStyle:"short"}),Be=e=>Mr.format(new Date(e)),yt={create:["New corrective action","Action created."],plan:["Edit plan or assignment","Action plan saved."],notes:["Edit work notes","Work notes saved."],start:["Start work","Work started."],submit:["Submit for verification","Completion submitted."],verify:["Verify action","Action verified."],return:["Return to work","Action returned to work."]},at={create:["hazardId","title","description","assigneeId","dueAt"],plan:["title","description","assigneeId","dueAt"],notes:["workNotes"],submit:["completionDetails"],return:["reason"]};function ot(e,t,r="button"){let s=te("button",r,e);return s.type="button",s.addEventListener("click",t),s}function Ir(e,t,r){let s=y("action-management"),n=y("action-form"),o=y("action-filters"),d=0,g=0,c=!1,A=!1,a,i,D,w=it({}),M=1,h=1,R="",E;for(let[f,O]of Object.entries(ke))y("action-filter-status").add(new Option(O,f));function l(f,O="",$=!1){let Y=y(f);Y.textContent=O,Y.hidden=!O,Y.classList.toggle("error",$)}function v(f,O,$="Retry"){E=O,l("action-notice",f,!!O),y("action-retry").hidden=!O,y("action-retry").textContent=$}function T(f){for(let O of["action-list","action-detail","action-editor"])y(O).hidden=O!==f;f!=="action-editor"&&y("action-user-options").replaceChildren(),v("")}function S(f,O,$){y(f+"-pages").hidden=O===1&&$<10,y(f+"-page").textContent="Page "+O,y(f+"-previous").disabled=O<=1,y(f+"-next").disabled=O>=1e4||$<10}function p(f){a=f,t(a)}async function k(f){try{return await e.actionHazard(f)}catch{return null}}function x(f){return f?ot(f.title,()=>r(f.id),"hazard-record-link"):te("span","muted","Unavailable")}function _(f){return f.assigneeId===a.id?a.name+" (you)":f.assigneeId}function H(f,O){let $=te("tr");$.setAttribute("role","row");let Y=[["Title",ot(f.title,()=>void I(f.id),"hazard-record-link")],["Status",te("span","hazard-badge action-"+f.status.toLowerCase(),ke[f.status])],["Assignee",te("span","",_(f))],["Due date",te("time","",Be(f.dueAt))],["Hazard",x(O)]];Y[3][1].dateTime=f.dueAt;for(let[V,Z]of Y){let j=te("td");j.setAttribute("role","cell"),j.append(te("span","action-mobile-label",V),Z),j.firstChild.setAttribute("aria-hidden","true"),$.append(j)}return $}async function m(f=!1){let O=++d,$=w;i=void 0,A=!1,T("action-list"),y("action-table").hidden=!0,y("action-results").replaceChildren(),y("action-pages").hidden=!0,y("action-new").hidden=!0,v("Loading actions\u2026");try{let Y=await ne(ae=>e.loadActions({...$,page:ae}),ae=>ae.data.actions,$.page,f,()=>O===d);if(!Y||O!==d)return;let{result:V,end:Z}=Y;p(V.user);let{actions:j,page:Q}=V.data,ie=[...new Set(j.map(ae=>ae.hazardId))],q=await Promise.all(ie.map(k));if(O!==d)return;w={...$,page:Q};let Se=new Map(ie.map((ae,zr)=>[ae,q[zr]]));y("action-results").replaceChildren(...j.map(ae=>H(ae,Se.get(ae.hazardId)))),y("action-table").hidden=!j.length,y("action-new").hidden=!Ve(a),S("action",Q,j.length),Z&&(y("action-next").disabled=!0),v(Z&&j.length?"You\u2019re on the last page of matching actions.":j.length?"":"No actions match these filters on this page.")}catch{O===d&&v("Corrective actions could not be loaded.",()=>m(f))}}async function u(f,O,$){y("action-history").replaceChildren(),y("action-history-pages").hidden=!0,l("action-history-message","Loading history\u2026");try{let Y=await ne(j=>e.actionHistory(f,{page:j,limit:10}),j=>j.events,O,O>M,()=>$===d);if(!Y||$!==d)return;let{result:V,end:Z}=Y;M=V.page,y("action-history").replaceChildren(...V.events.map(j=>vr(document,j,Be))),S("action-history",M,V.events.length),Z&&(y("action-history-next").disabled=!0),l("action-history-message",Z&&V.events.length?"You\u2019re on the last page of action history.":V.events.length?"":"No events on this page.")}catch{if($!==d)return;let Y=y("action-history-message");l("action-history-message","Action history could not be loaded.",!0),Y.append(document.createTextNode(" "),ot("Retry history",()=>void u(f,O,$)))}}async function I(f,O=""){let $=++d;i=void 0,A=!1,M=1,T("action-detail");for(let Y of["action-facts","action-text","action-controls","action-history"])y(Y).replaceChildren();y("action-history-pages").hidden=!0,y("action-title").textContent="Action details",y("action-title").focus(),l("action-history-message"),v("Loading action\u2026");try{let Y=await e.loadAction(f);if($!==d||!Y)return;let V=Y.data,Z=await k(V.hazardId);if($!==d)return;p(Y.user),i=V,y("action-title").textContent=V.title;let j=[["Status",ke[V.status]],["Assignee",_(V)],["Due",Be(V.dueAt)],["Hazard",x(Z)],...Z?[["Hazard ID",Z.id]]:[],["Created",Be(V.createdAt)],["Updated",Be(V.updatedAt)],["Version",V.version]];y("action-facts").replaceChildren(...j.map(([Q,ie])=>{let q=te("div"),Se=te("dd");return typeof ie=="object"?Se.append(ie):Se.textContent=ie,q.append(te("dt","",Q),Se),q})),y("action-text").replaceChildren(...[["Action plan",V.description],["Work notes",V.workNotes],["Completion details",V.completionDetails]].map(([Q,ie])=>{let q=te("section","action-description");return q.append(te("h3","",Q),te("p","hazard-text",ie||"None recorded.")),q})),y("action-controls").replaceChildren(...pr(a,V,Z?.status).map(Q=>ot(yt[Q][0],()=>at[Q]?P(Q):void F(Q)))),v(O),u(f,1,$)}catch{$===d&&v("This action could not be loaded. It may be outside your access.",()=>I(f))}}async function z(f=1){let O=d,$=++g,Y=y("action-user-options");Y.replaceChildren(new Option("Choose an approved user","")),y("action-users-next").disabled=!0,y("action-users-previous").disabled=!0,l("action-user-message","Loading approved users\u2026");try{let V=()=>O===d&&$===g,Z=R,j=await ne(q=>e.approvedUsers({page:q,limit:10,...Z&&{search:Z}}),q=>q.users,f,f>h,V);if(!j||!V())return;let{result:Q,end:ie}=j;h=Q.page;for(let q of Q.users)Y.add(new Option(q.name+" \xB7 "+q.email,q.id));y("action-users-previous").disabled=h<=1,y("action-users-next").disabled=ie||h>=1e4||Q.users.length<10,l("action-user-message",ie&&Q.users.length?"You\u2019re on the last page of approved users.":Q.users.length?"Approved users \xB7 Page "+h:"No approved users on this page.")}catch{O===d&&$===g&&l("action-user-message","The directory is unavailable. Enter an approved assignee ID or try searching again.",!0)}}function P(f,O=""){if(c||A)return;++d,D=f,T("action-editor"),n.reset(),y("action-fields").disabled=!1,l("action-save-error"),y("action-editor-title").textContent=yt[f][0],y("action-editor-title").focus();for(let Y of n.querySelectorAll("[data-action-field]")){let V=Y.dataset.actionField;Y.hidden=!at[f].includes(V);let Z=n.elements.namedItem(V);Z.disabled=Y.hidden,Z.required=!Y.hidden,!Y.hidden&&i?.[V]&&(Z.value=V==="dueAt"?nt(i[V]):i[V])}f==="create"&&(n.elements.hazardId.value=O);let $=a.role==="ADMIN"&&at[f].includes("assigneeId");y("action-directory").hidden=!$,$&&(R="",z())}function L(f){y("action-fields").disabled=f,y("action-cancel").disabled=f,y("action-back").disabled=f;for(let O of y("action-controls").querySelectorAll("button"))O.disabled=f}async function F(f,O={}){if(c||A)return;let $=i,Y;try{Y=gr(f,O,$)}catch(Z){l("action-save-error",Z.message,!0);return}let V=d;c=!0,l("action-save-error"),L(!0),v("Saving action\u2026");try{let Z=["start","submit","verify","return"].includes(f)?f:"",j=await(f==="create"?e.createAction(Y):e.updateAction($.id,Y,Z));V===d&&j&&I(j.id,yt[f][1])}catch(Z){if(V!==d)return;let j=Er(Z);A=j.reload,A?(v(j.message,$?()=>I($.id,"Latest action loaded."):m,"Reload current data"),y("action-retry").focus()):at[f]?(v(""),l("action-save-error",j.message,!0)):l("action-notice",j.message,!0)}finally{c=!1,L(A),y("action-cancel").disabled=!1,y("action-back").disabled=!1}}o.addEventListener("submit",f=>{f.preventDefault();try{w=it(Object.fromEntries(new FormData(o))),l("action-filter-error"),m()}catch(O){l("action-filter-error",O.message,!0)}}),y("action-clear").addEventListener("click",()=>{o.reset(),o.requestSubmit()});function W(f){w={...w,page:Math.min(1e4,Math.max(1,w.page+f))},m(f>0)}y("action-previous").addEventListener("click",()=>W(-1)),y("action-next").addEventListener("click",()=>W(1)),y("action-back").addEventListener("click",()=>{y("action-workspace-title").focus(),m()}),y("action-new").addEventListener("click",()=>P("create")),y("action-retry").addEventListener("click",()=>E?.()),y("action-cancel").addEventListener("click",()=>i?void I(i.id):void m()),y("action-history-previous").addEventListener("click",()=>void u(i.id,M-1,d)),y("action-history-next").addEventListener("click",()=>void u(i.id,M+1,d)),y("action-find-users").addEventListener("click",()=>{R=y("action-user-search").value.trim(),z()}),y("action-user-search").addEventListener("keydown",f=>{f.key==="Enter"&&(f.preventDefault(),y("action-find-users").click())}),y("action-users-previous").addEventListener("click",()=>void z(h-1)),y("action-users-next").addEventListener("click",()=>void z(h+1)),y("action-user-options").addEventListener("change",f=>{f.target.value&&(n.elements.assigneeId.value=f.target.value)}),y("action-assign-self").addEventListener("click",()=>{Ve(a)&&(n.elements.assigneeId.value=a.id,n.elements.assigneeId.focus())}),n.addEventListener("submit",f=>{f.preventDefault(),F(D,Object.fromEntries(new FormData(n)))});function se(){++d,s.hidden=!0,y("action-user-options").replaceChildren()}return{show(f){s.hidden=!1,A=!1,f?.hazardId&&Ve(f.user)&&!c?(i=void 0,p(f.user),P("create",f.hazardId)):(y("action-workspace-title").focus(),m())},hide:se,reset(){se(),i=a=void 0,A=!1,D=void 0,o.reset(),n.reset(),w=it({});for(let f of["action-results","action-history","action-facts","action-text","action-controls","action-user-options"])y(f).replaceChildren();for(let f of["action-title","action-filter-error","action-save-error","action-user-message","action-history-message"])l(f);v("")}}}var G=e=>document.getElementById(e),Vr={PENDING:"Pending",APPROVED:"Approved",REJECTED:"Rejected",SUSPENDED:"Suspended"},At=10;function Br(e,t){return e.role!=="ADMIN"||e.id===t.id||e.organizationId!==t.organizationId?[]:t.status==="PENDING"?t.role==="ADMIN"?["approve"]:["approve","reject"]:t.status==="APPROVED"&&["EMPLOYEE","SAFETY_OFFICER"].includes(t.role)?["suspend","role"]:t.status==="SUSPENDED"?["restore"]:[]}function yr(e,t){let r=G("signup-form"),s=G("signup-submit");function n(o){G("login-title").textContent=o?"Request an account":"Sign in to SafeOps",G("login-description").textContent=o?"Use the organization slug supplied by your administrator. New accounts start as Employees and require approval.":"Use your approved SafeOps account to open the operations dashboard.",G("login-form").hidden=o,G("signup-switch-row").hidden=o,G("show-signup").setAttribute("aria-expanded",String(o)),r.hidden=!o,t(""),G(o?"signup-name":"login-title").focus()}G("show-signup").addEventListener("click",()=>n(!0)),G("signup-back").addEventListener("click",()=>{r.reset(),n(!1)}),r.addEventListener("submit",async o=>{if(o.preventDefault(),s.disabled)return;let{name:d,email:g,organizationSlug:c,password:A}=Object.fromEntries(new FormData(r));if(!d.trim()||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(c.trim())){t("Enter your name and the organization slug supplied by your administrator.",!0);return}if(!A.isWellFormed()||[...A].length<12||new TextEncoder().encode(A).length>72){t("Choose a password of at least 12 Unicode characters and at most 72 UTF-8 bytes.",!0),G("signup-password").focus();return}s.disabled=!0,G("signup-back").disabled=!0,t("Submitting your request\u2026");try{await e.signup({name:d.trim(),email:g.trim(),organizationSlug:c.trim(),password:A}),r.reset(),n(!1),t("If eligible, your registration is pending administrator approval. Sign in after your administrator approves it.")}catch(a){t(a.status===429?"Too many requests. Try again later.":a.status===400?"Check the name, organization slug, email, and password requirements.":"The request could not be confirmed. Contact your administrator before retrying.",!0)}finally{r.elements.password.value="",s.disabled=!1,G("signup-back").disabled=!1}})}function Ar(e,t){let r=G("user-management"),s=G("users-list"),n=G("users-table"),o=G("users-filters"),d=(E,l,v)=>K(document,E,l,v),g=0,c=1,A="",a=!1;function i(E="",l=!1){let v=G("users-notice");v.textContent=E,v.hidden=!E,v.classList.toggle("error",l)}function D(E,l){let v=d("div","users-row users-grid");v.setAttribute("role","row");let T=d("div","users-identity");T.append(d("strong","",l.name),d("span","muted",l.email));let S=d("div","users-controls");for(let x of Br(E,l)){let _=l.role==="EMPLOYEE"?"SAFETY_OFFICER":"EMPLOYEE",H={approve:"Approve",reject:"Reject",suspend:"Suspend",restore:"Restore",role:"Make "+Pe(_)}[x],m=d("button",x==="approve"?"button primary":"button",H);m.type="button",m.setAttribute("aria-label",H+" "+l.name),m.addEventListener("click",()=>void h(l,x,H,_)),S.append(m)}S.childElementCount||S.append(d("span","muted","No actions available"));let p=d("span","users-badge users-badge--"+l.status.toLowerCase(),Vr[l.status]);function k(x,_,H){let m=d("div",x);if(m.setAttribute("role","cell"),H){let u=d("span","users-cell-label",H);u.setAttribute("aria-hidden","true"),m.append(u)}return m.append(_),m}return v.append(k("",T),k("",d("span","",Pe(l.role)),"Role"),k("",p,"Account status"),k("users-action-cell",S,"Actions")),v}function w(E){for(let l of r.querySelectorAll("button, select"))l.disabled=E}async function M(E,l=""){let v=++g;s.replaceChildren(),n.hidden=!0,G("users-pagination").hidden=!0,w(!0),i("Loading organization users\u2026");try{let T=await ne(x=>e.loadUsers({page:x,limit:At,...A&&{status:A}}),x=>x.data.users,E,E>c,()=>v===g);if(!T||v!==g)return;let{user:S,data:p}=T.result;if(t(S),S.role!=="ADMIN"){i("Only administrators can manage users.",!0);return}c=p.page,s.replaceChildren(...p.users.map(x=>D(S,x))),n.hidden=p.users.length===0,G("users-slug").textContent=S.organization?.slug||"",G("users-organization").hidden=!S.organization?.slug,G("users-page").textContent="Page "+c,G("users-pagination").hidden=c===1&&p.users.length<At,w(!1),G("users-previous").disabled=c===1,G("users-next").disabled=T.end||p.users.length<At||c>=1e4;let k=A?"No users match this status. Choose another status or select All statuses.":"No users to display.";i([l,p.users.length?T.end?"You\u2019re on the last page of users.":"":k].filter(Boolean).join(" ")),l&&document.activeElement===document.body&&G("users-notice").focus()}catch(T){v===g&&(w(!1),i(T.status===403?"Only administrators can manage users.":"Could not load users. Select Refresh users to retry.",!0))}}async function h(E,l,v,T){if(a||!window.confirm(v+" for "+E.name+"?"))return;a=!0;let S=g;w(!0),i("Updating account\u2026");try{await e.changeUser(E.id,l,l==="role"?{role:T}:void 0)&&S===g&&await M(c,"Account updated.")}catch(p){if(S!==g)return;w(!1),G("users-previous").disabled=c===1,G("users-next").disabled=!0;for(let k of s.querySelectorAll("button"))k.disabled=!0;i(p.status===409?"The account is no longer eligible for that change. Refresh users before trying again.":p.status===403||p.status===404?"That account or action is no longer available. Refresh users.":"Could not confirm the change. Refresh users before trying again.",!0)}finally{a=!1}}o.addEventListener("submit",E=>{E.preventDefault(),A=o.elements.status.value,c=1,M(1)}),G("users-refresh").addEventListener("click",()=>void M(c)),G("users-previous").addEventListener("click",()=>void M(c-1)),G("users-next").addEventListener("click",()=>void M(c+1));function R(){g++,r.hidden=!0,s.replaceChildren(),G("users-slug").textContent="",G("users-organization").hidden=!0,i()}return{show(){r.hidden=!1,G("users-title").focus(),M(c)},hide:R,reset(){R(),o.reset(),A="",c=1}}}var C=e=>document.getElementById(e),$e=C("login-form"),Ye=C("range-form"),De=C("metrics"),dt=C("dashboard-status"),ue=C("navigation-toggle"),Ct=new Intl.NumberFormat,$r=new Intl.DateTimeFormat(void 0,{dateStyle:"medium",timeStyle:"short"}),ct=null,Ge=0,Rt,ut="overview",br=Mt();yr(br,lt);var Ie=jt(br,{onEnd(e){ue.setAttribute("aria-expanded","false"),Ge++,St.reset(),zt.reset(),Ot.reset(),Nt.reset(),ut="overview",C("dashboard-content").hidden=!1,C("workspace-path").textContent="Operations / Dashboard",ct=null,Ye.reset(),C("filter").open=!1,C("range-error").hidden=!0,C("range-label").textContent="All time",C("dashboard-view").hidden=!0,De.hidden=!0,De.removeAttribute("aria-busy"),Rt=void 0,C("navigation").replaceChildren();for(let t of["key-metrics","hazard-chart","risk-chart","risk-sources","action-chart"])C(t).replaceChildren();C("snapshot").textContent="";for(let t of["organization","workspace-role","top-role","avatar","user-name","user-role","dashboard-scope"])C(t).textContent="";C("login-view").hidden=!1,C("skip-link").href="#login-title",lt(e==="expired"?"Your session expired. Sign in again to continue.":"You signed out."),C("login-title").focus()}}),St=fr(Ie,we),zt=mr(Ie,we,(e,t)=>Lt("action-management",{hazardId:e,user:t})),Ot=Ir(Ie,we,e=>Lt("hazard-management",e)),Nt=Ar(Ie,we),kt={"hazard-management":{view:St,label:"Hazards",heading:"hazard-list-title"},"risk-management":{view:zt,label:"Risk assessments",heading:"risk-workspace-title"},"action-management":{view:Ot,label:"Corrective actions",heading:"action-workspace-title"},"user-management":{view:Nt,label:"User Management",heading:"users-title"}};function Lt(e,t){let r=kt[e];Dt(C("navigation").querySelector(`[data-section="${e}"]`)),C("dashboard-content").hidden=!0,C("workspace-path").textContent="Operations / "+r.label,C("skip-link").href="#"+r.heading;for(let{view:s}of Object.values(kt))s!==r.view&&s.hide();r.view.show(t)}function re(e,t,r){let s=document.createElement(e);return t&&(s.className=t),r!==void 0&&(s.textContent=r),s}function lt(e,t=!1){let r=C("login-notice");r.textContent=e,r.classList.toggle("error",t),r.hidden=!e}function we(e){let t=Pe(e.role);if(C("organization").textContent=e.organization?.name||"SafeOps workspace",C("workspace-role").textContent=e.role==="EMPLOYEE"?"Personal overview":"Organization overview",C("top-role").textContent=t,C("user-name").textContent=e.name,C("user-role").textContent=t,C("avatar").textContent=e.name.trim().split(/\s+/).slice(0,2).map(s=>[...s][0]).join("").toUpperCase(),C("dashboard-scope").textContent=e.role==="EMPLOYEE"?"Track the hazards you reported and corrective work you can access.":"Track hazards, risk levels, and corrective work across your organization.",Rt===e.role)return;Rt=e.role,C("navigation").replaceChildren(...$t(e.role).map(({target:s,label:n})=>{let o=re("a","nav-link",n);return o.href="#"+s,o.dataset.section=s,s===ut&&o.setAttribute("aria-current","location"),o}))}ue.addEventListener("click",()=>{ue.setAttribute("aria-expanded",String(ue.getAttribute("aria-expanded")==="false"))});C("sidebar-menu").addEventListener("keydown",e=>{e.key==="Escape"&&ue.getAttribute("aria-expanded")==="true"&&ue.offsetWidth&&(ue.setAttribute("aria-expanded","false"),ue.focus())});C("navigation").addEventListener("click",e=>{let t=e.target.closest("a");if(!t)return;ue.setAttribute("aria-expanded","false");let r=t.dataset.section;if(Object.hasOwn(kt,r)){e.preventDefault(),Lt(r);return}let s=C("dashboard-content").hidden;St.hide(),zt.hide(),Ot.hide(),Nt.hide(),C("skip-link").href="#overview",C("dashboard-content").hidden=!1,C("workspace-path").textContent="Operations / Dashboard";let n=C(r);if(s){e.preventDefault(),Dt(t),je().then(()=>{ut!==r||!n||n.closest("[hidden]")||(n.tabIndex=-1,n.focus())});return}if(!n||n.closest("[hidden]")){e.preventDefault(),dt.focus();return}Dt(t),n.tabIndex=-1,n.focus({preventScroll:!0})});function Dt(e){ut=e.dataset.section,C("navigation").querySelector("[aria-current]")?.removeAttribute("aria-current"),e.setAttribute("aria-current","location")}var Gr=[["REPORTED","Reported","blue"],["UNDER_REVIEW","Under review","amber"],["CONFIRMED","Confirmed","teal"],["DISMISSED","Dismissed","slate"],["CLOSED","Closed","green"]],Yr=[["LOW","Low","green"],["MEDIUM","Medium","amber"],["HIGH","High","orange"],["CRITICAL","Critical","red"]],jr=[["OPEN","Open","blue"],["IN_PROGRESS","In progress","teal"],["PENDING_VERIFICATION","Pending verification","amber"],["VERIFIED","Verified","green"]];function bt(e,t,r){let s=re("ul","chart-list"),n=Object.values(r).reduce((o,d)=>o+d,0);for(let[o,d,g]of t){let c=re("li","chart-row"),A=re("div","chart-caption");A.append(re("span","",d),re("strong","",Ct.format(r[o])));let a=re("meter",`bar ${g}`);a.min=0,a.max=n||1,a.value=r[o],a.setAttribute("aria-hidden","true"),c.append(A,a),s.append(c)}e.replaceChildren(s)}function Wr(e){let t=Gt(e),r=[["hazard-total","Visible hazards",t.hazards,"blue","All hazard statuses"],["overdue","Overdue actions",e.overdueActions,"orange","Past due and unverified"],["closures","Closed hazards",e.closedHazards,"green","Closure recorded"],["escalations","Unresolved escalations",e.unresolvedEscalations,"red","Confirmed hazards awaiting a decision"]];C("key-metrics").replaceChildren(...r.map(([s,n,o,d,g])=>{let c=re("section",`kpi ${d}`);return c.id=s,c.append(re("h2","",n),re("p","kpi-value",Ct.format(o)),re("p","kpi-description",g)),c})),bt(C("hazard-chart"),Gr,e.hazardsByStatus),bt(C("risk-chart"),Yr,e.riskLevels),bt(C("action-chart"),jr,e.correctiveActionsByStatus),C("risk-sources").replaceChildren(...[["Baseline",e.riskSources.baseline],["Residual",e.riskSources.residual],["Unassessed",e.riskSources.unassessed]].map(([s,n])=>{let o=re("div");return o.append(re("dt","",s),re("dd","",Ct.format(n))),o})),C("snapshot").textContent=`As of ${$r.format(new Date(e.asOf))}`,C("snapshot").hidden=!1,De.hidden=!1,wt(t.empty?"No hazards or corrective actions are visible in this date range.":"")}function wt(e,t=!1){C("dashboard-status-text").textContent=e,dt.hidden=!e,dt.tabIndex=-1,dt.classList.toggle("error",t),C("retry").hidden=!t}async function je(){let e=++Ge,t=C("refresh");t.disabled=!0,De.hidden=!0,C("snapshot").hidden=!0,De.setAttribute("aria-busy","true"),wt("Loading dashboard\u2026");try{let r=await Ie.loadDashboard(ct);if(e!==Ge||!r)return;we(r.user),Wr(r.data)}catch{e===Ge&&wt("The dashboard could not be loaded. Try again in a moment.",!0)}finally{e===Ge&&(t.disabled=!1,De.removeAttribute("aria-busy"))}}$e.addEventListener("submit",async e=>{e.preventDefault();let t=C("login-button");if(!t.disabled){t.disabled=!0,t.textContent="Signing in\u2026",lt("");try{let r=await Ie.signIn({email:$e.elements.email.value.trim(),password:$e.elements.password.value});$e.reset(),we(r),C("login-view").hidden=!0,C("dashboard-view").hidden=!1,C("skip-link").href="#overview",C("dashboard-title").focus(),je()}catch(r){let s=r.status===401?"Sign-in failed. Check your credentials and account approval.":r.status===429?"Too many sign-in attempts. Try again later.":r.status===400?"Enter a valid email and password.":"SafeOps could not complete sign-in. Check your connection and try again.";lt(s,!0)}finally{$e.elements.password.value="",t.disabled=!1,t.textContent="Sign in"}}});C("refresh").addEventListener("click",je);C("retry").addEventListener("click",je);C("logout").addEventListener("click",()=>Ie.end());function Cr(){let e=C("range-error");e.hidden=!0;let t=Ye.elements.from.value,r=Ye.elements.to.value;try{ct=Yt(t,r),C("range-label").textContent=ct?`${t} to ${r}`:"All time",C("filter").open=!1,C("range-label").focus(),je()}catch(s){e.textContent=s.message,e.hidden=!1}}Ye.addEventListener("submit",e=>{e.preventDefault(),Cr()});C("reset-range").addEventListener("click",()=>{Ye.reset(),Cr()});var Rr=document.getElementById("demo-role");function kr(){document.getElementById("dashboard-view").hidden||document.getElementById("logout").click();let e=document.getElementById("login-form");e.elements.email.value=qe[Rr.value].email,e.elements.password.value="demo-password",e.requestSubmit()}Rr.onchange=kr;var Dr=[...document.body.children].filter(e=>e.id!=="demo-strip"&&e.id!=="demo-confirm"&&e.tagName!=="SCRIPT"),wr=document.getElementById("login-button");for(let e of Dr)e.inert=!0;var Sr=new MutationObserver(()=>{if(!wr.disabled){Sr.disconnect();for(let e of Dr)e.inert=!1}});Sr.observe(wr,{attributeFilter:["disabled"]});kr();addEventListener("keydown",e=>{e.key==="Escape"&&!document.querySelector("dialog[open]")&&parent.postMessage({type:"demo-close"},"*")});})();
+</script></body>
+</html>
