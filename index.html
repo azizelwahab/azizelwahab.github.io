@@ -82,15 +82,30 @@ header a,#state{white-space:nowrap}@media(max-width:900px){header .wide-only{dis
 
 <style>
 #how{background:var(--ink);color:var(--bg)}#how .lead{max-width:36em;margin-top:18px;font-size:19px;opacity:.86}
+#how .flow-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:30px}
+#how .flow-controls label{font-weight:800;font-size:16px}
+#how .flow-controls select{appearance:auto;max-width:100%;width:min(100%,320px);min-height:46px;padding:10px 14px;border-radius:8px;border:2px solid var(--bg);background:var(--ink);color:var(--bg);font:700 16px/1.3 Figtree,system-ui,sans-serif;cursor:pointer}
+#how .flow-controls option{background:var(--ink);color:var(--bg)}
+#how .flow-back{font-size:15px;font-weight:700;color:inherit;text-underline-offset:4px}
+#how:not([data-flow="uptime-monitor"]) .route li{border-color:var(--blue)}
+#how:not([data-flow="uptime-monitor"]) .route li:nth-child(3){border-color:var(--amber)}
+#how:not([data-flow="uptime-monitor"]) .route li:nth-child(n+4){border-color:#00a05a}
+#how .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
 .route{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:56px}
 .route li{border-top:14px solid #00a05a;padding:34px 22px 0 0;position:relative}.route li::before{content:"";position:absolute;top:-25px;left:0;width:36px;height:36px;border-radius:50%;background:var(--bg);border:9px solid var(--ink);box-shadow:0 0 0 0 var(--ink)}
 .route li:nth-child(2){border-color:var(--amber)}.route li:nth-child(3),.route li:nth-child(4){border-color:var(--red)}.route h3{margin-bottom:8px}.route p{font-size:16px;opacity:.86}.route a{display:inline-block;padding:11px 0;color:inherit;font-size:15px;font-weight:700;overflow-wrap:anywhere}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 56px;margin-top:56px;padding-top:32px;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}.why p{opacity:.86;margin-top:6px}
 @media(max-width:860px){.route{grid-template-columns:minmax(0,1fr);margin-left:10px}.route li{border-top:0;border-left:12px solid #00a05a;padding:0 0 30px 34px}.route li::before{top:-2px;left:-24px}.why{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="how"><div class="in"><h2>How failed checks become an alert</h2><p class="lead">The hard part of monitoring isn’t checking a website. It’s keeping track of the alert when the monitor itself crashes halfway through.</p>
-<ol class="route"><li><h3>Check</h3><p>A Redis queue schedules each check. The worker refuses private addresses, so nobody can point it at an internal network.</p><a href="https://github.com/azizelwahab/Uptime-Monitor/blob/main/src/utils/ssrf.js" target="_blank" rel="noopener">Address checks in ssrf.js</a></li><li><h3>Wait</h3><p>The first and second failures only mark the service as failing. One slow response shouldn’t wake anyone.</p></li><li><h3>Open</h3><p>The third failure opens an incident in PostgreSQL. The row is locked, so a repeated job can’t count twice.</p><a href="https://github.com/azizelwahab/Uptime-Monitor/blob/main/src/repositories/incidents.js" target="_blank" rel="noopener">Incident rules in incidents.js</a></li><li><h3>Record</h3><p>The alert is saved in the same transaction as the incident. Either both exist or neither does.</p><a href="https://github.com/azizelwahab/Uptime-Monitor/blob/main/src/repositories/alertCapture.js" target="_blank" rel="noopener">Alert saving in alertCapture.js</a></li><li><h3>Send</h3><p>A dispatcher picks up saved alerts and tries to send email or a signed webhook. Saved doesn’t mean delivered: that’s a separate step that can still fail.</p><a href="https://github.com/azizelwahab/Uptime-Monitor/blob/main/src/services/alertOutboxDispatcher.js" target="_blank" rel="noopener">Sending in alertOutboxDispatcher.js</a></li></ol>
-<div class="why"><div><h3>Why save the alert first?</h3><p>If the worker crashed after opening the incident but before queuing the email, the outage would be recorded and nobody would hear about it. This is called a transactional outbox.</p></div><div><h3>Why two databases?</h3><p>PostgreSQL keeps users, incidents and alerts consistent. MongoDB takes the high volume of raw check results and deletes them after 30 days.</p></div><div><h3>What isn’t solved yet?</h3><p>A long email or Redis outage. The current version stops retrying too soon, so that alert can be lost. I have a tested fix that isn’t merged yet.</p></div></div></div></section>
+<section class="band" id="how" data-flow="uptime-monitor"><div class="in">
+<h2 id="flowTitle">How failed checks become an alert</h2>
+<p class="lead" id="flowLead">The hard part of monitoring isn’t checking a website. It’s keeping track of the alert when the monitor itself crashes halfway through.</p>
+<div class="flow-controls"><label for="flowProject">Explore another project’s workflow</label><select id="flowProject" aria-label="Choose a project workflow"></select><a href="#projects" class="flow-back">View selected project</a></div>
+<p class="sr-only" id="flowStatus" role="status" aria-live="polite"></p>
+<ol class="route" id="flowRoute"></ol>
+<div class="why" id="flowWhy"></div>
+</div></section>
 
 <style>
 #about .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px);margin-top:36px}
@@ -104,9 +119,9 @@ header a,#state{white-space:nowrap}@media(max-width:900px){header .wide-only{dis
 <section class="band ai" id="ai"><div class="in"><h2>How I work with AI</h2><div><p>I use coding agents, including Codex, Claude Code and Antigravity. Each one works in its own Git worktree so their changes stay separate.</p><p>I decide what to build, write the requirements, review the changes and choose what gets merged. I don’t assume generated code is right, so tests decide, and I answer for the result.</p></div></div></section>
 
 <style>
-#contact{background:var(--blue);color:#fff}#contact h2{font-size:clamp(40px,7.4vw,100px);font-weight:900;letter-spacing:-.035em}#contact .acts{margin-top:32px}#contact .btn{max-width:100%;overflow-wrap:anywhere;color:#fff;font-size:18px;min-height:54px}#contact .btn:first-child{background:#fff;color:#0a36a8;border-color:#fff}#contact footer{margin-top:64px;font-size:15px;opacity:.9}
+#contact{background:var(--blue);color:#fff}#contact h2{font-size:clamp(40px,7.4vw,100px);font-weight:900;letter-spacing:-.035em}#contact .acts{margin-top:32px}#contact .btn{max-width:100%;overflow-wrap:anywhere;color:#fff;font-size:18px;min-height:54px}#contact .btn:first-child{background:#fff;color:#0a36a8;border-color:#fff}
 </style>
-<section class="band" id="contact"><div class="in"><h2>Need a backend intern?</h2><div class="acts" id="links"></div><footer>Designed and built by Aziz El Wahab with Claude. Demo data on this page is made up.</footer></div></section>
+<section class="band" id="contact"><div class="in"><h2>Need a backend intern?</h2><div class="acts" id="links"></div></div></section>
 </main>
 
 <script>
@@ -129,6 +144,264 @@ const P = [
  { id: 'budgify', uses: 'Java, Java Swing', qa: [["How does it prevent a double booking?", "Booking a vendor reserves that date, and a second booking for the same date is refused. Going over budget is also refused unless the planner chooses to allow it.", "src/services/BookingService.java", "The booking rules"], ["What would I do differently?", "Passwords are salted, but hashed with plain SHA-256, which is too fast to be safe in a real product. SafeOps, my later project, uses bcrypt instead.", "src/models/User.java", "The password code"]], name: 'Budgify', tag: 'Screenshots', repo: 'Budgify', shots: [['budgify-events', 'Events with spending against budget'], ['budgify-budget', 'One event over budget, with suggestions']], about: 'A Java desktop app for planning events, tracking budgets and booking vendors.', pts: ['Pure Java with no outside libraries', 'Planner, vendor and administrator accounts', 'Creates PDF receipts with its own generator'] },
  { id: 'pixelquest', uses: 'Unity 6, WebGL', name: 'PixelQuest 3D', tag: 'Playtest', game: 'https://azizelwahab.itch.io/pixelquest-3d-phoenix-playtest', about: 'A fantasy action game I’m building in Unity 6. This is an early playtest, not the finished game. The full plan is eleven floors, each with its own boss.', pts: ['First and third person cameras', 'Sword and bow combat with enemy AI', 'Best on a computer. Click the game to use the mouse'] },
 ];
+// Each project has its own five-step flow and three engineering notes.
+// All content is curated from the portfolio's existing project descriptions; never show Uptime Monitor facts for another project.
+const FLOW = {
+  "uptime-monitor": {
+    "title": "How failed checks become an alert",
+    "lead": "The hard part of monitoring isn’t checking a website. It’s keeping track of the alert when the monitor itself crashes halfway through.",
+    "steps": [
+      {
+        "title": "Check",
+        "body": "A Redis queue schedules each check. The worker refuses private addresses, so nobody can point it at an internal network.",
+        "link": "Address checks in ssrf.js",
+        "href": "https://github.com/azizelwahab/Uptime-Monitor/blob/main/src/utils/ssrf.js"
+      },
+      {
+        "title": "Wait",
+        "body": "The first and second failures only mark the service as failing. One slow response shouldn’t wake anyone."
+      },
+      {
+        "title": "Open",
+        "body": "The third failure opens an incident in PostgreSQL. The row is locked, so a repeated job can’t count twice.",
+        "link": "Incident rules in incidents.js",
+        "href": "https://github.com/azizelwahab/Uptime-Monitor/blob/main/src/repositories/incidents.js"
+      },
+      {
+        "title": "Record",
+        "body": "The alert is saved in the same transaction as the incident. Either both exist or neither does.",
+        "link": "Alert saving in alertCapture.js",
+        "href": "https://github.com/azizelwahab/Uptime-Monitor/blob/main/src/repositories/alertCapture.js"
+      },
+      {
+        "title": "Send",
+        "body": "A dispatcher picks up saved alerts and tries to send email or a signed webhook. Saved doesn’t mean delivered: that’s a separate step that can still fail.",
+        "link": "Sending in alertOutboxDispatcher.js",
+        "href": "https://github.com/azizelwahab/Uptime-Monitor/blob/main/src/services/alertOutboxDispatcher.js"
+      }
+    ],
+    "notes": [
+      [
+        "Why save the alert first?",
+        "If the worker crashed after opening the incident but before queuing the email, the outage would be recorded and nobody would hear about it. This is called a transactional outbox."
+      ],
+      [
+        "Why two databases?",
+        "PostgreSQL keeps users, incidents and alerts consistent. MongoDB takes the high volume of raw check results and deletes them after 30 days."
+      ],
+      [
+        "What isn’t solved yet?",
+        "A long email or Redis outage. The current version stops retrying too soon, so that alert can be lost. I have a tested fix that isn’t merged yet."
+      ]
+    ]
+  },
+  "safeops": {
+    "title": "How a hazard becomes a verified fix",
+    "lead": "SafeOps tracks a workplace safety issue from a report through assessment, corrective action and independent sign-off. The embedded demo uses sample data; the actual backend enforces access rules.",
+    "steps": [
+      {
+        "title": "Sign in",
+        "body": "Users authenticate before accessing organization-scoped safety records. Roles determine what they are allowed to see and change."
+      },
+      {
+        "title": "Report",
+        "body": "An employee reports a hazard and provides the details needed to investigate it."
+      },
+      {
+        "title": "Assess",
+        "body": "The safety workflow evaluates the risk and determines what corrective work is needed."
+      },
+      {
+        "title": "Correct",
+        "body": "An assigned action tracks the work and its status. Changes are recorded for accountability."
+      },
+      {
+        "title": "Verify",
+        "body": "A different authorized person verifies the completed action. The person responsible for the work cannot approve their own fix.",
+        "link": "SafeOps project documentation",
+        "href": "https://github.com/azizelwahab/SafeOps-Public"
+      }
+    ],
+    "notes": [
+      [
+        "Why keep organizations separate?",
+        "Permission checks and organization boundaries belong on the server, not just in hidden dashboard buttons."
+      ],
+      [
+        "Why require another verifier?",
+        "Independent sign-off reduces the risk of a corrective action being closed without someone checking the work."
+      ],
+      [
+        "What does this website demonstrate?",
+        "The embedded experience is an interactive simulation, not the live SafeOps database or a production safety record system."
+      ]
+    ]
+  },
+  "skycast": {
+    "title": "How a city search becomes a forecast",
+    "lead": "SkyCast validates a search, reuses cached results and asks Open-Meteo for weather when needed. The portfolio demo attempts live weather and clearly labels sample fallback data.",
+    "steps": [
+      {
+        "title": "Search",
+        "body": "A visitor enters a city and requests its current weather."
+      },
+      {
+        "title": "Validate",
+        "body": "The Express server checks input and applies request limits before contacting an upstream service."
+      },
+      {
+        "title": "Reuse",
+        "body": "A recent cached response can satisfy the request. Concurrent requests for the same city can share one upstream call."
+      },
+      {
+        "title": "Fetch",
+        "body": "When needed, the server requests weather data from Open-Meteo and handles upstream errors."
+      },
+      {
+        "title": "Display",
+        "body": "The UI presents the result and supports Celsius and Fahrenheit. In the embedded demo, unavailable live weather can be replaced with labelled sample data.",
+        "link": "SkyCast source and documentation",
+        "href": "https://github.com/azizelwahab/SkyCast"
+      }
+    ],
+    "notes": [
+      [
+        "Why put a server in front?",
+        "The backend controls validation, rate limits and error handling, rather than sending every browser request straight upstream."
+      ],
+      [
+        "Why share and cache requests?",
+        "It reduces repeated upstream calls. The cache is in memory, so its contents do not survive a server restart."
+      ],
+      [
+        "What is the demo limitation?",
+        "Live results depend on the upstream service and hosting availability. Sample weather is marked as sample, and saved places are temporary in the embedded sandbox."
+      ]
+    ]
+  },
+  "budgify": {
+    "title": "How an event becomes a managed booking",
+    "lead": "Budgify is a Java Swing desktop application for planning events, tracking budgets and booking vendors. This portfolio shows screenshots; the desktop application is not running in the browser.",
+    "steps": [
+      {
+        "title": "Set up",
+        "body": "A planner creates an event and records its basic details."
+      },
+      {
+        "title": "Budget",
+        "body": "The event has a spending limit against which planned expenses can be compared."
+      },
+      {
+        "title": "Choose",
+        "body": "A planner reviews vendors for the services the event needs."
+      },
+      {
+        "title": "Book",
+        "body": "The booking rules reject conflicting vendor dates and warn about spending beyond the budget."
+      },
+      {
+        "title": "Review",
+        "body": "The planner reviews bookings and event costs, with PDF receipts available in the desktop application.",
+        "link": "Budgify source and documentation",
+        "href": "https://github.com/azizelwahab/Budgify"
+      }
+    ],
+    "notes": [
+      [
+        "Why check booking dates?",
+        "A vendor cannot be reserved twice for the same date without a conflict being caught."
+      ],
+      [
+        "What happens over budget?",
+        "The rules reject overspending unless the planner deliberately chooses to permit it."
+      ],
+      [
+        "What needs improvement?",
+        "The project uses salted SHA-256 password hashes, which are not suitable for production password storage. A password-specific hashing scheme would be needed."
+      ]
+    ]
+  },
+  "pixelquest": {
+    "title": "How the PixelQuest playtest works",
+    "lead": "PixelQuest 3D is an early Unity 6 WebGL fantasy-action playtest hosted by itch.io. These steps describe the development build, not a completed eleven-floor game.",
+    "steps": [
+      {
+        "title": "Launch",
+        "body": "Click Play in the portfolio to load the itch.io-hosted WebGL build on demand."
+      },
+      {
+        "title": "Explore",
+        "body": "Move through the dungeon and use the available first- and third-person camera views."
+      },
+      {
+        "title": "Fight",
+        "body": "Use sword and bow combat while managing positioning against enemies."
+      },
+      {
+        "title": "Survive",
+        "body": "Enemy AI and the Gatekeeper boss shape the Level 1 combat encounter."
+      },
+      {
+        "title": "Progress",
+        "body": "The playtest demonstrates Level 1 progression. The larger eleven-floor campaign is a development goal, not a finished release.",
+        "link": "Play the published build on itch.io",
+        "href": "https://azizelwahab.itch.io/pixelquest-3d-phoenix-playtest"
+      }
+    ],
+    "notes": [
+      [
+        "Why host the game on itch.io?",
+        "The portfolio loads the Unity WebGL player only when requested, keeping normal portfolio browsing lightweight."
+      ],
+      [
+        "Is the full game finished?",
+        "No. This is an early playtest. The intended eleven floors and full boss roster are longer-term plans."
+      ],
+      [
+        "What still needs verification?",
+        "Real gameplay and performance inside the published portfolio must be checked on supported desktop browsers and target hardware."
+      ]
+    ]
+  }
+};
+const flowProject = $('flowProject');
+flowProject.innerHTML = P.map((p) => `<option value="${p.id}">${p.name}</option>`).join('');
+const flowRoute = $('flowRoute'), flowWhy = $('flowWhy');
+function renderFlow(id) {
+  const data = FLOW[id];
+  if (!data) return;
+  $('how').dataset.flow = id;
+  $('flowTitle').textContent = data.title;
+  $('flowLead').textContent = data.lead;
+  flowProject.value = id;
+  flowRoute.replaceChildren();
+  for (const s of data.steps) {
+    const li = document.createElement('li');
+    const h = document.createElement('h3'); h.textContent = s.title;
+    const p = document.createElement('p'); p.textContent = s.body;
+    li.append(h, p);
+    if (s.href && s.link) {
+      const a = document.createElement('a');
+      a.href = s.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = s.link;
+      li.append(a);
+    }
+    flowRoute.append(li);
+  }
+  flowWhy.replaceChildren();
+  for (const [heading, body] of data.notes) {
+    const div = document.createElement('div');
+    const h = document.createElement('h3'); h.textContent = heading;
+    const p = document.createElement('p'); p.textContent = body;
+    div.append(h, p); flowWhy.append(div);
+  }
+}
+flowProject.addEventListener('change', () => {
+  const id = flowProject.value;
+  if (!P.some((p) => p.id === id)) return;
+  show(id); // Keep the main project selector, demo and architecture section synchronized without moving focus.
+  try { history.replaceState(null, '', '#' + id); } catch {}
+  $('flowStatus').textContent = 'Showing ' + P.find((p) => p.id === id).name + ' workflow';
+});
 // Only itch.io's own player address is accepted, so a wrong paste can't load another site.
 const player = (PIXELQUEST_EMBED.match(/https:\/\/itch\.io\/embed-upload\/\d+(?:\?color=[0-9a-f]{3,6})?(?![^"'\s>])/i) || [])[0];
 const cover = (p) => `<div class="cover" style="background-image:url(img/pixelquest.webp)">${player ? `<button id="start">Play ${p.name}</button>` : `<a class="btn" ${ext} href="${p.game}">Play ${p.name} on itch.io</a>`}<span class="note">Cover art, not gameplay</span></div>`;
@@ -145,11 +418,11 @@ function setFull(on) {
 function close() { if (!screen.classList.contains('full')) return; setFull(false); $('size') ? (sizeLabel(), $('size').focus()) : opener?.focus(); }
 function open(e) { opener = e.currentTarget; setFull(true); $('shut').focus(); }
 function show(id, move) {
-  const p = P.find((x) => x.id === id) || P[0]; if (cur === p) return; cur = p; setState(false);
+  const p = P.find((x) => x.id === id) || P[0]; if (cur === p) return; cur = p; setState(false); renderFlow(p.id);
   for (const b of tabs.children) { const on = b.dataset.id === p.id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && move) { b.focus({ preventScroll: true }); tabs.scrollTo({ left: b.offsetLeft - 18, behavior: 'smooth' }); } }
   $('panel').setAttribute('aria-labelledby', 't-' + p.id); setFull(false);
   screen.innerHTML = p.demo ? `<div class="bar"><div>${p.name}${p.id === 'uptime-monitor' ? '<small><i></i><span class="state-text">Demo: all healthy</span></small>' : ''}</div><button id="shut">Close</button></div><iframe title="${p.name} demo" src="demos/${p.id}.html" sandbox="allow-scripts allow-forms" loading="lazy"></iframe><div class="poster" style="background-image:url(img/${p.img}.webp)"><button id="play">Run ${p.name}</button></div>` : p.shots ? `<div class="shots" tabindex="0" aria-label="Budgify screenshots">${p.shots.map(([f, c]) => `<figure><img src="img/${f}.webp" alt="${c}"><figcaption>${c}. Sample data.</figcaption></figure>`).join('')}</div>` : cover(p);
-  info.innerHTML = `<div><h3>${p.name}</h3><p class="kind">${p.demo ? 'Interactive demo, simulated backend, sample data' : p.shots ? 'Desktop app, shown in screenshots' : player ? 'Browser playtest, still in development' : 'Browser playtest on itch.io, still in development'}</p><p style="margin-top:8px">${p.about}</p><p class="uses">${p.uses}</p></div>${p.tryit ? `<div><h4>Try this</h4><p>${p.tryit}</p></div>` : ''}<ul>${p.pts.map((t) => `<li>${t}</li>`).join('')}</ul><div class="acts">${p.demo ? '<button class="btn" id="open">Full screen</button>' : ''}${p.repo ? `<a class="btn" ${ext} href="${gh}/${p.repo}">Code</a>` : ''}${p.live ? `<a class="btn" ${ext} href="${p.live}">Live site (slow first load)</a>` : ''}${p.game ? `<a class="btn" ${ext} href="${p.game}">Open on itch.io</a>` : ''}</div>`;
+  info.innerHTML = `<div><h3>${p.name}</h3><p class="kind">${p.demo ? 'Interactive demo, simulated backend, sample data' : p.shots ? 'Desktop app, shown in screenshots' : player ? 'Browser playtest, still in development' : 'Browser playtest on itch.io, still in development'}</p><p style="margin-top:8px">${p.about}</p><p class="uses">${p.uses}</p></div>${p.tryit ? `<div><h4>Try this</h4><p>${p.tryit}</p></div>` : ''}<ul>${p.pts.map((t) => `<li>${t}</li>`).join('')}</ul><div class="acts"><a class="btn" href="#how">How it works</a>${p.demo ? '<button class="btn" id="open">Full screen</button>' : ''}${p.repo ? `<a class="btn" ${ext} href="${gh}/${p.repo}">Code</a>` : ''}${p.live ? `<a class="btn" ${ext} href="${p.live}">Live site (slow first load)</a>` : ''}${p.game ? `<a class="btn" ${ext} href="${p.game}">Open on itch.io</a>` : ''}</div>`;
   $('notes').innerHTML = p.qa ? `<h3>Engineering decisions</h3><div>${p.qa.map(([q, a, f, t]) => `<details><summary>${q}</summary><p>${a}</p><a ${ext} href="${gh}/${p.repo}/blob/main/${f}">${t}</a></details>`).join('')}</div>` : '';
   for (const i of ['open', 'play']) $(i)?.addEventListener('click', open); $('shut')?.addEventListener('click', close); $('start')?.addEventListener('click', play);
 }
