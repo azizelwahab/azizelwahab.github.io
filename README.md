@@ -1,22 +1,43 @@
-# Portfolio
+# Aziz El Wahab — Portfolio v3.0 (preview candidate)
 
-A static site: open `index.html` through any web host. No build step.
+**Not deployed.** This is a redesigned GitHub Pages-ready preview for `azizelwahab.github.io`. It takes structural inspiration from a polished, narrative-led developer portfolio and uses an original visual system and original copy. No code, photos or artwork were reused from the reference site.
 
-- **Contact details:** the `EMAIL`, `LINKEDIN` and `CV` lines near the bottom of `index.html`. The CV is `Aziz_El_Wahab_CV.pdf` in this folder. Replace the file to update it.
-- **PixelQuest 3D:** paste the code from itch.io (Edit game > Distribute > Embed game) into `PIXELQUEST_EMBED`, just below those lines, and the game plays on this page. While it is empty, Play opens the itch.io page. `img/pixelquest.webp` is the cover.
-- **Publish on GitHub Pages:** create a public repo named `azizelwahab.github.io`, upload everything in this folder, and wait a minute or two.
-- **Standalone backup:** `standalone-backup/index.html` in `portfolio-v2.4-backup-and-tests.zip` holds the same site in one file. Use it only if the folder version has a problem.
-- **Demos:** `demos/` holds the Uptime Monitor, SafeOps and SkyCast frontends, each bundled into one file with a small in-browser backend and made-up data. SkyCast uses live Open-Meteo weather once hosted.
-- **Link previews:** `img/social.png` and the `og:` tags in `index.html` assume the site lives at https://azizelwahab.github.io.
-- **Font:** Figtree, SIL Open Font License (see `img/figtree-license.txt`).
+## Structure
 
-## PixelQuest embedded game
+- `index.html`, `style.css`, `main.js`: new editorial homepage with original systems illustration, five project cards, live project workflow selector, skills, experience, accessible contact actions and on-demand interactive previews.
+- `classic.html`: preserved v2.6 homepage. It remains accessible from the new footer; all of its prior dynamic workflow and demo functionality stays in its own HTML.
+- `explore-3d.html`, `world.js`, `world.css`: optional drivable WebGL experiment — Backend City. The 3D experience is **not required** to access projects; it may not run on all GPUs or browsers.
+- `demos/`: the original Uptime Monitor, SafeOps and SkyCast HTML demos. Unchanged from v2.6, with the strict `allow-scripts allow-forms` iframe sandbox.
+- `img/`: original screenshots and licensed Figtree webfont, plus a new preview image at `img/social.png`.
+- `Aziz_El_Wahab_CV.pdf`: existing CV PDF; **contains personal contact information including a phone number**, so review before public deployment.
+- `.nojekyll`: allows GitHub Pages to serve the static files as supplied.
 
-The fifth project uses the owner-provided official itch.io browser-player URL:
-`https://itch.io/embed-upload/21460630?color=333333`
+## Interaction
 
-The game loads only after the visitor clicks **Play PixelQuest 3D**. **Stop** unloads its iframe, and **Open on itch.io** remains available as a fallback. It is hosted by itch.io, not GitHub Pages.
+- All five projects are accessible directly from `index.html` as readable cards, with working demo/preview buttons.
+- Uptime Monitor, SafeOps and SkyCast load sandboxed demo iframes only after clicking their Launch button. No real backend is executed within the page. The simulations are labelled.
+- PixelQuest 3D loads the official itch.io WebGL embed `https://itch.io/embed-upload/21460630?color=333333` only on request, with direct itch.io fallback. The *real Unity game* has not been independently tested in this site.
+- Budgify opens a gallery of two images; it is a Java desktop program, not a browser game.
+- The **Under the hood** switcher changes heading, five architecture steps, three design notes, and destination link per project.
+- `explore-3d.html` provides optional steering controls and a direct project list when WebGL isn't supported. This 3D experiment is not independently validated on physical devices.
 
-The embed URL is configured near the bottom of `index.html` as `PIXELQUEST_EMBED`. The general `itch.io/embed/<game-id>` widget is **not** a playable embed.
+## Preview before publishing
 
-After deployment, test gameplay on a computer with WebGL enabled (mouse capture, keyboard, combat, full screen and Stop). Real gameplay was not verified during packaging.
+1. Extract this ZIP to a separate working directory. **Do not overwrite `C:\temp\portfolio_deployment` until you approve the design.**
+2. In that directory, run `python -m http.server 8000`, then open `http://localhost:8000`.
+3. Open Uptime Monitor, SafeOps, SkyCast, Budgify and PixelQuest, verify close/stop/fullscreen behavior, and test on mobile.
+4. Verify `classic.html` remains functional and the optional `explore-3d.html` works on your PC's browser.
+5. Check the CV and all outbound links before releasing.
+
+## Publish after approval (safe update)
+
+1. Make a backup copy of the live deployment folder and verify `git status` is clean.
+2. Extract these new contents **over the root** of `C:\temp\portfolio_deployment` (not into a nested subfolder).
+3. Verify `index.html`, `style.css`, `main.js`, `classic.html`, `explore-3d.html`, `world.css`, `world.js` are all in the root.
+4. Run `git status --short`, `git diff --stat` and manually review the changes.
+5. Commit on a preview branch first if you want to test it through a temporary site or local server; otherwise explicitly approve the production change before pushing to `main`.
+6. Deploy with GitHub Pages from `main` and `/(root)`. The live site should be verified afterward.
+
+**Not verified:** local HTTP browser navigation is blocked in the author's container, so testing used an in-memory Chromium page with the exact HTML/CSS/JS injected; that confirms page interactions and viewport layout but does not establish that real demo iframes or the WebGL game run inside the hosted page. Real devices, Safari and Firefox also remain untested.
+
+**Known Uptime Monitor limitation:** the alert-delivery patch is unmerged. Keep that disclosure until the source is fixed and verified.

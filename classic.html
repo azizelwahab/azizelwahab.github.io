@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Aziz El Wahab, backend developer</title>
+<meta name="description" content="Aziz El Wahab is a computer science student in Karachi bringing an operations mindset to backend projects. Explore Uptime Monitor, SafeOps, SkyCast, Budgify and PixelQuest.">
+<meta property="og:type" content="website"><meta property="og:title" content="Aziz El Wahab, backend developer"><meta property="og:description" content="An operations mindset. A backend builder’s curiosity. Explore real projects and interactive demos."><meta property="og:url" content="https://azizelwahab.github.io/"><meta property="og:site_name" content="Aziz El Wahab"><meta property="og:image" content="https://azizelwahab.github.io/img/social.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Aziz El Wahab, backend developer looking for an internship, above a status line that dips red and recovers"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://azizelwahab.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a4be0'/%3E%3Cpath d='M4 22h14l14 20 14-20h14' fill='none' stroke='%23fff' stroke-width='9'/%3E%3C/svg%3E">
+<link rel="preload" href="img/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Figtree;src:url(img/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0b0d12,#f3f5f9);--soft:light-dark(#4a5160,#b3bccb);--rule:light-dark(#d9dde5,#2a313d);--card:light-dark(#f1f3f8,#171c25);--blue:#0a4be0;--red:#e6261f;--green:light-dark(#007a45,#35cf8b);--amber:#ffb400;--link:light-dark(#0a4be0,#8db0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}h3{font-size:22px;line-height:1.2;font-weight:800}
+a{color:var(--link);text-underline-offset:3px}img{max-width:100%;display:block}
+button,.btn{font:700 16px/1.2 Figtree,system-ui,sans-serif;min-height:46px;padding:12px 20px;border-radius:8px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+@media(hover:hover){button:hover,.btn:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.hero .solid:hover,.poster button:hover,.cover button:hover,.cover .btn:hover,#contact .btn:first-child:hover{background:#dfe8ff}.tabs button:hover{background:none;color:var(--ink)}}button:active,.btn:active{transform:translateY(1px)}
+.skip{position:absolute;left:12px;top:-80px;z-index:60;background:#fff;color:#0a36a8;padding:12px 18px;border-radius:8px;font-weight:700}.skip:focus{top:10px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.band{padding:clamp(52px,7vw,104px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;padding:0 max(5vw,18px)}
+header .in{display:flex;align-items:center;gap:8px 26px;min-height:60px}
+header a{color:#fff;text-decoration:none;font-weight:700;padding:12px 0}header a:hover{text-decoration:underline}header a[aria-current]{box-shadow:inset 0 -4px #fff}header .me{margin-right:auto;font-weight:900}
+#state{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;background:#fff;color:#0b0d12;border-radius:99px;padding:6px 14px}
+#state i,.bar i{width:11px;height:11px;border-radius:50%;background:#00a05a;flex:none}.down #state i,.down .bar i{background:var(--red)}
+header a,#state{white-space:nowrap}@media(max-width:900px){header .wide-only{display:none}}@media(max-width:940px){header .in{gap:8px 18px}#state{font-size:14px;padding:6px 11px}}@media(max-width:720px){header .wide-only{display:none}html{scroll-padding-top:104px}header .in{flex-wrap:wrap;gap:0 18px}#state{order:1;flex:0 0 calc(100% + 2*max(5vw,18px));margin:0 calc(-1*max(5vw,18px));justify-content:center;border-radius:0;min-height:32px;padding:4px 18px}}@media(max-width:400px){header .in{gap:0 10px}header a{font-size:15px}}@media(max-width:350px){header .in{gap:0 9px}header a{font-size:14px}}
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding:clamp(36px,6vw,84px) max(5vw,18px) 0}
+.hero h1{font-size:clamp(58px,13.2vw,184px);line-height:.86;font-weight:900;letter-spacing:-.045em}
+.hero p{font-size:clamp(20px,2.3vw,28px);line-height:1.3;font-weight:500;max-width:30em;margin-top:28px;text-wrap:pretty}
+.hero p b{display:block;font-weight:800}.hero nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.hero .solid{background:#fff;color:#0a36a8;border-color:#fff}
+.hero svg{display:block;width:calc(100% + 10vw);margin:0 -5vw;height:clamp(150px,21vw,290px)}
+.hero text{font:700 17px Figtree,sans-serif;fill:#fff}
+.run{fill:var(--amber);offset-rotate:0deg}.wide .run{offset-path:path("M0 110H560L690 240H850L980 110H1400");offset-distance:85.4%}.narrow .run{offset-path:path("M-40 70H110L180 140H235L305 70H440");offset-distance:83.3%}
+@media (prefers-reduced-motion:no-preference){.run{animation:run 4s cubic-bezier(.45,.05,.4,1) .5s backwards}@keyframes run{from{offset-distance:0%}}}
+@media(min-width:721px){.hero h1{font-size:clamp(58px,min(13.2vw,17.5vh),184px)}.hero{padding-top:clamp(28px,min(6vw,6vh),84px)}.hero p,.hero nav{margin-top:clamp(18px,2.6vh,28px)}.hero svg.wide{height:auto;margin-top:16px}}@media(min-width:721px) and (max-width:1100px){.hero .wide text{font-size:25px}}
+.hero .narrow{display:none}@media(max-width:720px){.hero .wide{display:none}.hero .narrow{display:block;height:auto}}
+/* v2.6: Personal introduction - only the hero section changes. */
+.hero .hero-kicker{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:13px;line-height:1.4;font-weight:800;letter-spacing:.065em;text-transform:uppercase}
+.hero-kicker>span:first-child{color:rgba(255,255,255,.92)}
+.hero-kicker>span:first-child span{opacity:.65;padding:0 7px}
+.hero .hero-availability{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.55);border-radius:100px;padding:8px 13px;letter-spacing:.015em;text-transform:none;background:rgba(0,0,0,.08)}
+.hero-availability i{width:9px;height:9px;flex:none;border-radius:100%;background:#bfffe0}
+.hero h1{margin-top:24px}
+.hero .hero-hook{font-size:clamp(23px,2.7vw,34px);font-weight:850;line-height:1.15;letter-spacing:-.018em;max-width:34ch;margin-top:22px;text-wrap:balance}
+.hero .hero-summary{font-size:clamp(16px,1.65vw,19px);line-height:1.45;font-weight:500;max-width:64ch;margin-top:12px;color:rgba(255,255,255,.91);text-wrap:pretty}
+.hero nav{margin-top:21px}
+.hero .hero-facts{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px 26px;max-width:1100px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.35)}
+.hero-facts>div{min-width:0}
+.hero-facts span{display:block;font-size:11px;line-height:1.3;font-weight:800;letter-spacing:.09em;color:rgba(255,255,255,.73)}
+.hero-facts strong{display:block;margin-top:6px;font-size:15px;line-height:1.35;font-weight:750;overflow-wrap:break-word}
+@media(min-width:721px){.hero{padding-top:clamp(22px,4.5vh,54px)}.hero h1{font-size:clamp(64px,min(12vw,15.8vh),172px)}.hero .hero-hook,.hero .hero-summary,.hero nav{margin-top:16px}.hero .hero-summary{margin-top:9px}.hero svg.wide{margin-top:8px}}
+@media(max-width:900px){.hero .hero-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.hero .hero-kicker{font-size:11px;gap:10px}.hero .hero-availability{padding:7px 10px}.hero h1{margin-top:20px}.hero .hero-facts{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px;padding-top:16px}.hero-facts>div{padding:0 0 10px;border-bottom:1px solid rgba(255,255,255,.16)}.hero-facts>div:last-child{border-bottom:0;padding-bottom:0}.hero .hero-hook{margin-top:18px}.hero .hero-summary{margin-top:10px}}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="in"><a class="me" href="#top">Aziz El Wahab</a><a href="#projects">Projects</a><a class="wide-only" href="#how">Architecture</a><a href="#about">About</a><a class="wide-only" href="#ai">AI workflow</a><a href="#contact">Contact</a><div id="state" role="status"><i></i><span id="stateText" class="state-text">Demo: all healthy</span></div></div></header>
+<main id="main" tabindex="-1">
+<section class="hero" id="top"><div class="in">
+<div class="hero-kicker"><span>Karachi, Pakistan <span aria-hidden="true">/</span> BS Computer Science, Bahria University</span><span class="hero-availability"><i aria-hidden="true"></i> Open to paid backend internships</span></div>
+<h1>Aziz<br>El Wahab</h1>
+<p class="hero-hook">An operations mindset. A backend builder’s curiosity.</p>
+<p class="hero-summary">I study computer science and work in vendor operations. I build and test Node.js applications that make problems visible and workflows easier to manage—from outage monitoring to role-based safety tools.</p>
+<nav aria-label="Portfolio actions"><a class="btn solid" href="#projects">Explore my projects</a><a class="btn" href="https://github.com/azizelwahab" target="_blank" rel="noopener">View GitHub</a><span id="cta" hidden></span></nav>
+<div class="hero-facts" aria-label="My work and goals">
+<div><span>WHAT I WORK WITH</span><strong>Node.js · Express · PostgreSQL</strong></div>
+<div><span>PROJECTS TO EXPLORE</span><strong>Uptime Monitor · SafeOps · PixelQuest</strong></div>
+<div><span>WHAT I’M LOOKING FOR</span><strong>A paid backend internship</strong></div>
+</div></div>
+<svg class="wide" viewBox="0 36 1400 230" aria-hidden="true"><path d="M0 110H560L690 240H850L980 110H1400" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/><path d="M560 110L690 240H850L980 110" fill="none" stroke="#e6261f" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/><g fill="#0a4be0" stroke="#fff" stroke-width="8"><circle cx="220" cy="110" r="19"/><circle cx="690" cy="240" r="19"/><circle cx="1180" cy="110" r="19"/></g><circle class="run" r="10"/><text x="220" y="68" text-anchor="middle">Detect</text><text x="770" y="206" text-anchor="middle">Investigate</text><text x="1180" y="68" text-anchor="middle">Recover</text></svg>
+<svg class="narrow" viewBox="0 0 400 185" aria-hidden="true"><path d="M-40 70H110L180 140H235L305 70H440" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="round"/><path d="M110 70L180 140H235L305 70" fill="none" stroke="#e6261f" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/><g fill="#0a4be0" stroke="#fff" stroke-width="6"><circle cx="60" cy="70" r="13"/><circle cx="208" cy="140" r="13"/><circle cx="350" cy="70" r="13"/></g><circle class="run" r="7"/><text x="60" y="42" text-anchor="middle">Detect</text><text x="208" y="112" text-anchor="middle">Debug</text><text x="340" y="42" text-anchor="middle">Recover</text></svg>
+</section>
+
+<style>
+#projects .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:36px}#projects .top p{color:var(--soft);font-size:18px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:8px solid var(--ink);position:relative}
+.tabs button{display:block;min-height:96px;text-align:left;border:0;border-radius:0;padding:30px 14px 14px 0;position:relative;font-size:18px;font-weight:800;color:var(--soft)}
+.tabs button::before{content:"";position:absolute;top:-17px;left:0;width:26px;height:26px;border-radius:50%;background:var(--bg);border:7px solid var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink)}.tabs button[aria-selected=true]::before{background:#2f6bff}
+.tabs small{display:block;font-size:14px;font-weight:500;color:var(--soft);margin-top:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;margin-top:20px}
+.screen{border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--rule);height:700px;position:relative}
+.screen:has(iframe)::before{content:"Loading demo…";position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:var(--soft)}.screen.full::before{display:none}.screen iframe{width:100%;height:100%;border:0;display:block;position:relative}.screen .shots{height:100%;overflow:auto;padding:18px;display:grid;gap:18px;align-content:start}.shots img{border-radius:8px;border:1px solid var(--rule)}.shots figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.screen .poster{height:100%;display:none;place-items:center;background-size:cover;background-position:left top;position:relative}.poster::before{content:"";position:absolute;inset:0;background:#06102a80}.poster button{position:relative;background:#fff;color:#0a36a8;border-color:#fff}
+.screen.full{position:fixed;inset:0;z-index:50;height:auto;border-radius:0;border:0;display:flex;flex-direction:column;background:#fff}.full iframe{flex:1;height:auto}
+.bar{display:none}.full .bar{display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff;padding:8px 14px;font-weight:800}.bar small{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}.bar i{border:2px solid #fff;box-sizing:content-box}.full .bar button{min-height:44px;padding:8px 16px}
+.info{display:flex;flex-direction:column;gap:20px}.info p{color:var(--soft)}.info h3{font-size:30px}.info h4{margin:0 0 4px;font-size:16px;font-weight:800}.info ul{list-style:none}.info li{padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.acts .btn{min-height:44px;padding:10px 16px;color:var(--ink)}
+.note{position:absolute;left:14px;bottom:12px;background:#0b0d12;color:#fff;font-size:14px;padding:6px 12px;border-radius:6px}.cover{height:100%;display:grid;place-items:end center;padding-bottom:max(64px,16%);position:relative;background:#06102a center/cover}.cover::before{content:"";position:absolute;inset:0;background:#06102a66}.screen iframe.game{flex:1;height:auto;min-height:0}.cover button,.cover .btn{position:relative;background:#fff;color:#0a36a8;border-color:#fff}.screen:has(.game){display:flex;flex-direction:column;background:#06102a}.screen .gamebar{display:flex;gap:8px;align-items:center;background:var(--blue);color:#fff;padding:8px 14px;font-weight:800;position:relative;z-index:1}.gamebar div{flex:1;min-width:0}.gamebar button{min-height:44px;padding:8px 14px;white-space:nowrap}.screen:has(.game)::before{content:"Loading the game. If nothing appears, use Open on itch.io.";padding:70px 20px 20px;text-align:center;color:#fff}.screen:fullscreen{border:0;border-radius:0;height:100%}
+.notes{margin-top:40px}.notes h3{margin-bottom:14px}.notes>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;align-items:start}
+.notes details{border-top:1px solid var(--rule)}.notes summary{cursor:pointer;font-weight:800;font-size:18px;line-height:1.35;padding:16px 36px 16px 0;position:relative;list-style:none}.notes summary::-webkit-details-marker{display:none}.notes summary::after{content:"+";position:absolute;right:6px;top:9px;font-size:26px;font-weight:500}.notes [open] summary::after{content:"\2212"}.notes p{color:var(--soft);padding-bottom:10px;max-width:60ch}.notes a{display:inline-block;font-weight:700;font-size:15px;padding:11px 0;margin-bottom:8px;overflow-wrap:anywhere}.info .kind{color:var(--ink);font-size:15px;font-weight:700;margin-top:6px}.info .uses{font-size:16px;margin-top:10px;color:var(--ink);font-weight:700}
+@media(max-width:720px) and (hover:hover){.tabs button[aria-selected=true]:hover{background:var(--ink);color:var(--bg)}}
+@media(max-width:820px){.notes>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1020px){.stage{grid-template-columns:minmax(0,1fr)}.screen:not(.full){height:640px}}
+@media(max-width:720px){#projects .top{grid-template-columns:minmax(0,1fr)}.tabs{display:flex;overflow-x:auto;border-top:0;gap:8px;margin:0 -18px;padding:4px 18px 8px;scrollbar-width:none}.tabs button{flex:none;min-height:46px;padding:10px 16px;border:2px solid var(--rule);border-radius:99px;font-size:16px}.tabs button::before,.tabs small{display:none}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
+@media(max-width:720px),(max-width:960px) and (max-height:500px){.screen:not(.full){height:400px}.screen:not(.full) .poster{display:grid}.screen:not(.full) iframe:not(.game){display:none}.full .poster{display:none}}
+</style>
+<section class="band" id="projects"><div class="in"><div class="top"><h2>Projects you can use here</h2><p>Three of the five are web apps you can run inside this page, with my real interface, a simulated backend and sample data. The actual backend code is on GitHub.</p></div>
+<div class="tabs" role="tablist" aria-label="Projects" id="tabs"></div>
+<div class="stage" role="tabpanel" id="panel" aria-live="off"><div class="screen" id="screen"></div><div class="info" id="info"></div></div><div class="notes" id="notes"></div>
+<noscript><p>The demos need JavaScript. You can read the code instead: <a href="https://github.com/azizelwahab/Uptime-Monitor">Uptime Monitor</a>, <a href="https://github.com/azizelwahab/SafeOps-Public">SafeOps</a>, <a href="https://github.com/azizelwahab/SkyCast">SkyCast</a> and <a href="https://github.com/azizelwahab/Budgify">Budgify</a>.</p></noscript></div></section>
+
+<style>
+#how{background:var(--ink);color:var(--bg)}#how .lead{max-width:36em;margin-top:18px;font-size:19px;opacity:.86}
+#how .flow-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:30px}
+#how .flow-controls label{font-weight:800;font-size:16px}
+#how .flow-controls select{appearance:auto;max-width:100%;width:min(100%,320px);min-height:46px;padding:10px 14px;border-radius:8px;border:2px solid var(--bg);background:var(--ink);color:var(--bg);font:700 16px/1.3 Figtree,system-ui,sans-serif;cursor:pointer}
+#how .flow-controls option{background:var(--ink);color:var(--bg)}
+#how .flow-back{font-size:15px;font-weight:700;color:inherit;text-underline-offset:4px}
+#how:not([data-flow="uptime-monitor"]) .route li{border-color:var(--blue)}
+#how:not([data-flow="uptime-monitor"]) .route li:nth-child(3){border-color:var(--amber)}
+#how:not([data-flow="uptime-monitor"]) .route li:nth-child(n+4){border-color:#00a05a}
+#how .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.route{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:56px}
+.route li{border-top:14px solid #00a05a;padding:34px 22px 0 0;position:relative}.route li::before{content:"";position:absolute;top:-25px;left:0;width:36px;height:36px;border-radius:50%;background:var(--bg);border:9px solid var(--ink);box-shadow:0 0 0 0 var(--ink)}
+.route li:nth-child(2){border-color:var(--amber)}.route li:nth-child(3),.route li:nth-child(4){border-color:var(--red)}.route h3{margin-bottom:8px}.route p{font-size:16px;opacity:.86}.route a{display:inline-block;padding:11px 0;color:inherit;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 56px;margin-top:56px;padding-top:32px;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}.why p{opacity:.86;margin-top:6px}
+@media(max-width:860px){.route{grid-template-columns:minmax(0,1fr);margin-left:10px}.route li{border-top:0;border-left:12px solid #00a05a;padding:0 0 30px 34px}.route li::before{top:-2px;left:-24px}.why{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how" data-flow="uptime-monitor"><div class="in">
+<h2 id="flowTitle">How failed checks become an alert</h2>
+<p class="lead" id="flowLead">The hard part of monitoring isn’t checking a website. It’s keeping track of the alert when the monitor itself crashes halfway through.</p>
+<div class="flow-controls"><label for="flowProject">Explore another project’s workflow</label><select id="flowProject" aria-label="Choose a project workflow"></select><a href="#projects" class="flow-back">View selected project</a></div>
+<p class="sr-only" id="flowStatus" role="status" aria-live="polite"></p>
+<ol class="route" id="flowRoute"></ol>
+<div class="why" id="flowWhy"></div>
+</div></section>
+
+<style>
+#about .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px);margin-top:36px}
+#about .cols p+p{margin-top:16px}.log{list-style:none}.log li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--rule)}.log time{color:var(--soft)}.log b{display:block}
+.ai{background:var(--amber);color:#14100a}.ai .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 64px}.ai p{font-size:19px}.ai p+p{margin-top:14px}
+.skills{margin-top:28px}.skills div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--rule)}.skills dt{color:var(--soft)}.skills dd{font-weight:800}
+@media(max-width:820px){#about .cols,.ai .in{grid-template-columns:minmax(0,1fr)}.log li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="in"><h2>Operations by day, backend the rest</h2><div class="cols"><div><p>I work in vendor operations and study computer science. The projects I build sit between the two: tools that help a team see a problem, act on it and keep a record of what happened.</p><p>I learn by building complete projects and testing them. Next I’d like to do that inside a team, in a paid backend internship, remote or local.</p><dl class="skills"><div><dt>Backend</dt><dd>JavaScript, Node.js, Express, REST APIs</dd></div><div><dt>Data</dt><dd>PostgreSQL, MongoDB, Redis, BullMQ, Prisma</dd></div><div><dt>Tools</dt><dd>Git, GitHub, Docker, Postman</dd></div><div><dt>Also</dt><dd>React, Java, Unity</dd></div></dl></div>
+<ol class="log"><li><time>2026 to 2030</time><div><b>BS Computer Science</b>Bahria University, Karachi</div></li><li><time>Until January 2027</time><div><b>Backend development course</b>Bano Qabil, in progress</div></li><li><time>Since July 2026</time><div><b>Vendor operations</b>Full-time role alongside my degree</div></li></ol></div></div></section>
+<section class="band ai" id="ai"><div class="in"><h2>How I work with AI</h2><div><p>I use coding agents, including Codex, Claude Code and Antigravity. Each one works in its own Git worktree so their changes stay separate.</p><p>I decide what to build, write the requirements, review the changes and choose what gets merged. I don’t assume generated code is right, so tests decide, and I answer for the result.</p></div></div></section>
+
+<style>
+#contact{background:var(--blue);color:#fff}#contact h2{font-size:clamp(40px,7.4vw,100px);font-weight:900;letter-spacing:-.035em}#contact .acts{margin-top:32px}#contact .btn{max-width:100%;overflow-wrap:anywhere;color:#fff;font-size:18px;min-height:54px}#contact .btn:first-child{background:#fff;color:#0a36a8;border-color:#fff}
+</style>
+<section class="band" id="contact"><div class="in"><h2>Need a backend intern?</h2><div class="acts" id="links"></div></div></section>
+</main>
+
+<script>
+{
+// Fill these in and the buttons appear by themselves. CV is a file path such as 'Aziz-El-Wahab-CV.pdf'.
+const EMAIL = 'azizelwahab@gmail.com';
+const LINKEDIN = 'https://www.linkedin.com/in/aziz-el-wahab-8932a9297/';
+const CV = 'Aziz_El_Wahab_CV.pdf';
+// The player code from itch.io: Edit game > Distribute > Embed game. Paste the address or the whole iframe code.
+// Official browser-game embed URL supplied from the owner's itch.io Embed game dashboard.
+const PIXELQUEST_EMBED = 'https://itch.io/embed-upload/21460630?color=333333';
+const gh = 'https://github.com/azizelwahab', $ = (i) => document.getElementById(i), ext = 'target="_blank" rel="noopener"';
+const cv = CV ? `<a class="btn" href="${CV}" download>Download CV</a>` : '';
+if (CV || EMAIL) { $('cta').outerHTML = cv || `<a class="btn" href="mailto:${EMAIL}">Email me</a>`; }
+$('links').innerHTML = (EMAIL ? `<a class="btn" href="mailto:${EMAIL}">${EMAIL}</a>` : '') + (LINKEDIN ? `<a class="btn" ${ext} href="${LINKEDIN}">LinkedIn</a>` : '') + cv + `<a class="btn" ${ext} href="${gh}">github.com/azizelwahab</a>`;
+const P = [
+ { id: 'uptime-monitor', uses: 'Node.js, Express, PostgreSQL, MongoDB, Redis, BullMQ, React, Docker', qa: [["Why run the API and the checks separately?", "A check can wait several seconds on a slow website. A separate worker does that waiting, so the dashboard stays quick. The cost is a second process to run and keep healthy.", "src/worker.js", "The worker"], ["What if the queue runs the same check twice?", "Queues can repeat a job. Each check has a fixed ID, and the monitor’s row is locked while the result is judged, so a repeat doesn’t count again.", "tests/integration/checks.test.js", "Tests for repeated and killed jobs"], ["How do you stop it reaching private systems?", "It checks the address at the moment it connects, and again after every redirect. Checking only once isn’t enough, because a domain can point somewhere else a second later.", "tests/unit/ssrf.test.js", "Address and redirect tests"], ["What can still go wrong?", "A long email or Redis outage can still lose an alert, because the current version gives up too early. I have a tested fix that isn’t merged yet.", "src/services/alertOutboxDispatcher.js", "The code that needs the fix"]], name: 'Uptime Monitor', tag: 'Runs here', demo: 1, img: 'uptime', repo: 'Uptime-Monitor', about: 'Checks websites and scheduled jobs, opens an incident when they fail and sends the alert.', tryit: 'Press “Break Checkout API” and watch three failed checks turn into an incident. Then fix it.', pts: ['React dashboard, Express API and a separate worker process', 'Alerts saved in the same transaction as the incident', '71 integration tests against real PostgreSQL, MongoDB and Redis'] },
+ { id: 'safeops', uses: 'Node.js, Express, PostgreSQL, Prisma, JavaScript', qa: [["Why can’t people verify their own work?", "If the person who fixed a hazard could also sign it off, it could be closed without anyone checking. The assignee and the person who submitted the work are both refused, even if they’re a manager.", "src/services/correctiveActionWorkflow.js", "The workflow rules"], ["What if two people edit the same record?", "Each change includes the version it was based on. If someone else saved first, the older change is refused and that person has to reload. It’s less convenient, but nobody’s work is silently overwritten.", "src/services/correctiveActionService.js", "The version check"], ["Where are permissions enforced?", "On the server. One policy file says which roles can do what, and records are also limited to the user’s own organization. Hiding a button in the browser is only for convenience.", "src/config/permissions.js", "The permission policy"], ["Can a change skip the audit log?", "The change and its log entry are saved in one transaction. If the log entry fails, the change is undone too.", "tests/hazardClosure.integration.test.js", "Rollback tests"]], name: 'SafeOps', tag: 'Runs here', demo: 1, img: 'safeops', repo: 'SafeOps-Public', about: 'Workplace safety records, from the first hazard report to the final sign-off.', tryit: 'Open Hazards as the administrator, then switch to Employee and see how much disappears.', pts: ['Three roles. In the real app, every permission is checked on the server', 'Nobody can verify their own corrective action', '158 tests reported in the README, 93 of them against PostgreSQL'] },
+ { id: 'skycast', uses: 'Node.js, Express, JavaScript, Open-Meteo', qa: [["Why put a server in front of the weather service?", "It gives me one place to check input, limit how often each visitor can ask, and turn failures into clear messages.", "src/app.js", "The Express app"], ["What if many people ask for the same city?", "Requests that arrive together share one call, and the answer is cached. The cache is in memory, so it’s simple and fast, but it’s lost when the server restarts.", "src/cache.js", "The cache"], ["What if the weather service goes down?", "Visitors get the last saved result if there is one. If not, they get a clear error with a way to try again.", "test/api.test.js", "Failure tests"]], name: 'SkyCast', tag: 'Runs here', demo: 1, img: 'skycast', repo: 'SkyCast', live: 'https://skycast-xi8u.onrender.com/', about: 'A weather dashboard with a small server that protects the weather service behind it.', tryit: 'Search for any city, then switch between °C and °F.', pts: ['Caches results and merges duplicate requests', 'Rate limiting and strict input checks', 'One runtime dependency: Express'] },
+ { id: 'budgify', uses: 'Java, Java Swing', qa: [["How does it prevent a double booking?", "Booking a vendor reserves that date, and a second booking for the same date is refused. Going over budget is also refused unless the planner chooses to allow it.", "src/services/BookingService.java", "The booking rules"], ["What would I do differently?", "Passwords are salted, but hashed with plain SHA-256, which is too fast to be safe in a real product. SafeOps, my later project, uses bcrypt instead.", "src/models/User.java", "The password code"]], name: 'Budgify', tag: 'Screenshots', repo: 'Budgify', shots: [['budgify-events', 'Events with spending against budget'], ['budgify-budget', 'One event over budget, with suggestions']], about: 'A Java desktop app for planning events, tracking budgets and booking vendors.', pts: ['Pure Java with no outside libraries', 'Planner, vendor and administrator accounts', 'Creates PDF receipts with its own generator'] },
+ { id: 'pixelquest', uses: 'Unity 6, WebGL', name: 'PixelQuest 3D', tag: 'Playtest', game: 'https://azizelwahab.itch.io/pixelquest-3d-phoenix-playtest', about: 'A fantasy action game I’m building in Unity 6. This is an early playtest, not the finished game. The full plan is eleven floors, each with its own boss.', pts: ['First and third person cameras', 'Sword and bow combat with enemy AI', 'Best on a computer. Click the game to use the mouse'] },
+];
+// Each project has its own five-step flow and three engineering notes.
+// All content is curated from the portfolio's existing project descriptions; never show Uptime Monitor facts for another project.
+const FLOW = {
+  "uptime-monitor": {
+    "title": "How failed checks become an alert",
+    "lead": "The hard part of monitoring isn’t checking a website. It’s keeping track of the alert when the monitor itself crashes halfway through.",
+    "steps": [
+      {
+        "title": "Check",
+        "body": "A Redis queue schedules each check. The worker refuses private addresses, so nobody can point it at an internal network.",
+        "link": "Address checks in ssrf.js",
+        "href": "https://github.com/azizelwahab/Uptime-Monitor/blob/main/src/utils/ssrf.js"
+      },
+      {
+        "title": "Wait",
+        "body": "The first and second failures only mark the service as failing. One slow response shouldn’t wake anyone."
+      },
+      {
+        "title": "Open",
+        "body": "The third failure opens an incident in PostgreSQL. The row is locked, so a repeated job can’t count twice.",
+        "link": "Incident rules in incidents.js",
+        "href": "https://github.com/azizelwahab/Uptime-Monitor/blob/main/src/repositories/incidents.js"
+      },
+      {
+        "title": "Record",
+        "body": "The alert is saved in the same transaction as the incident. Either both exist or neither does.",
+        "link": "Alert saving in alertCapture.js",
+        "href": "https://github.com/azizelwahab/Uptime-Monitor/blob/main/src/repositories/alertCapture.js"
+      },
+      {
+        "title": "Send",
+        "body": "A dispatcher picks up saved alerts and tries to send email or a signed webhook. Saved doesn’t mean delivered: that’s a separate step that can still fail.",
+        "link": "Sending in alertOutboxDispatcher.js",
+        "href": "https://github.com/azizelwahab/Uptime-Monitor/blob/main/src/services/alertOutboxDispatcher.js"
+      }
+    ],
+    "notes": [
+      [
+        "Why save the alert first?",
+        "If the worker crashed after opening the incident but before queuing the email, the outage would be recorded and nobody would hear about it. This is called a transactional outbox."
+      ],
+      [
+        "Why two databases?",
+        "PostgreSQL keeps users, incidents and alerts consistent. MongoDB takes the high volume of raw check results and deletes them after 30 days."
+      ],
+      [
+        "What isn’t solved yet?",
+        "A long email or Redis outage. The current version stops retrying too soon, so that alert can be lost. I have a tested fix that isn’t merged yet."
+      ]
+    ]
+  },
+  "safeops": {
+    "title": "How a hazard becomes a verified fix",
+    "lead": "SafeOps tracks a workplace safety issue from a report through assessment, corrective action and independent sign-off. The embedded demo uses sample data; the actual backend enforces access rules.",
+    "steps": [
+      {
+        "title": "Sign in",
+        "body": "Users authenticate before accessing organization-scoped safety records. Roles determine what they are allowed to see and change."
+      },
+      {
+        "title": "Report",
+        "body": "An employee reports a hazard and provides the details needed to investigate it."
+      },
+      {
+        "title": "Assess",
+        "body": "The safety workflow evaluates the risk and determines what corrective work is needed."
+      },
+      {
+        "title": "Correct",
+        "body": "An assigned action tracks the work and its status. Changes are recorded for accountability."
+      },
+      {
+        "title": "Verify",
+        "body": "A different authorized person verifies the completed action. The person responsible for the work cannot approve their own fix.",
+        "link": "SafeOps project documentation",
+        "href": "https://github.com/azizelwahab/SafeOps-Public"
+      }
+    ],
+    "notes": [
+      [
+        "Why keep organizations separate?",
+        "Permission checks and organization boundaries belong on the server, not just in hidden dashboard buttons."
+      ],
+      [
+        "Why require another verifier?",
+        "Independent sign-off reduces the risk of a corrective action being closed without someone checking the work."
+      ],
+      [
+        "What does this website demonstrate?",
+        "The embedded experience is an interactive simulation, not the live SafeOps database or a production safety record system."
+      ]
+    ]
+  },
+  "skycast": {
+    "title": "How a city search becomes a forecast",
+    "lead": "SkyCast validates a search, reuses cached results and asks Open-Meteo for weather when needed. The portfolio demo attempts live weather and clearly labels sample fallback data.",
+    "steps": [
+      {
+        "title": "Search",
+        "body": "A visitor enters a city and requests its current weather."
+      },
+      {
+        "title": "Validate",
+        "body": "The Express server checks input and applies request limits before contacting an upstream service."
+      },
+      {
+        "title": "Reuse",
+        "body": "A recent cached response can satisfy the request. Concurrent requests for the same city can share one upstream call."
+      },
+      {
+        "title": "Fetch",
+        "body": "When needed, the server requests weather data from Open-Meteo and handles upstream errors."
+      },
+      {
+        "title": "Display",
+        "body": "The UI presents the result and supports Celsius and Fahrenheit. In the embedded demo, unavailable live weather can be replaced with labelled sample data.",
+        "link": "SkyCast source and documentation",
+        "href": "https://github.com/azizelwahab/SkyCast"
+      }
+    ],
+    "notes": [
+      [
+        "Why put a server in front?",
+        "The backend controls validation, rate limits and error handling, rather than sending every browser request straight upstream."
+      ],
+      [
+        "Why share and cache requests?",
+        "It reduces repeated upstream calls. The cache is in memory, so its contents do not survive a server restart."
+      ],
+      [
+        "What is the demo limitation?",
+        "Live results depend on the upstream service and hosting availability. Sample weather is marked as sample, and saved places are temporary in the embedded sandbox."
+      ]
+    ]
+  },
+  "budgify": {
+    "title": "How an event becomes a managed booking",
+    "lead": "Budgify is a Java Swing desktop application for planning events, tracking budgets and booking vendors. This portfolio shows screenshots; the desktop application is not running in the browser.",
+    "steps": [
+      {
+        "title": "Set up",
+        "body": "A planner creates an event and records its basic details."
+      },
+      {
+        "title": "Budget",
+        "body": "The event has a spending limit against which planned expenses can be compared."
+      },
+      {
+        "title": "Choose",
+        "body": "A planner reviews vendors for the services the event needs."
+      },
+      {
+        "title": "Book",
+        "body": "The booking rules reject conflicting vendor dates and warn about spending beyond the budget."
+      },
+      {
+        "title": "Review",
+        "body": "The planner reviews bookings and event costs, with PDF receipts available in the desktop application.",
+        "link": "Budgify source and documentation",
+        "href": "https://github.com/azizelwahab/Budgify"
+      }
+    ],
+    "notes": [
+      [
+        "Why check booking dates?",
+        "A vendor cannot be reserved twice for the same date without a conflict being caught."
+      ],
+      [
+        "What happens over budget?",
+        "The rules reject overspending unless the planner deliberately chooses to permit it."
+      ],
+      [
+        "What needs improvement?",
+        "The project uses salted SHA-256 password hashes, which are not suitable for production password storage. A password-specific hashing scheme would be needed."
+      ]
+    ]
+  },
+  "pixelquest": {
+    "title": "How the PixelQuest playtest works",
+    "lead": "PixelQuest 3D is an early Unity 6 WebGL fantasy-action playtest hosted by itch.io. These steps describe the development build, not a completed eleven-floor game.",
+    "steps": [
+      {
+        "title": "Launch",
+        "body": "Click Play in the portfolio to load the itch.io-hosted WebGL build on demand."
+      },
+      {
+        "title": "Explore",
+        "body": "Move through the dungeon and use the available first- and third-person camera views."
+      },
+      {
+        "title": "Fight",
+        "body": "Use sword and bow combat while managing positioning against enemies."
+      },
+      {
+        "title": "Survive",
+        "body": "Enemy AI and the Gatekeeper boss shape the Level 1 combat encounter."
+      },
+      {
+        "title": "Progress",
+        "body": "The playtest demonstrates Level 1 progression. The larger eleven-floor campaign is a development goal, not a finished release.",
+        "link": "Play the published build on itch.io",
+        "href": "https://azizelwahab.itch.io/pixelquest-3d-phoenix-playtest"
+      }
+    ],
+    "notes": [
+      [
+        "Why host the game on itch.io?",
+        "The portfolio loads the Unity WebGL player only when requested, keeping normal portfolio browsing lightweight."
+      ],
+      [
+        "Is the full game finished?",
+        "No. This is an early playtest. The intended eleven floors and full boss roster are longer-term plans."
+      ],
+      [
+        "What still needs verification?",
+        "Real gameplay and performance inside the published portfolio must be checked on supported desktop browsers and target hardware."
+      ]
+    ]
+  }
+};
+const flowProject = $('flowProject');
+flowProject.innerHTML = P.map((p) => `<option value="${p.id}">${p.name}</option>`).join('');
+const flowRoute = $('flowRoute'), flowWhy = $('flowWhy');
+function renderFlow(id) {
+  const data = FLOW[id];
+  if (!data) return;
+  $('how').dataset.flow = id;
+  $('flowTitle').textContent = data.title;
+  $('flowLead').textContent = data.lead;
+  flowProject.value = id;
+  flowRoute.replaceChildren();
+  for (const s of data.steps) {
+    const li = document.createElement('li');
+    const h = document.createElement('h3'); h.textContent = s.title;
+    const p = document.createElement('p'); p.textContent = s.body;
+    li.append(h, p);
+    if (s.href && s.link) {
+      const a = document.createElement('a');
+      a.href = s.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = s.link;
+      li.append(a);
+    }
+    flowRoute.append(li);
+  }
+  flowWhy.replaceChildren();
+  for (const [heading, body] of data.notes) {
+    const div = document.createElement('div');
+    const h = document.createElement('h3'); h.textContent = heading;
+    const p = document.createElement('p'); p.textContent = body;
+    div.append(h, p); flowWhy.append(div);
+  }
+}
+flowProject.addEventListener('change', () => {
+  const id = flowProject.value;
+  if (!P.some((p) => p.id === id)) return;
+  show(id); // Keep the main project selector, demo and architecture section synchronized without moving focus.
+  try { history.replaceState(null, '', '#' + id); } catch {}
+  $('flowStatus').textContent = 'Showing ' + P.find((p) => p.id === id).name + ' workflow';
+});
+// Only itch.io's own player address is accepted, so a wrong paste can't load another site.
+const player = (PIXELQUEST_EMBED.match(/https:\/\/itch\.io\/embed-upload\/\d+(?:\?color=[0-9a-f]{3,6})?(?![^"'\s>])/i) || [])[0];
+const cover = (p) => `<div class="cover" style="background-image:url(img/pixelquest.webp)">${player ? `<button id="start">Play ${p.name}</button>` : `<a class="btn" ${ext} href="${p.game}">Play ${p.name} on itch.io</a>`}<span class="note">Cover art, not gameplay</span></div>`;
+const screen = $('screen'), info = $('info'), tabs = $('tabs'); let cur;
+tabs.innerHTML = P.map((p) => `<button role="tab" id="t-${p.id}" aria-controls="panel" data-id="${p.id}">${p.name}<small>${p.tag}</small></button>`).join('');
+function setState(down) { document.body.classList.toggle('down', down); for (const e of document.querySelectorAll('.state-text')) e.textContent = down ? 'Demo: 1 incident open' : 'Demo: all healthy'; }
+// Full screen acts as a modal dialog: everything behind it is inert, and focus returns to the button that opened it.
+const behind = [$('notes'), document.querySelector('header'), document.querySelector('.skip'), info, tabs, document.querySelector('#projects .top'), ...[...$('main').children].filter((e) => e.id !== 'projects')];
+let opener;
+function setFull(on) {
+  screen.classList.toggle('full', on); document.body.style.overflow = on ? 'hidden' : ''; behind.forEach((e) => { e.inert = on; });
+  for (const [k, v] of [['role', 'dialog'], ['aria-modal', 'true'], ['aria-label', cur.name + ' demo']]) on ? screen.setAttribute(k, v) : screen.removeAttribute(k);
+}
+function close() { if (!screen.classList.contains('full')) return; setFull(false); $('size') ? (sizeLabel(), $('size').focus()) : opener?.focus(); }
+function open(e) { opener = e.currentTarget; setFull(true); $('shut').focus(); }
+function show(id, move) {
+  const p = P.find((x) => x.id === id) || P[0]; if (cur === p) return; cur = p; setState(false); renderFlow(p.id);
+  for (const b of tabs.children) { const on = b.dataset.id === p.id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && move) { b.focus({ preventScroll: true }); tabs.scrollTo({ left: b.offsetLeft - 18, behavior: 'smooth' }); } }
+  $('panel').setAttribute('aria-labelledby', 't-' + p.id); setFull(false);
+  screen.innerHTML = p.demo ? `<div class="bar"><div>${p.name}${p.id === 'uptime-monitor' ? '<small><i></i><span class="state-text">Demo: all healthy</span></small>' : ''}</div><button id="shut">Close</button></div><iframe title="${p.name} demo" src="demos/${p.id}.html" sandbox="allow-scripts allow-forms" loading="lazy"></iframe><div class="poster" style="background-image:url(img/${p.img}.webp)"><button id="play">Run ${p.name}</button></div>` : p.shots ? `<div class="shots" tabindex="0" aria-label="Budgify screenshots">${p.shots.map(([f, c]) => `<figure><img src="img/${f}.webp" alt="${c}"><figcaption>${c}. Sample data.</figcaption></figure>`).join('')}</div>` : cover(p);
+  info.innerHTML = `<div><h3>${p.name}</h3><p class="kind">${p.demo ? 'Interactive demo, simulated backend, sample data' : p.shots ? 'Desktop app, shown in screenshots' : player ? 'Browser playtest, still in development' : 'Browser playtest on itch.io, still in development'}</p><p style="margin-top:8px">${p.about}</p><p class="uses">${p.uses}</p></div>${p.tryit ? `<div><h4>Try this</h4><p>${p.tryit}</p></div>` : ''}<ul>${p.pts.map((t) => `<li>${t}</li>`).join('')}</ul><div class="acts"><a class="btn" href="#how">How it works</a>${p.demo ? '<button class="btn" id="open">Full screen</button>' : ''}${p.repo ? `<a class="btn" ${ext} href="${gh}/${p.repo}">Code</a>` : ''}${p.live ? `<a class="btn" ${ext} href="${p.live}">Live site (slow first load)</a>` : ''}${p.game ? `<a class="btn" ${ext} href="${p.game}">Open on itch.io</a>` : ''}</div>`;
+  $('notes').innerHTML = p.qa ? `<h3>Engineering decisions</h3><div>${p.qa.map(([q, a, f, t]) => `<details><summary>${q}</summary><p>${a}</p><a ${ext} href="${gh}/${p.repo}/blob/main/${f}">${t}</a></details>`).join('')}</div>` : '';
+  for (const i of ['open', 'play']) $(i)?.addEventListener('click', open); $('shut')?.addEventListener('click', close); $('start')?.addEventListener('click', play);
+}
+// PixelQuest runs on itch.io. Nothing is requested from there until Play, and Stop removes the frame, which unloads the game.
+function play() {
+  screen.innerHTML = `<div class="bar gamebar"><div>${cur.name}</div><button id="size">Full screen</button><button id="stop">Stop</button></div><iframe class="game" title="${cur.name}, hosted on itch.io" src="${player}" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>`;
+  $('size').onclick = resize; $('stop').onclick = stop; $('stop').focus();
+}
+async function stop() {
+  if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+  setFull(false); screen.innerHTML = cover(cur); $('start').addEventListener('click', play); $('start').focus();
+}
+// iPhones can't make a page element full screen, so there the game fills the window instead.
+async function resize() {
+  if (document.fullscreenElement) await document.exitFullscreen();
+  else if (screen.classList.contains('full')) setFull(false);
+  else try { await screen.requestFullscreen(); } catch { setFull(true); }
+  sizeLabel();
+}
+function sizeLabel() { const b = $('size'); if (b) b.textContent = document.fullscreenElement || screen.classList.contains('full') ? 'Exit full screen' : 'Full screen'; }
+document.addEventListener('fullscreenchange', sizeLabel);
+tabs.onclick = (e) => { const b = e.target.closest('button'); if (b) pick(b.dataset.id); };
+function pick(id) { show(id, true); try { history.replaceState(null, '', '#' + id); } catch {} }
+tabs.onkeydown = (e) => { const i = P.indexOf(cur), n = P.length, to = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); pick(P[to].id); };
+addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+// Demos are sandboxed, so their origin is always "null". Identity comes from the window itself, and only known values are accepted.
+addEventListener('message', (e) => {
+  const frame = screen.querySelector('iframe'), m = e.data;
+  if (!cur.demo || !frame || e.source !== frame.contentWindow || m === null || typeof m !== 'object') return;
+  if (m.type === 'demo-close') close();
+  else if (m.type === 'demo-status' && cur.id === 'uptime-monitor' && (m.status === 'up' || m.status === 'down')) setState(m.status === 'down');
+});
+const fromHash = () => { const id = location.hash.slice(1); if (!P.some((p) => p.id === id)) return false; show(id); $('projects').scrollIntoView(); return true; };
+addEventListener('hashchange', fromHash);
+if (!fromHash()) show('uptime-monitor');
+// Mark the section being read in the header.
+const nav = [...document.querySelectorAll('header .in a[href^="#"]:not(.me)')];
+const seen = new IntersectionObserver((list) => { for (const x of list) if (x.isIntersecting) nav.forEach((a) => a.getAttribute('href') === '#' + x.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main > section').forEach((x) => seen.observe(x));
+}
+</script></body></html>
