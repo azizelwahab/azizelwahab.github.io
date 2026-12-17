@@ -45,7 +45,10 @@
   <p id="status" role="status"></p>
   <p id="slow" hidden>Running slowly? <a href="explore-3d.html?flat">Use the simple version</a></p>
   <button id="open" type="button" hidden><kbd>E</kbd><span>Open <b id="openName"></b></span></button>
-  <div id="help" aria-hidden="true"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive</span><span><kbd>Shift</kbd> Boost</span><span><kbd>Space</kbd> Brake</span><span><kbd>R</kbd> Reset</span><span>Drag to look</span></div>
+  <button id="now" type="button" aria-haspopup="dialog"><span id="nowText">Clear</span><small id="nowTag">Default weather</small><span class="sr">. Change time and weather</span></button>
+  <div id="dash"><button id="miniToggle" type="button" aria-label="Hide the small map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="miniBtn" type="button" data-map aria-haspopup="dialog" aria-label="Open the island map"><canvas id="mini" aria-hidden="true"></canvas><span aria-hidden="true"><kbd>M</kbd> Map</span></button><div id="speed" aria-hidden="true"><b id="kmh">0</b> km/h<i><u id="speedBar"></u></i><em>Boost</em></div></div>
+  <div id="place" aria-hidden="true"><span id="placeName"></span></div><p id="live" class="sr" role="status"></p><div id="veil" aria-hidden="true"></div>
+  <div id="help" aria-hidden="true"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive</span><span><kbd>Shift</kbd> Boost</span><span><kbd>Space</kbd> Brake</span><span><kbd>M</kbd> Map and fast travel</span><span><kbd>R</kbd> Reset</span><span>Drag to look</span></div>
   <nav id="projects" aria-label="Projects"><ul id="dock" tabindex="-1"></ul></nav>
   <button id="reset" type="button" aria-label="Back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button id="boost" type="button" tabindex="-1" aria-hidden="true">Boost</button>
@@ -62,6 +65,21 @@
     <p id="pNote"></p>
     <h3 id="pFlowTitle"></h3><ol id="pSteps"></ol><div id="pNotes"></div>
   </div></div>
+</dialog>
+<dialog id="map" aria-labelledby="mapTitle">
+  <div class="top"><h2 id="mapTitle">Island map</h2><button id="mapClose" class="x" type="button" aria-label="Close map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+  <div class="mapgrid"><div id="mapPins"><canvas id="mapArt" role="img" aria-label="Map of the island with its roads and bridge. The places are the buttons on it."></canvas><i id="mapTruck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-4.5L4 21z" fill="#ff6a3d" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg></i></div>
+  <div id="mInfo" hidden aria-live="polite"><h3 id="mName"></h3><p id="mText"></p><p id="mWhere"></p><button id="mGo" type="button">Teleport here</button><button id="mOpen" type="button">Open project</button><button id="mDrive" type="button">Guide me there</button></div></div>
+</dialog>
+<dialog id="skybox" aria-labelledby="skyTitle">
+  <div class="top"><h2 id="skyTitle">Time and weather</h2><button id="skyClose" class="x" type="button" aria-label="Close time and weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+  <div class="body"><p id="skyNow"></p>
+  <section><h3>Real weather</h3><p>Match the city to the sky outside. Your browser asks first, and only a rounded location goes to the weather service. It is never saved.</p><div class="row"><button id="skySync" type="button">Sync My Weather</button></div>
+  <form id="cityForm"><label for="city">Or choose a city</label><div><input id="city" type="text" autocomplete="off" maxlength="80" placeholder="Karachi"><button id="cityGo" type="submit">Use city</button></div></form><ul id="cityList"></ul><p id="skyNote" role="status"></p></section>
+  <fieldset><legend>Simulated weather</legend><div class="chips"><label><input type="radio" name="wx" value="default"><span>Default</span></label><label><input type="radio" name="wx" value="sunny"><span>Sunny</span></label><label><input type="radio" name="wx" value="cloudy"><span>Cloudy</span></label><label><input type="radio" name="wx" value="rainy"><span>Rainy</span></label><label><input type="radio" name="wx" value="foggy"><span>Foggy</span></label><label><input type="radio" name="wx" value="windy"><span>Windy</span></label><label><input type="radio" name="wx" value="snowy"><span>Snowy</span></label></div></fieldset>
+  <fieldset><legend>Time of day</legend><div class="chips"><label><input type="radio" name="tod" value="auto"><span>Follow the clock</span></label><label><input type="radio" name="tod" value="dawn"><span>Dawn</span></label><label><input type="radio" name="tod" value="morning"><span>Morning</span></label><label><input type="radio" name="tod" value="afternoon"><span>Afternoon</span></label><label><input type="radio" name="tod" value="golden"><span>Golden hour</span></label><label><input type="radio" name="tod" value="sunset"><span>Sunset</span></label><label><input type="radio" name="tod" value="night"><span>Night</span></label></div></fieldset>
+  <fieldset><legend>Graphics</legend><div class="chips"><label><input type="radio" name="gfx" value="auto"><span>Auto</span></label><label><input type="radio" name="gfx" value="low"><span>Low</span></label><label><input type="radio" name="gfx" value="medium"><span>Medium</span></label><label><input type="radio" name="gfx" value="high"><span>High</span></label></div></fieldset>
+  <p class="fine">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>, used under CC BY 4.0.</p></div>
 </dialog>
 <dialog id="demo" aria-labelledby="dName">
   <div class="bar"><div><h2 id="dName"></h2><p id="dNote"></p></div><a id="dLink" target="_blank" rel="noopener noreferrer" hidden>Open on itch.io</a><button id="dFull" type="button">Full screen</button><button id="dClose" type="button">Close</button></div>
