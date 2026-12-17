@@ -28,7 +28,7 @@ with sync_playwright() as p:
         g.on('pageerror', lambda e: errors.append(str(e)[:300])); g.on('console', lambda m: m.type == 'error' and 'focus-without-user-activation' not in m.text and errors.append(m.text[:300])); g.on('response', lambda r: r.status >= 400 and errors.append(f'{r.status} {r.url}'))
         if init: g.add_init_script(init)
         g.goto(BASE + 'explore-3d.html' + q)
-        if 'test' in q and still: g.wait_for_function('window.city'); g.evaluate('window.requestAnimationFrame = () => 0')
+        if 'test' in q and still: g.wait_for_function('window.city', polling=50); g.evaluate('window.requestAnimationFrame = () => 0')
         return g
     J = lambda g, s, *a: g.evaluate(s, *a)
 
@@ -39,12 +39,12 @@ with sync_playwright() as p:
     r = J(g, "(()=>{city.warp(3.4,40,Math.PI);city.run(1.5,['down']);return city.c.v})()"); ok('S reverses', r < -2, round(r, 1))
     r = J(g, "(()=>{const o=[];for(const s of [['up'],['up','boost']]){city.warp(2.6,38,Math.PI);let m=0;for(let i=0;i<30;i++){city.run(.06,s);m=Math.max(m,city.c.v)}o.push(m)}return o})()"); ok('Shift is faster', r[1] > r[0] * 1.12, [round(x, 1) for x in r])
     r = J(g, "(()=>{city.warp(2.6,40,Math.PI);city.run(1.3,['up']);const v=city.c.v;city.run(.6,['brake']);return [v,city.c.v]})()"); ok('Space brakes', abs(r[1]) < 1.5 and r[0] > 6, [round(x, 1) for x in r])
-    g.keyboard.press('r'); ok('R returns to the start', J(g, "Math.hypot(city.c.x-3.4,city.c.z-45)<.5"))
+    g.keyboard.press('r'); g.wait_for_function('!city.lock', polling=50); ok('R returns to the start', J(g, "Math.hypot(city.c.x-3.4,city.c.z-45)<.5"))
 
     print('Solid things')
     r = J(g, """() => { const C = city, B = [], L = Object.keys(C.places).filter(k => C.places[k].stop); let n = 0, through = 0, worst = 0;
       for (const id of L) for (let i = 0; i < 16; i++) { const p = C.places[id], a = i / 16 * Math.PI * 2, from = [p.stop[0], p.stop[1]]; C.warp(from[0], from[1], a); for (let j = 0; j < 50; j++) { C.run(.05, ['up', 'boost']); const [ox, oz] = C.car.pushOut(C.c.x, C.c.z, .95), d = Math.hypot(ox, oz); worst = Math.max(worst, d); if (d > .6) through++; if (!C.car.open(C.c.x, C.c.z)) B.push([id, i]); } n++; } return { n, through, worst: +worst.toFixed(2), off: B.length, nan: !isFinite(C.c.x) }; }"""); ok('80 full-speed runs in every direction: never inside a building, never in the sea', r['through'] == 0 and r['off'] == 0 and not r['nan'], r)
-    r = J(g, """() => { const C = city; C.car.reset(); const s = [...C.car.loose].find(o => o.k === 'cone'), x = s.x, z = s.z, yaw = 0; C.warp(x, z - 5, 0); C.run(1.1, ['up']); C.run(2.5); const d = Math.hypot(s.x - x, s.z - z); C.car.reset(); return [d, Math.hypot(s.x - x, s.z - z)]; }"""); ok('cones get knocked over and reset', r[0] > .5 and r[1] < .01, [round(x, 2) for x in r])
+    r = J(g, """() => { const C = city; C.car.home(); const s = [...C.car.loose].find(o => o.k === 'cone'), x = s.x, z = s.z, yaw = 0; C.warp(x, z - 5, 0); C.run(1.1, ['up']); C.run(2.5); const d = Math.hypot(s.x - x, s.z - z); C.car.home(); return [d, Math.hypot(s.x - x, s.z - z)]; }"""); ok('cones get knocked over and reset', r[0] > .5 and r[1] < .01, [round(x, 2) for x in r])
     r = J(g, "(()=>{city.warp(-3,-34,Math.PI);let m=99;for(let i=0;i<60;i++){city.run(.05,['up']);if(city.c.z<-40&&city.c.z>-49)m=Math.min(m,city.c.ground)}return [city.c.z,m]})()"); ok('drives over the bridge', r[0] < -52 and r[1] > 4.8, [round(x, 1) for x in r])
 
     print('Reaching every project by road')
@@ -99,18 +99,18 @@ with sync_playwright() as p:
     if OUT: g.screenshot(path=f'{OUT}/flat-1280.png')
     g.context.close(); g = page(); J(g, "city.renderer.getContext().getExtension('WEBGL_lose_context').loseContext()"); g.wait_for_selector('#flat:not([hidden])'); ok('3D view lost: simple version takes over', True); g.context.close()
     c = b.new_context(java_script_enabled=False); g = c.new_page(); g.goto(BASE + 'explore-3d.html'); ok('no JavaScript: points to the portfolio', 'professional portfolio' in g.inner_text('body')); c.close()
-    g = page(q='?test', still=False); g.wait_for_function('window.city'); g.wait_for_timeout(4000); ok('runs on its own loop without errors', J(g, "city.U?0:1") == 1 and J(g, "!document.body.classList.contains('loading')")); g.context.close()
+    g = page(q='?test', still=False); g.wait_for_function('window.city', polling=50); g.wait_for_timeout(4000); ok('runs on its own loop without errors', J(g, "city.U?0:1") == 1 and J(g, "!document.body.classList.contains('loading')")); g.context.close()
 
     print('Found in review'); g = page(); g.click('#go'); g.click('#dock li:nth-child(2) button'); g.click('#pClose'); g.wait_for_timeout(120); g.keyboard.down('w'); J(g, "city.run(.3)"); g.keyboard.press('Space'); ok('Space after closing a project brakes, and does not reopen it', not g.locator('#panel').evaluate('e=>e.open')); g.keyboard.up('w')
-    g.click('#reset'); g.keyboard.down('w'); J(g, "city.run(1)"); z = J(g, "city.c.z"); g.keyboard.press('Space'); ok('Space after the reset button does not reset again', J(g, "city.c.z") == z); g.keyboard.down('ArrowUp'); g.keyboard.up('w'); ok('W and Up together: letting go of one keeps driving', J(g, "city.keys.has('up')")); g.keyboard.up('ArrowUp'); ok('...and letting go of both stops', not J(g, "city.keys.has('up')")); g.context.close()
+    g.click('#reset'); g.wait_for_function('!city.lock', polling=50); g.keyboard.down('w'); J(g, "city.run(1)"); z = J(g, "city.c.z"); g.keyboard.press('Space'); ok('Space after the reset button does not reset again', J(g, "city.c.z") == z); g.keyboard.down('ArrowUp'); g.keyboard.up('w'); ok('W and Up together: letting go of one keeps driving', J(g, "city.keys.has('up')")); g.keyboard.up('ArrowUp'); ok('...and letting go of both stops', not J(g, "city.keys.has('up')")); g.context.close()
     g = page(); g.focus('#intro a'); g.keyboard.press('Shift+Tab'); ok('Shift+Tab in the intro does not start driving', J(g, "city.mode") == 'intro' and J(g, "document.activeElement.id") == 'go')
     n0 = J(g, "history.length"); g.click('#dock li:nth-child(2) button'); ok('a project has its own address', g.url.endswith('#safeops')); g.go_back(); g.wait_for_timeout(150); ok('Back closes the panel and stays on the page', not g.locator('#panel').evaluate('e=>e.open') and 'explore-3d' in g.url)
     for i in range(12): J(g, f"document.querySelector('#dock li:nth-child({i%5+1}) button').click()"); g.click('#pClose')
     g.wait_for_timeout(100); ok('opening and closing 12 times adds one history entry at most', J(g, "history.length") <= n0 + 1 and '#' not in g.url, J(g, "history.length") - n0); g.context.close()
     g = page(q='?test#budgify'); g.wait_for_timeout(200); ok('a shared project link opens that project', g.inner_text('#pName') == 'Budgify'); g.context.close()
     g = page(); J(g, "city.run(1)"); r = J(g, """() => { const out = []; for (const [x, z] of [[-8.7, -51.6], [-43, 4.9], [-17.4, -72.6]]) for (let a = 0; a < 4; a++) { city.warp(x, z, a * 1.6); let far = 0; for (let i = 0; i < 4 && far < 5; i++) { city.run(2.6, [i % 2 ? 'down' : 'up', i % 3 ? 'left' : 'right']); far = Math.max(far, Math.hypot(city.c.x - x, city.c.z - z)); } out.push(+far.toFixed(1)); } return out; }"""); ok('the three spots that trapped the truck now let it out', min(r) > 3, r)
-    r = J(g, "(()=>{const o=[];for(let i=0;i<400;i++)city.adapt(33.3);o.push(city.ratio,city.shadows);return o})()"); ok('a browser capped at 30 fps keeps full quality', r == [1, True], r); g.context.close()
-    g = page(); r = J(g, "(()=>{for(let i=0;i<60;i++)city.adapt(300);return [city.ratio,city.shadows,document.querySelector('#slow').hidden]})()"); ok('a very slow device gets lighter graphics and an offer of the simple version', r == [.8, False, False], r)
+    r = J(g, "(()=>{const o=[];city.settled=false;for(let i=0;i<400;i++)city.adapt(33.3);o.push(city.ratio,city.shadows);return o})()"); ok('a browser capped at 30 fps keeps full quality', r == [1, True], r); g.context.close()
+    g = page(); r = J(g, "(()=>{city.settled=false;for(let i=0;i<60;i++)city.adapt(300);return [city.ratio,city.shadows,document.querySelector('#slow').hidden]})()"); ok('a very slow device gets lighter graphics and an offer of the simple version', r == [.8, False, False], r)
     J(g, "city.renderer.getContext().getExtension('WEBGL_lose_context').loseContext()"); g.wait_for_selector('#flat:not([hidden])'); g.keyboard.press('ArrowDown'); g.keyboard.press('Space'); g.wait_for_timeout(500); ok('keys scroll the simple version after the 3D view stops', J(g, "document.body.scrollTop + document.documentElement.scrollTop") > 0); g.context.close()
     for w, h in ((667, 375), (740, 360), (812, 375)):
         g = page(w, h, touch=True); r = J(g, "['#intro','#go','#projects'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.top,r.bottom].map(Math.round)})"); ok(f'{w}x{h}: landscape intro is whole', r[1][0] > r[0][0] and r[1][1] <= r[0][1] and r[0][1] <= r[2][0] + 1, r); g.context.close()
