@@ -98,7 +98,7 @@ with sync_playwright() as p:
     n = len(errors); g = page(1280, 760, '', init="HTMLCanvasElement.prototype.getContext=()=>null"); g.wait_for_selector('#flat:not([hidden])'); ok('no WebGL: simple version with a reason', len(g.inner_text('#why')) > 20, g.inner_text('#why')); del errors[n:]
     if OUT: g.screenshot(path=f'{OUT}/flat-1280.png')
     g.context.close(); g = page(); J(g, "city.renderer.getContext().getExtension('WEBGL_lose_context').loseContext()"); g.wait_for_selector('#flat:not([hidden])'); ok('3D view lost: simple version takes over', True); g.context.close()
-    c = b.new_context(java_script_enabled=False); g = c.new_page(); g.goto(BASE + 'explore-3d.html'); ok('no JavaScript: points to the portfolio', 'normal portfolio' in g.inner_text('body')); c.close()
+    c = b.new_context(java_script_enabled=False); g = c.new_page(); g.goto(BASE + 'explore-3d.html'); ok('no JavaScript: points to the portfolio', 'professional portfolio' in g.inner_text('body')); c.close()
     g = page(q='?test', still=False); g.wait_for_function('window.city'); g.wait_for_timeout(4000); ok('runs on its own loop without errors', J(g, "city.U?0:1") == 1 and J(g, "!document.body.classList.contains('loading')")); g.context.close()
 
     print('Found in review'); g = page(); g.click('#go'); g.click('#dock li:nth-child(2) button'); g.click('#pClose'); g.wait_for_timeout(120); g.keyboard.down('w'); J(g, "city.run(.3)"); g.keyboard.press('Space'); ok('Space after closing a project brakes, and does not reopen it', not g.locator('#panel').evaluate('e=>e.open')); g.keyboard.up('w')
@@ -118,10 +118,10 @@ with sync_playwright() as p:
         g = page(w, h, touch=True); r = J(g, "[...document.querySelectorAll('#dock button')].map(b=>b.getBoundingClientRect()).filter(r=>r.left>=0&&r.right<=innerWidth).length"); ok(f'{w}px: all five projects are visible in the list', r == 5, r); g.context.close()
     g = page(1280, 760); r = J(g, """() => { city.cam.snap = true; city.run(3); const V = city.camera.position.constructor, q = document.querySelector('#intro').getBoundingClientRect(); return Object.entries(city.places).filter(([k, p]) => p.stop).map(([k, p]) => { const v = new V(p.x, p.h, p.z).project(city.camera); return [k, Math.round((v.x + 1) * innerWidth / 2 - q.right), Math.round((1 - v.y) * innerHeight / 2)]; }); }"""); ok('1280px intro: every district is clear of the card and on screen', all(x[1] > 25 and x[1] + 474 < 1280 and 60 < x[2] < 700 for x in r), r); g.context.close()
     g = page(390, 844, touch=True); g.tap('#go'); r = J(g, """() => { const c = document.querySelector('#scene'), e = (t, x, y) => c.dispatchEvent(new PointerEvent(t, { pointerId: 5, pointerType: 'touch', clientX: x, clientY: y, bubbles: true, cancelable: true })); c.setPointerCapture = () => {}; city.keys.add('boost'); e('pointerdown', 150, 500); e('pointermove', 150, 450); e('pointerup', 150, 450); return [city.keys.has('boost'), city.stick.on]; }"""); ok('lifting the steering thumb keeps Boost held', r == [True, False], r); g.context.close()
-    c = b.new_context(); g = c.new_page(); g.route('**/world.js', lambda r: r.abort()); g.goto(BASE + 'explore-3d.html'); g.wait_for_url('**/index.html', timeout=8000); ok('if the script fails to load, the homepage opens instead', True); c.close()
+    c = b.new_context(); g = c.new_page(); g.route('**/world.js', lambda r: r.abort()); g.goto(BASE + 'explore-3d.html'); g.wait_for_url('**/professional.html', timeout=8000); ok('if the script fails to load, the portfolio opens instead', True); c.close()
 
     print('The rest of the site')
-    for u, t in (('index.html', 'Aziz'), ('classic.html', 'Aziz'), ('explore-3d-v1.html', '')):
+    for u, t in (('index.html', 'Aziz'), ('professional.html', 'Aziz'), ('classic.html', 'Aziz'), ('explore-3d-v1.html', '')):
         if not os.path.exists(os.path.join(ROOT, u)): continue
         k = b.new_context(); g = k.new_page(); g.on('pageerror', lambda e, u=u: errors.append(u + ' ' + str(e)[:200])); g.on('response', lambda r: r.status >= 400 and r.url.startswith(BASE) and errors.append(f'{r.status} {r.url}')); g.goto(BASE + u); g.wait_for_timeout(1200); ok(f'{u} loads', t in g.inner_text('body'))
         for h in J(g, "[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(h=>h.startsWith(location.origin))"): 

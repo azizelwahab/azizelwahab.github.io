@@ -34,7 +34,7 @@ export async function load(url, onProgress) {
 // The look of each place: s = sun, g = light bounced from the ground, f = haze, t = top of the sky, n = how dark it is, w = water
 const mood = (s, si, k, g, hi, f, t, n, deep, shal, near, far) => ({ s: K.set(s).clone(), si, k: K.set(k).clone(), g: K.set(g).clone(), hi, f: K.set(f).clone(), t: K.set(t).clone(), n, deep: K.set(deep).clone(), shal: K.set(shal).clone(), near, far });
 export const MOODS = {
-  day: mood('#ffd096', 4.1, '#a9d8f2', '#dcae78', 1.15, '#fbdcb0', '#6fbfe0', .12, '#0b8296', '#58d6c6', 150, 520),
+  day: mood('#ffd096', 4.1, '#a9d8f2', '#dcae78', 1.15, '#fbdcb0', '#2f93b8', .12, '#0b8296', '#58d6c6', 150, 520),
   uptime: mood('#ffd9ac', 3.9, '#a6dcf6', '#cfae80', 1.2, '#f0dcc0', '#62b4da', .2, '#0b7e94', '#58d6c6', 140, 480),
   safeops: mood('#ffe9bd', 4.1, '#bfe4f0', '#dcc08c', 1.2, '#f6e6c4', '#7fcbe2', .08, '#0b8296', '#5fd8c8', 150, 500),
   skycast: mood('#dfeaf2', 1.9, '#c6dae6', '#93a39c', 1.75, '#b4c9d4', '#8aa9bd', .34, '#2f6f86', '#7fb9bd', 46, 190),
@@ -131,7 +131,7 @@ export function build(renderer, city, textures, q) {
     }` })); sea.position.y = 0; scene.add(sea);
 
   const skyU = { uTop: { value: new T.Color() }, uFog: { value: new T.Color() }, uSun: { value: new T.Color() }, uDir: { value: SUN }, uNight: U.night };
-  const dome = new T.Mesh(new T.SphereGeometry(420, 24, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, uniforms: skyU, vertexShader: 'varying vec3 vD; void main() { vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `varying vec3 vD; uniform vec3 uTop, uFog, uSun, uDir; uniform float uNight; float h(vec3 p) { return fract(sin(dot(p, vec3(12.9, 78.2, 37.7))) * 43758.5); } void main() { float y = max(0., vD.y); vec3 c = mix(uFog, uTop, smoothstep(0., .5, y)); c += uSun * pow(max(0., dot(normalize(vD), uDir)), 90.) * .25; c += step(.9975, h(floor(vD * 130.))) * uNight * smoothstep(.1, .5, y) * .7; gl_FragColor = vec4(c, 1.);
+  const dome = new T.Mesh(new T.SphereGeometry(420, 24, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, uniforms: skyU, vertexShader: 'varying vec3 vD; void main() { vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `varying vec3 vD; uniform vec3 uTop, uFog, uSun, uDir; uniform float uNight; float h(vec3 p) { return fract(sin(dot(p, vec3(12.9, 78.2, 37.7))) * 43758.5); } void main() { float y = max(0., vD.y); vec3 c = mix(uFog, uTop, smoothstep(0., .26, y)); c += uSun * pow(max(0., dot(normalize(vD), uDir)), 90.) * .25; c += step(.9975, h(floor(vD * 130.))) * uNight * smoothstep(.1, .5, y) * .7; gl_FragColor = vec4(c, 1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     }` })); scene.add(dome);

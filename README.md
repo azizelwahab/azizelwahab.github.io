@@ -4,7 +4,8 @@
 
 ## Structure
 
-- `index.html`, `style.css`, `main.js`: new editorial homepage with original systems illustration, five project cards, live project workflow selector, skills, experience, accessible contact actions and on-demand interactive previews.
+- `index.html`, `gate.css`, `gate.js`, `img/gate/`: the welcome page. One view of Backend City, half pen drawing and half real, leads to the two experiences. It loads no 3D code.
+- `professional.html`, `style.css`, `main.js`: the professional portfolio (this was `index.html` until version 2.1). Old links such as `/#work` still land here. Editorial page with original systems illustration, five project cards, live project workflow selector, skills, experience, accessible contact actions and on-demand interactive previews.
 - `classic.html`: preserved v2.6 homepage. It remains accessible from the new footer; all of its prior dynamic workflow and demo functionality stays in its own HTML.
 - `explore-3d.html`, `world.js`, `world.css`, `world/`: Backend City 2.0, the drivable 3D island. Optional: every project is also on the homepage, and a simple version appears when 3D isn't available. Source, build steps and tests are in `world-src/README.md`.
 - `explore-3d-v1.html`, `world-v1.js`, `world-v1.css`: the earlier 3D page, kept unchanged apart from its file names.
@@ -15,7 +16,7 @@
 
 ## Interaction
 
-- All five projects are accessible directly from `index.html` as readable cards, with working demo/preview buttons.
+- All five projects are accessible directly from `professional.html` as readable cards, with working demo/preview buttons.
 - Uptime Monitor, SafeOps and SkyCast load sandboxed demo iframes only after clicking their Launch button. No real backend is executed within the page. The simulations are labelled.
 - PixelQuest 3D loads the official itch.io WebGL embed `https://itch.io/embed-upload/21460630?color=333333` only on request, with direct itch.io fallback. The *real Unity game* has not been independently tested in this site.
 - Budgify opens a gallery of two images; it is a Java desktop program, not a browser game.
@@ -34,7 +35,7 @@
 
 1. Make a backup copy of the live deployment folder and verify `git status` is clean.
 2. Extract these new contents **over the root** of `C:\temp\portfolio_deployment` (not into a nested subfolder).
-3. Verify `index.html`, `style.css`, `main.js`, `classic.html`, `explore-3d.html`, `world.css`, `world.js` are all in the root.
+3. Verify `index.html`, `gate.css`, `gate.js`, `professional.html`, `style.css`, `main.js`, `classic.html`, `explore-3d.html`, `world.css`, `world.js` are all in the root.
 4. Run `git status --short`, `git diff --stat` and manually review the changes.
 5. Commit on a preview branch first if you want to test it through a temporary site or local server; otherwise explicitly approve the production change before pushing to `main`.
 6. Deploy with GitHub Pages from `main` and `/(root)`. The live site should be verified afterward.

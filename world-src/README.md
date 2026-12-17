@@ -11,7 +11,9 @@ The source of `explore-3d.html`. The website doesn't need this folder to run and
 | `world.mjs` | Loads the city: light, weather, sea, portal, plants |
 | `drive.mjs` | Truck physics, collisions and the follow camera |
 | `app.mjs` | Keys, touch, project panels, demos, fallback |
+| `gate.py`, `gate-views.json` | Renders the welcome page's pictures from the 3D city: colour, pen drawing and truck |
 | `test.py` | Drives the real page in a browser and checks it |
+| `test_gate.py` | Checks the welcome page, every route and the professional portfolio |
 
 Project text comes from `main.js` (the homepage), through `src-data.mjs`. Change it there once, then run `npm run build:js`.
 
@@ -22,6 +24,7 @@ cd world-src
 npm install
 npm run build:js      # code only, a second
 npm run build         # models and ground too, about three minutes (needs Python with Pillow)
+python3 gate.py       # only if the welcome page's view changes (needs numpy and opencv)
 npm test              # needs: pip install playwright, then playwright install chromium
 ```
 

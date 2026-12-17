@@ -1,14 +1,14 @@
 {
   "name": "backend-city",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
   "description": "Source for explore-3d.html. The site itself needs no build step.",
   "scripts": {
     "build": "sh build.sh",
     "build:fast": "sh build.sh --fast",
     "build:js": "sh build.sh js",
-    "test": "python3 test.py"
+    "test": "python3 test.py && python3 test_gate.py"
   },
   "license": "UNLICENSED",
   "devDependencies": {

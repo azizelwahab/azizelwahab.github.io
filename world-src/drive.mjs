@@ -64,8 +64,9 @@ export function truck(city, world) {
   return { c, step, pose, reset, root, loose, pushOut, open, beams };
 }
 
+const E2 = new T.Vector3();
 export function rig(camera, city) {
-  const r = { az: .5, az0: .5, pitch: .62, dist: 40, x: 3, y: 3, z: 40, orbit: 0, tilt: 0, idle: 9, shot: null, shift: [0, 0], mode: 'intro', snap: true, t: 0 }, want = {};
+  const r = { az: .5, az0: .5, pitch: .62, dist: 40, x: 3, y: 3, z: 40, orbit: 0, tilt: 0, idle: 9, arrive: 1, shot: null, shift: [0, 0], mode: 'intro', snap: true, t: 0 }, want = {};
   r.drag = (dx, dy) => { r.orbit = clamp(r.orbit - dx * .0052, -1.5, 1.5); r.tilt = clamp(r.tilt + dy * .0032, -.26, .42); r.idle = 0; };
   r.update = (dt, t, car, o) => {
     const tall = o.h > o.w, wide = clamp(o.w / o.h, .45, 2), far = tall ? lerp(1.62, 1.12, (wide - .45) / .55) : lerp(1.1, .96, (wide - 1)); r.idle += dt; if (r.idle > 2.2 && Math.abs(car.v) > 1.5) { r.orbit = lerp(r.orbit, 0, ease(dt, 1.5)); r.tilt = lerp(r.tilt, 0, ease(dt, 1.5)); }
@@ -78,6 +79,7 @@ export function rig(camera, city) {
     const e = r.snap ? 1 : ease(dt, k), e2 = r.snap ? 1 : ease(dt, r.mode === 'intro' ? 1.4 : 2.3); r.snap = false; for (const q of ['x', 'y', 'z']) r[q] = lerp(r[q], want[q], e); r.az0 = lerp(r.az0, want.az, e2); r.pitch = lerp(r.pitch, want.pitch, e2); r.dist = lerp(r.dist, want.dist, e2);
     const az = r.az0 + r.orbit, pitch = clamp(r.pitch + r.tilt, .16, 1.15); let d = r.dist, cx, cy, cz; for (let i = 0; i < 4; i++) { cx = r.x + Math.sin(az) * Math.cos(pitch) * d; cz = r.z + Math.cos(az) * Math.cos(pitch) * d; cy = r.y + Math.sin(pitch) * d; if (cy > city.land(cx, cz) + 2.5) break; d *= .86; }
     const b = o.still ? 0 : car.bump * .22; camera.position.set(cx + Math.sin(t * 61) * b, cy + Math.cos(t * 73) * b, cz); camera.lookAt(r.x, r.y, r.z);
+    if (r.arrive < 1) { if (r.mode !== 'intro') r.arrive = 1; else { r.arrive = Math.min(1, r.arrive + dt / 3.4); const k = r.arrive < .5 ? 4 * r.arrive ** 3 : 1 - (2 - 2 * r.arrive) ** 3 / 2; camera.position.lerpVectors(V.set(13.5, 19.5, 110), S.copy(camera.position), k); camera.lookAt(E2.set(lerp(3.2, r.x, k), lerp(8.2, r.y, k), lerp(30, r.z, k))); } }
     const sx = o.shift[0], sy = o.shift[1]; r.shift[0] = lerp(r.shift[0], sx, ease(dt, 5)); r.shift[1] = lerp(r.shift[1], sy, ease(dt, 5)); if (Math.abs(r.shift[0]) + Math.abs(r.shift[1]) > .5) camera.setViewOffset(o.w, o.h, r.shift[0], r.shift[1], o.w, o.h); else if (camera.view?.enabled) camera.clearViewOffset();
   };
   return r;
