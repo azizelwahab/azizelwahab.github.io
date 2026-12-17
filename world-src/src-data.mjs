@@ -1,4 +1,4 @@
-// Takes the project text from the homepage script, so both pages always say the same thing.
+// Takes the project text from the professional portfolio's script, so both pages always say the same thing.
 import { readFileSync, writeFileSync } from 'fs';
 const src = readFileSync(new URL('../main.js', import.meta.url), 'utf8'), a = src.indexOf('const PROJECTS = {'), z = src.indexOf('\n};', a);
 const P = new Function(src.slice(a, z + 3).replace('const PROJECTS =', 'return'))();

@@ -1,236 +1,136 @@
 'use strict';
-
+// Project facts used by this page's architecture explorer and by Backend City's panels.
+// Each step: [name, what happens, what if it fails here, file in the repository]. Checked against the commits in `code`.
 const PROJECTS = {
   uptime: {
-    name: 'Uptime Monitor', num: '01', image: 'img/uptime.webp', kind: 'sim',
-    demo: 'demos/uptime-monitor.html',
-    description: 'A backend monitoring project exploring scheduled checks, failure thresholds, incidents and alert delivery. The in-page experience is a browser simulation, not a running production backend.',
-    chips: ['Node.js', 'Express', 'PostgreSQL', 'MongoDB', 'Redis', 'BullMQ'],
-    external: 'https://github.com/azizelwahab/Uptime-Monitor', externalLabel: 'View repository ↗',
-    note: 'Known backend limitation: alerts can be lost during a prolonged delivery outage. A fix has been tested but is not merged.',
-    button: 'Run Uptime Monitor simulation ↗',
-    flowTitle: 'How failed checks become an alert',
-    flowIntro: 'A check, a threshold, an incident and a delivery system — each with its own failure modes.',
+    name: 'Uptime Monitor', image: 'img/uptime.webp', kind: 'sim', demo: 'demos/uptime-monitor.html',
+    description: 'A backend that checks websites on a schedule, decides when a failure is real, and alerts the owner. The demo is a browser simulation, not a running production service.',
+    chips: ['Node.js', 'Express', 'PostgreSQL', 'MongoDB', 'Redis', 'BullMQ', 'Docker'],
+    external: 'https://github.com/azizelwahab/Uptime-Monitor', code: 'https://github.com/azizelwahab/Uptime-Monitor/blob/98f8a3ef7ad3da2a9ad7cecc8e1f19bf61433324/',
+    note: 'Known limit: alerts can be lost during a long delivery outage. A fix has been tested but is not merged.',
+    flowTitle: 'From failed check to alert',
     steps: [
-      ['Check', 'A worker makes a scheduled request. Address validation reduces SSRF risk.'],
-      ['Count', 'Failed responses accumulate; one failure alone is not an incident.'],
-      ['Open', 'The third consecutive failure opens an incident, using transaction controls.'],
-      ['Record', 'Incident and alert-outbox records are persisted together.'],
-      ['Deliver', 'A dispatcher attempts email or a signed webhook. An outage can still interrupt delivery.']
+      ['Schedule', 'PostgreSQL holds every monitor’s settings. A scheduler copies them into Redis and repairs any difference every 30 seconds.', 'If Redis loses its schedules, they are rebuilt from PostgreSQL.', 'src/queues/monitors.js'],
+      ['Check', 'A worker requests the address with a time limit. It looks up the real IP address first and refuses private networks.', 'A site that never answers ends as a timeout, and that counts as a failed check.', 'src/utils/ssrf.js'],
+      ['Count', 'The result is saved in MongoDB. Then the monitor’s row is locked in PostgreSQL while failures are counted.', 'If the worker crashes after saving, the job runs again and reuses the saved result.', 'src/repositories/incidents.js'],
+      ['Open', 'The third failure in a row opens an incident. The alert to send is written in the same transaction.', 'Both are saved or neither is, so an incident can’t exist without its alert.', 'src/repositories/alertCapture.js'],
+      ['Deliver', 'A dispatcher picks up waiting alerts and hands them to a queue that sends an email or a signed webhook.', 'This is the weak point. It stops after four tries, so a long outage can still lose an alert.', 'src/repositories/alertOutbox.js'],
     ],
     notes: [
-      ['Why use a worker?', 'Network checks may take time. A worker keeps monitoring tasks separate from interactive API requests.'],
-      ['Why an outbox?', 'Saving alert intent alongside an incident avoids losing the intent if the process crashes before queueing delivery.'],
-      ['What remains unsolved?', 'A prolonged delivery outage can still cause an alert to be lost. The repair is not merged into the source.']
-    ]
+      ['Why three failures?', 'One bad request isn’t an outage. Waiting for three in a row keeps a short network blip from waking someone up.'],
+      ['Why save the alert in the same transaction?', 'If the process crashed between opening an incident and queueing its alert, nobody would be told. Writing both together closes that gap.'],
+      ['What remains unsolved?', 'During a long delivery outage an alert can still be lost, because the sender gives up after four tries. The fix is tested but not merged.'],
+    ],
   },
   safeops: {
-    name: 'SafeOps', num: '02', image: 'img/safeops.webp', kind: 'sim', demo: 'demos/safeops.html',
-    description: 'A safety-management application covering hazards, risk assessments and corrective actions across roles. This interactive portfolio version demonstrates the workflow in the browser.',
-    chips: ['Node.js', 'Express', 'PostgreSQL', 'Prisma', 'JWT', 'RBAC'],
-    external: 'https://github.com/azizelwahab/SafeOps-Public', externalLabel: 'View project ↗',
-    note: 'Portfolio demo is simulated. The full application is not represented as a public production deployment.',
-    button: 'Run SafeOps workflow ↗',
-    flowTitle: 'How a hazard becomes a verified fix',
-    flowIntro: 'An issue moves from reporting through review, responsibility and verification.',
+    name: 'SafeOps', image: 'img/safeops.webp', kind: 'sim', demo: 'demos/safeops.html',
+    description: 'A workplace safety system that follows a hazard from the first report to a verified fix, with separate permissions for employees, safety officers and administrators. The demo is simulated in the browser.',
+    chips: ['Node.js', 'Express', 'PostgreSQL', 'Prisma', 'JWT', 'Zod'],
+    external: 'https://github.com/azizelwahab/SafeOps-Public', code: 'https://github.com/azizelwahab/SafeOps-Public/blob/485e045b43a86b38654df65456b1799dbaedc977/',
+    note: 'The demo is simulated. The full application has not been deployed for public use.',
+    flowTitle: 'From hazard to verified fix',
     steps: [
-      ['Report', 'An employee describes a safety hazard within their organization.'],
-      ['Assess', 'An authorized reviewer evaluates risk and records the decision.'],
-      ['Assign', 'A corrective action gets an owner and a tracked status.'],
-      ['Resolve', 'The assigned work is completed and evidence can be supplied.'],
-      ['Verify', 'An authorized role reviews the resolution before closure.']
+      ['Report', 'An employee describes a hazard. It belongs to their organization, and every later query is limited to it.', 'Asking for another organization’s record returns “not found”, so its existence isn’t leaked.', 'src/services/hazardService.js'],
+      ['Assess', 'A safety officer rates likelihood and severity from 1 to 5. Their product sets the level, from low to critical.', 'If two officers edit at once, the second gets a conflict and must reload instead of overwriting.', 'src/services/riskAssessmentService.js'],
+      ['Assign', 'A corrective action gets one owner, who starts it and later submits it as done.', 'The assignee is checked and locked inside the transaction, so work can’t go to a suspended account.', 'src/services/correctiveActionService.js'],
+      ['Verify', 'A second person checks the work. The assignee or the person who submitted it can’t verify it themselves.', 'Work that isn’t good enough goes back to “in progress”, with the reason kept.', 'src/services/correctiveActionWorkflow.js'],
+      ['Close', 'The remaining risk is rated again. Only an administrator can accept a high or critical one.', 'Without that decision the hazard can’t close. It can be escalated instead.', 'src/services/hazardClosurePolicy.js'],
     ],
     notes: [
-      ['Why use roles?', 'Employees, Safety Officers and Administrators need different access to sensitive operations.'],
-      ['Why organization scope?', 'Records and permissions must not leak between separate organizations.'],
-      ['What does the demo prove?', 'It demonstrates intended roles and transitions, not that a live hosted backend is processing these actions.']
-    ]
+      ['Why can’t people verify their own work?', 'A safety fix should be confirmed by someone who didn’t do it. The server enforces the rule, not just the screen.'],
+      ['Why version numbers on records?', 'Two people can open the same assessment. The version check stops the slower one from silently undoing the other’s change.'],
+      ['What does the demo prove?', 'It shows the roles and steps. It doesn’t prove that a hosted backend is processing them.'],
+    ],
   },
   skycast: {
-    name: 'SkyCast', num: '03', image: 'img/skycast.webp', kind: 'sim', demo: 'demos/skycast.html',
-    description: 'A weather dashboard and API project using Open-Meteo. The demo tries live requests and clearly labels sample data when the upstream service cannot be reached.',
-    chips: ['Node.js', 'Express', 'Open-Meteo', 'Caching', 'Validation'],
-    external: 'https://github.com/azizelwahab/SkyCast', externalLabel: 'View repository ↗',
-    note: 'Live weather is dependent on third-party availability. Saved locations inside this sandbox do not persist across demo sessions.',
-    button: 'Explore SkyCast ↗',
-    flowTitle: 'How a city search becomes a forecast',
-    flowIntro: 'A location request moves through validation, lookup, caching and an honest fallback.',
+    name: 'SkyCast', image: 'img/skycast.webp', kind: 'sim', demo: 'demos/skycast.html',
+    description: 'A weather dashboard with a small Express server between the browser and Open-Meteo. The demo tries live requests first and clearly labels sample data when they fail.',
+    chips: ['Node.js', 'Express', 'Open-Meteo', 'Caching', 'Rate limiting'],
+    external: 'https://github.com/azizelwahab/SkyCast', code: 'https://github.com/azizelwahab/SkyCast/blob/995c9a72491744dbfd5eab516c0f710c40ce9d61/',
+    note: 'Live weather depends on Open-Meteo being available. Places saved inside this demo are forgotten when it closes.',
+    flowTitle: 'From city name to forecast',
     steps: [
-      ['Search', 'A visitor enters a city or selects a location.'],
-      ['Validate', 'Inputs are checked before requesting the external service.'],
-      ['Request', 'The app asks Open-Meteo for location and forecast data.'],
-      ['Cache', 'Repeat requests can reuse responses when appropriate.'],
-      ['Display', 'Live data is labelled; unavailable requests use clearly marked samples.']
+      ['Validate', 'The server checks the city name or coordinates before anything else happens.', 'Bad input gets a clear message and never reaches the weather service.', 'src/validation.js'],
+      ['Limit', 'Each visitor can make 60 requests a minute.', 'Past that, the server answers “too many requests” and says how long to wait.', 'src/rateLimit.js'],
+      ['Cache', 'A forecast is kept for 10 minutes. Identical requests at the same moment share one call.', 'If a refresh fails, the older forecast is served for up to an hour instead of an error.', 'src/cache.js'],
+      ['Request', 'On a cache miss, the server asks Open-Meteo, with an 8-second limit.', 'A slow or broken reply becomes its own error type, so the cause isn’t hidden.', 'src/weatherService.js'],
+      ['Answer', 'The browser gets the forecast, or an error that says what went wrong.', 'Unknown city, too many requests, service down and service slow each get their own status.', 'src/app.js'],
     ],
     notes: [
-      ['Why validate?', 'Checking requests early makes errors clearer and protects backend endpoints from misuse.'],
-      ['Why cache?', 'Caching can reduce repeated network calls and smooth out brief service disruptions.'],
-      ['What is simulated?', 'When live weather fails, sample data is shown with an explicit label rather than presented as live.']
-    ]
-  },
-  pixelquest: {
-    name: 'PixelQuest 3D', num: '04', image: 'img/pixelquest.webp', kind: 'game',
-    description: 'An in-development Unity fantasy dungeon game. The public browser playtest is hosted on itch.io; the game loads here only when you click Play.',
-    chips: ['Unity', 'C#', 'WebGL', 'Game systems'],
-    external: 'https://azizelwahab.itch.io/pixelquest-3d-phoenix-playtest', externalLabel: 'Open itch.io ↗',
-    note: 'Early playtest, not a finished 11-level release. Actual gameplay performance varies by browser and device.',
-    button: 'Play PixelQuest WebGL ↗',
-    flowTitle: 'How the PixelQuest playtest works',
-    flowIntro: 'Input, hero state, combat rules and a WebGL release form the game loop.',
-    steps: [
-      ['Launch', 'The browser loads an itch.io-hosted Unity WebGL build on request.'],
-      ['Control', 'Keyboard and mouse input drive movement, camera and combat actions.'],
-      ['Switch', 'Party systems manage hero styles and active abilities.'],
-      ['Fight', 'Enemies and boss encounters respond to combat states and attacks.'],
-      ['Review', 'Builds are tested and iterated; the full game remains in development.']
+      ['Why put a server in the middle?', 'It gives one place to check input, share cached answers and limit abuse. The browser never talks to the weather service directly.'],
+      ['Why serve an old forecast?', 'A forecast from half an hour ago is more useful than an error page. Past an hour it’s thrown away.'],
+      ['What is simulated?', 'When live weather fails, the demo shows sample data with a label. It is never presented as live.'],
     ],
-    notes: [
-      ['Why WebGL?', 'It makes an early build accessible through a link, with browser and hardware limitations.'],
-      ['Why load on demand?', 'Unity files can be large; the portfolio remains lightweight until the visitor opts in.'],
-      ['What is the current scope?', 'A playable early release exists on itch.io. Do not confuse it with a completed campaign.']
-    ]
   },
   budgify: {
-    name: 'Budgify', num: '05', image: 'img/budgify-budget.webp', kind: 'gallery',
-    description: 'A Java Swing desktop project exploring event budgeting, vendor management and object-oriented application structure. Browse screenshots in the portfolio.',
-    chips: ['Java', 'Swing', 'OOP', 'Serialization'],
-    external: 'https://github.com/azizelwahab/Budgify', externalLabel: 'View repository ↗',
-    note: 'Desktop Java application. This website shows screenshots; it does not claim to run Java Swing in the browser.',
-    button: 'Explore Budgify screenshots ↗',
-    flowTitle: 'How an event becomes a managed budget',
-    flowIntro: 'A desktop workflow for planning an event and tracking its associated costs.',
+    name: 'Budgify', image: 'img/budgify-budget.webp', kind: 'gallery',
+    description: 'A Java desktop app where event planners set budgets and book vendors, vendors manage their services, and an administrator looks after accounts. Shown here in screenshots.',
+    chips: ['Java', 'Swing', 'Object-oriented design', 'Serialization'],
+    external: 'https://github.com/azizelwahab/Budgify', code: 'https://github.com/azizelwahab/Budgify/blob/4c1edc02561d77f8f6cf743a6c070b03b8ded593/',
+    note: 'A desktop Java application. This website shows screenshots and does not run it. Card payments in the app are simulated.',
+    flowTitle: 'From event plan to booking',
     steps: [
-      ['Create', 'A user begins an event plan with basic information.'],
-      ['Budget', 'Expected costs and spending limits are recorded.'],
-      ['Choose', 'Vendors or services are evaluated for the event.'],
-      ['Manage', 'Budget and booking details are updated in the application.'],
-      ['Review', 'The user reviews planning details before the event.']
+      ['Plan', 'A planner creates an event with a date and a total budget.', 'Past events can’t take new bookings.', 'src/models/Event.java'],
+      ['Budget', 'Every expense is checked against what’s left, and against a suggested share for its category.', 'An expense that doesn’t fit is refused, unless the planner chooses to go over.', 'src/services/BudgetEngine.java'],
+      ['Book', 'Booking a vendor reserves the date and records the price as an expense.', 'A blocked date, a removed service or a duplicate booking is stopped with its own error.', 'src/services/BookingService.java'],
+      ['Pay', 'A pretend card payment is checked and produces a one-page PDF receipt.', 'An invalid card number is rejected. No real money ever moves.', 'src/services/PaymentGatewayService.java'],
+      ['Save', 'Data is written to a temporary file, then swapped into place.', 'A crash while saving leaves the last good file untouched.', 'src/services/DataManager.java'],
     ],
     notes: [
-      ['Why Java Swing?', 'A desktop UI helps practise object-oriented modelling and event-driven interactions.'],
-      ['Why validation?', 'Checking user input keeps budgeting data consistent and understandable.'],
-      ['Is this a web demo?', 'No. The website provides screenshots and the repository link for the Java project.']
-    ]
-  }
+      ['Why keep the rules out of the screens?', 'Several windows can book or cancel. With the rules in one class, every screen behaves the same way.'],
+      ['Why custom exceptions?', '“Over budget” and “date already taken” need different answers, so each has its own type.'],
+      ['Is this a web demo?', 'No. It’s a desktop program, so the website shows screenshots and links to the source.'],
+    ],
+  },
+  pixelquest: {
+    name: 'PixelQuest 3D', image: 'img/pixelquest.webp', kind: 'game',
+    description: 'A fantasy action game in development with Unity. An early playtest runs in the browser through itch.io, and loads only when you press Play.',
+    chips: ['Unity', 'C#', 'WebGL'],
+    external: 'https://azizelwahab.itch.io/pixelquest-3d-phoenix-playtest', code: null,
+    note: 'An early playtest, not a finished game. How well it runs depends on your browser and device.',
+    flowTitle: 'From Unity to your browser',
+    steps: [
+      ['Build', 'The Unity project is exported for the browser as WebGL.', 'A desktop-only feature can break here, so the browser version is tested separately.', null],
+      ['Host', 'itch.io hosts the playtest, so updates don’t touch this website.', 'If the player can’t load here, the link opens the game’s own page.', null],
+      ['Load', 'Nothing downloads until you press Play.', 'Closing the window removes the game completely and frees its memory.', null],
+      ['Play', 'You explore and fight with a sword or a bow. Enemies react to what you do.', 'It needs WebGL and a fairly capable device. Older phones will struggle.', null],
+    ],
+    notes: [
+      ['Why a browser version?', 'A link is easier to try than a download, which matters when you want feedback early.'],
+      ['Why load it on demand?', 'Game files are large. The portfolio stays quick for everyone who doesn’t play.'],
+      ['What is the current scope?', 'A playable early release. The planned levels and bosses aren’t all built yet.'],
+    ],
+  },
 };
+if (typeof document !== 'undefined') (() => {
+  const $ = (id) => document.getElementById(id), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
 
-const $ = (id) => document.getElementById(id);
-const WORKFLOW_ORDER = ['uptime', 'safeops', 'skycast', 'pixelquest', 'budgify'];
+  // Menu on small screens
+  const menu = $('menu'), nav = $('links'); menu.onclick = () => { const on = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', on); nav.classList.toggle('open', on); };
+  const shut = () => { menu.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); }; nav.addEventListener('click', (e) => { if (e.target.closest('a')) shut(); }); addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { shut(); menu.focus(); } });
 
-// Navigation menu, with explicit expanded state for mobile users.
-const menuToggle = $('menuToggle'), nav = $('navLinks');
-menuToggle.addEventListener('click', () => {
-  const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
-  menuToggle.setAttribute('aria-expanded', String(!expanded));
-  nav.classList.toggle('open', !expanded);
-});
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  nav.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false');
-}));
-
-// Responsive workflow switcher: each project has its own steps and decisions.
-const flowSelect = $('flowProject');
-WORKFLOW_ORDER.forEach((id) => {
-  const option = document.createElement('option'); option.value = id; option.textContent = PROJECTS[id].name;
-  flowSelect.append(option);
-});
-function renderFlow(id) {
-  const project = PROJECTS[id];
-  if (!project) return;
-  flowSelect.value = id;
-  $('flowTitle').textContent = project.flowTitle;
-  $('flowIntro').textContent = project.flowIntro;
-  $('flowSteps').replaceChildren(...project.steps.map(([title, info], i) => {
-    const step = document.createElement('div'); step.className = 'flow-step';
-    const n = document.createElement('span'); n.className = 'flow-number'; n.textContent = String(i + 1).padStart(2, '0');
-    const h = document.createElement('h4'); h.textContent = title;
-    const p = document.createElement('p'); p.textContent = info;
-    step.append(n, h, p); return step;
-  }));
-  $('flowNotes').replaceChildren(...project.notes.map(([heading, copy]) => {
-    const box = document.createElement('article'), h = document.createElement('h4'), p = document.createElement('p');
-    h.textContent = heading; p.textContent = copy; box.append(h, p); return box;
-  }));
-  const link = $('flowLink'); link.href = project.external;
-  link.textContent = project.kind === 'game' ? 'View the playtest ↗' : 'Explore the project ↗';
-}
-flowSelect.addEventListener('change', () => renderFlow(flowSelect.value));
-renderFlow('uptime');
-
-// On-demand project overlay. Every interaction and demo is usable without 3D/WebGL.
-const modal = $('projectModal'), modalDialog = modal.querySelector('.modal-dialog');
-let activeProject = null, previousFocus = null;
-function stopDemo() {
-  const mount = $('modalMount');
-  mount.replaceChildren(); mount.hidden = true;
-  $('modalPrompt').hidden = false;
-  $('modalStop').hidden = true;
-  modal.classList.remove('modal-full');
-  $('modalFullscreen').textContent = 'Full screen ↗';
-}
-function closeProject() {
-  if (modal.hidden) return;
-  stopDemo(); modal.hidden = true; document.body.classList.remove('modal-open');
-  activeProject = null;
-  if (previousFocus && previousFocus.isConnected) previousFocus.focus();
-}
-function openProject(id) {
-  const p = PROJECTS[id]; if (!p) return;
-  previousFocus = document.activeElement; activeProject = id;
-  stopDemo();
-  $('modalKicker').textContent = `${p.num} / 05 — SELECTED PROJECT`;
-  $('modalTitle').textContent = p.name; $('modalDescription').textContent = p.description;
-  $('modalChips').replaceChildren(...p.chips.map(t => { const span=document.createElement('span');span.textContent=t;return span;}));
-  $('modalPoster').src = p.image; $('modalPoster').alt = `${p.name} preview`;
-  $('modalLaunch').textContent = p.button;
-  $('modalDisclaimer').textContent = p.kind === 'sim' ? 'Interactive browser simulation — not a production backend' : p.kind === 'game' ? 'Official itch.io Unity WebGL playtest' : 'Desktop project screenshots';
-  $('modalNote').textContent = p.note;
-  $('modalExternal').href = p.external; $('modalExternal').textContent = p.externalLabel;
-  modal.hidden = false; document.body.classList.add('modal-open');
-  $('modalClose').focus();
-}
-for (const btn of document.querySelectorAll('[data-open]')) btn.addEventListener('click', () => openProject(btn.dataset.open));
-$('modalClose').addEventListener('click', closeProject);
-modal.querySelector('.modal-shade').addEventListener('click', closeProject);
-$('modalStop').addEventListener('click', stopDemo);
-$('modalLaunch').addEventListener('click', () => {
-  const p = PROJECTS[activeProject]; if (!p) return;
-  const mount = $('modalMount'); mount.replaceChildren();
-  if (p.kind === 'gallery') {
-    const gallery = document.createElement('div'); gallery.className = 'budgify-gallery';
-    for (const [url, alt] of [['img/budgify-budget.webp','Budgify event budgeting screen'],['img/budgify-events.webp','Budgify events overview screen']]) {
-      const img = document.createElement('img'); img.src = url; img.alt = alt; gallery.append(img);
-    }
-    mount.append(gallery);
-  } else {
-    const frame = document.createElement('iframe');
-    frame.title = p.kind === 'game' ? 'PixelQuest 3D Unity WebGL game hosted by itch.io' : `${p.name} portfolio simulation`;
-    frame.allow = p.kind === 'game' ? 'autoplay; fullscreen; gamepad' : '';
-    if (p.kind === 'game') {
-      frame.src = 'https://itch.io/embed-upload/21460630?color=333333';
-      frame.allowFullscreen = true;
-    } else {
-      frame.src = p.demo;
-      // Intentionally do not allow same-origin or modals for internal demos.
-      frame.setAttribute('sandbox', 'allow-scripts allow-forms');
-    }
-    mount.append(frame);
+  // Architecture explorer: pick a project, then a step
+  const order = ['uptime', 'safeops', 'skycast', 'budgify', 'pixelquest'], tabs = $('archTabs'), line = $('archSteps'); let id = 'uptime', step = 2;
+  const roving = (box, sel, go) => box.addEventListener('keydown', (e) => { const list = [...box.querySelectorAll(sel)], i = list.indexOf(document.activeElement), n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: list.length - 1 }[e.key]; if (i < 0 || n === undefined) return; e.preventDefault(); const t = list[(n + list.length) % list.length]; t.focus(); go(t); });
+  function show() {
+    const p = PROJECTS[id], s = p.steps[step]; for (const b of tabs.children) { const on = b.dataset.id === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; } $('archPanel').setAttribute('aria-labelledby', 'tab-' + id); $('archPanel').dataset.p = id; $('archTitle').textContent = p.flowTitle;
+    line.replaceChildren(...p.steps.map(([name], i) => { const li = el('li'), b = el('button', '', name); b.type = 'button'; b.dataset.i = i; b.setAttribute('aria-pressed', i === step); b.onclick = () => { step = i; show(); line.querySelectorAll('button')[i].focus(); }; li.append(b); return li; })); line.style.setProperty('--n', p.steps.length); line.style.setProperty('--i', step);
+    $('stepName').textContent = s[0]; $('stepDoes').textContent = s[1]; $('stepFails').textContent = s[2]; const a = $('stepCode'); a.hidden = !s[3]; if (s[3]) { a.href = p.code + s[3]; a.textContent = s[3]; } $('stepNone').hidden = !!s[3];
   }
-  $('modalPrompt').hidden = true; mount.hidden = false;
-  $('modalStop').hidden = false;
-});
-$('modalFullscreen').addEventListener('click', () => {
-  if (modal.hidden) return;
-  modal.classList.toggle('modal-full');
-  $('modalFullscreen').textContent = modal.classList.contains('modal-full') ? 'Exit full screen ↙' : 'Full screen ↗';
-});
-// Keyboard Escape and focus containment for the modal dialog.
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !modal.hidden) { e.preventDefault(); closeProject(); return; }
-  if (e.key !== 'Tab' || modal.hidden) return;
-  const nodes = [...modalDialog.querySelectorAll('button:not([hidden]):not([disabled]), a[href]:not([hidden]), select:not([disabled])')].filter(el=>el.getClientRects().length);
-  if (!nodes.length) return;
-  const first = nodes[0], last = nodes[nodes.length - 1];
-  if (e.shiftKey && document.activeElement === first) {e.preventDefault();last.focus();}
-  else if (!e.shiftKey && document.activeElement === last) {e.preventDefault();first.focus();}
-});
+  for (const k of order) { const b = el('button', '', PROJECTS[k].name); b.type = 'button'; b.id = 'tab-' + k; b.dataset.id = k; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'archPanel'); b.onclick = () => { id = k; step = 0; show(); }; tabs.append(b); } roving(tabs, 'button', (t) => t.click()); roving(line, 'button', () => {}); show();
+  for (const a of document.querySelectorAll('[data-arch]')) a.addEventListener('click', () => { id = a.dataset.arch; step = 0; show(); });
+
+  // Demos open in a window and unload when it closes. The page's own demos stay locked in a strict sandbox.
+  const box = $('demo'), body = $('demoBody'); let now = null;
+  const stop = () => { body.replaceChildren(); body.className = ''; $('demoStop').hidden = true; };
+  const frame = () => { const p = PROJECTS[now], f = el('iframe'); if (p.kind === 'game') { f.title = 'PixelQuest 3D, hosted on itch.io'; f.allow = 'autoplay; fullscreen; gamepad'; f.allowFullscreen = true; f.src = 'https://itch.io/embed-upload/21460630?color=333333'; } else { f.title = `${p.name} demo`; f.setAttribute('sandbox', 'allow-scripts allow-forms'); f.src = p.demo; } body.replaceChildren(f); $('demoStop').hidden = p.kind !== 'game'; };
+  const ready = () => { const b = el('button', 'btn', 'Load the playtest'), c = el('div', 'poster'), i = el('img'); i.src = PROJECTS.pixelquest.image; i.alt = 'Cover art for PixelQuest 3D, not gameplay'; b.type = 'button'; b.id = 'demoPlay'; b.onclick = frame; c.append(i, el('p', '', 'Cover art, not gameplay. The game is a large download and works best with a keyboard and mouse.'), b); body.replaceChildren(c); $('demoStop').hidden = true; };
+  function open(k) {
+    now = k; const p = PROJECTS[k]; $('demoName').textContent = p.name; $('demoNote').textContent = p.note; $('demoLink').href = p.external; $('demoLink').textContent = p.kind === 'game' ? 'Open on itch.io' : 'Code'; body.className = p.kind;
+    if (p.kind === 'gallery') body.replaceChildren(...[['img/budgify-budget.webp', 'Budgify’s budget screen, with spending by category'], ['img/budgify-events.webp', 'Budgify’s list of events']].map(([s, a]) => { const i = el('img'); i.src = s; i.alt = a; return i; })); else if (p.kind === 'game') ready(); else frame();
+    box.showModal(); document.documentElement.classList.add('locked'); $('demoClose').focus();
+  }
+  for (const b of document.querySelectorAll('[data-open]')) b.onclick = () => open(b.dataset.open); $('demoStop').onclick = () => { ready(); $('demoPlay').focus(); }; $('demoClose').onclick = () => box.close();
+  box.addEventListener('close', () => { stop(); now = null; document.documentElement.classList.remove('locked'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }); if (!document.fullscreenEnabled) $('demoFull').hidden = true; $('demoFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen().catch(() => {}); document.addEventListener('fullscreenchange', () => { $('demoFull').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
+  addEventListener('message', (e) => { const f = body.querySelector('iframe[sandbox]'); if (f && e.source === f.contentWindow && e.data?.type === 'demo-close') box.close(); });
+})();

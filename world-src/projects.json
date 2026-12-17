@@ -8,52 +8,63 @@
   "image": "img/uptime.webp",
   "kind": "sim",
   "demo": "demos/uptime-monitor.html",
-  "about": "A backend monitoring project exploring scheduled checks, failure thresholds, incidents and alert delivery. The in-page experience is a browser simulation, not a running production backend.",
+  "about": "A backend that checks websites on a schedule, decides when a failure is real, and alerts the owner. The demo is a browser simulation, not a running production service.",
   "chips": [
    "Node.js",
    "Express",
    "PostgreSQL",
    "MongoDB",
    "Redis",
-   "BullMQ"
+   "BullMQ",
+   "Docker"
   ],
   "link": "https://github.com/azizelwahab/Uptime-Monitor",
-  "note": "Known backend limitation: alerts can be lost during a prolonged delivery outage. A fix has been tested but is not merged.",
-  "flowTitle": "How failed checks become an alert",
+  "note": "Known limit: alerts can be lost during a long delivery outage. A fix has been tested but is not merged.",
+  "flowTitle": "From failed check to alert",
   "steps": [
    [
+    "Schedule",
+    "PostgreSQL holds every monitor’s settings. A scheduler copies them into Redis and repairs any difference every 30 seconds.",
+    "If Redis loses its schedules, they are rebuilt from PostgreSQL.",
+    "src/queues/monitors.js"
+   ],
+   [
     "Check",
-    "A worker makes a scheduled request. Address validation reduces SSRF risk."
+    "A worker requests the address with a time limit. It looks up the real IP address first and refuses private networks.",
+    "A site that never answers ends as a timeout, and that counts as a failed check.",
+    "src/utils/ssrf.js"
    ],
    [
     "Count",
-    "Failed responses accumulate; one failure alone is not an incident."
+    "The result is saved in MongoDB. Then the monitor’s row is locked in PostgreSQL while failures are counted.",
+    "If the worker crashes after saving, the job runs again and reuses the saved result.",
+    "src/repositories/incidents.js"
    ],
    [
     "Open",
-    "The third consecutive failure opens an incident, using transaction controls."
-   ],
-   [
-    "Record",
-    "Incident and alert-outbox records are persisted together."
+    "The third failure in a row opens an incident. The alert to send is written in the same transaction.",
+    "Both are saved or neither is, so an incident can’t exist without its alert.",
+    "src/repositories/alertCapture.js"
    ],
    [
     "Deliver",
-    "A dispatcher attempts email or a signed webhook. An outage can still interrupt delivery."
+    "A dispatcher picks up waiting alerts and hands them to a queue that sends an email or a signed webhook.",
+    "This is the weak point. It stops after four tries, so a long outage can still lose an alert.",
+    "src/repositories/alertOutbox.js"
    ]
   ],
   "notes": [
    [
-    "Why use a worker?",
-    "Network checks may take time. A worker keeps monitoring tasks separate from interactive API requests."
+    "Why three failures?",
+    "One bad request isn’t an outage. Waiting for three in a row keeps a short network blip from waking someone up."
    ],
    [
-    "Why an outbox?",
-    "Saving alert intent alongside an incident avoids losing the intent if the process crashes before queueing delivery."
+    "Why save the alert in the same transaction?",
+    "If the process crashed between opening an incident and queueing its alert, nobody would be told. Writing both together closes that gap."
    ],
    [
     "What remains unsolved?",
-    "A prolonged delivery outage can still cause an alert to be lost. The repair is not merged into the source."
+    "During a long delivery outage an alert can still be lost, because the sender gives up after four tries. The fix is tested but not merged."
    ]
   ]
  },
@@ -66,52 +77,62 @@
   "image": "img/safeops.webp",
   "kind": "sim",
   "demo": "demos/safeops.html",
-  "about": "A safety-management application covering hazards, risk assessments and corrective actions across roles. This interactive portfolio version demonstrates the workflow in the browser.",
+  "about": "A workplace safety system that follows a hazard from the first report to a verified fix, with separate permissions for employees, safety officers and administrators. The demo is simulated in the browser.",
   "chips": [
    "Node.js",
    "Express",
    "PostgreSQL",
    "Prisma",
    "JWT",
-   "RBAC"
+   "Zod"
   ],
   "link": "https://github.com/azizelwahab/SafeOps-Public",
-  "note": "Portfolio demo is simulated. The full application is not represented as a public production deployment.",
-  "flowTitle": "How a hazard becomes a verified fix",
+  "note": "The demo is simulated. The full application has not been deployed for public use.",
+  "flowTitle": "From hazard to verified fix",
   "steps": [
    [
     "Report",
-    "An employee describes a safety hazard within their organization."
+    "An employee describes a hazard. It belongs to their organization, and every later query is limited to it.",
+    "Asking for another organization’s record returns “not found”, so its existence isn’t leaked.",
+    "src/services/hazardService.js"
    ],
    [
     "Assess",
-    "An authorized reviewer evaluates risk and records the decision."
+    "A safety officer rates likelihood and severity from 1 to 5. Their product sets the level, from low to critical.",
+    "If two officers edit at once, the second gets a conflict and must reload instead of overwriting.",
+    "src/services/riskAssessmentService.js"
    ],
    [
     "Assign",
-    "A corrective action gets an owner and a tracked status."
-   ],
-   [
-    "Resolve",
-    "The assigned work is completed and evidence can be supplied."
+    "A corrective action gets one owner, who starts it and later submits it as done.",
+    "The assignee is checked and locked inside the transaction, so work can’t go to a suspended account.",
+    "src/services/correctiveActionService.js"
    ],
    [
     "Verify",
-    "An authorized role reviews the resolution before closure."
+    "A second person checks the work. The assignee or the person who submitted it can’t verify it themselves.",
+    "Work that isn’t good enough goes back to “in progress”, with the reason kept.",
+    "src/services/correctiveActionWorkflow.js"
+   ],
+   [
+    "Close",
+    "The remaining risk is rated again. Only an administrator can accept a high or critical one.",
+    "Without that decision the hazard can’t close. It can be escalated instead.",
+    "src/services/hazardClosurePolicy.js"
    ]
   ],
   "notes": [
    [
-    "Why use roles?",
-    "Employees, Safety Officers and Administrators need different access to sensitive operations."
+    "Why can’t people verify their own work?",
+    "A safety fix should be confirmed by someone who didn’t do it. The server enforces the rule, not just the screen."
    ],
    [
-    "Why organization scope?",
-    "Records and permissions must not leak between separate organizations."
+    "Why version numbers on records?",
+    "Two people can open the same assessment. The version check stops the slower one from silently undoing the other’s change."
    ],
    [
     "What does the demo prove?",
-    "It demonstrates intended roles and transitions, not that a live hosted backend is processing these actions."
+    "It shows the roles and steps. It doesn’t prove that a hosted backend is processing them."
    ]
   ]
  },
@@ -124,51 +145,61 @@
   "image": "img/skycast.webp",
   "kind": "sim",
   "demo": "demos/skycast.html",
-  "about": "A weather dashboard and API project using Open-Meteo. The demo tries live requests and clearly labels sample data when the upstream service cannot be reached.",
+  "about": "A weather dashboard with a small Express server between the browser and Open-Meteo. The demo tries live requests first and clearly labels sample data when they fail.",
   "chips": [
    "Node.js",
    "Express",
    "Open-Meteo",
    "Caching",
-   "Validation"
+   "Rate limiting"
   ],
   "link": "https://github.com/azizelwahab/SkyCast",
-  "note": "Live weather is dependent on third-party availability. Saved locations inside this sandbox do not persist across demo sessions.",
-  "flowTitle": "How a city search becomes a forecast",
+  "note": "Live weather depends on Open-Meteo being available. Places saved inside this demo are forgotten when it closes.",
+  "flowTitle": "From city name to forecast",
   "steps": [
    [
-    "Search",
-    "A visitor enters a city or selects a location."
-   ],
-   [
     "Validate",
-    "Inputs are checked before requesting the external service."
+    "The server checks the city name or coordinates before anything else happens.",
+    "Bad input gets a clear message and never reaches the weather service.",
+    "src/validation.js"
    ],
    [
-    "Request",
-    "The app asks Open-Meteo for location and forecast data."
+    "Limit",
+    "Each visitor can make 60 requests a minute.",
+    "Past that, the server answers “too many requests” and says how long to wait.",
+    "src/rateLimit.js"
    ],
    [
     "Cache",
-    "Repeat requests can reuse responses when appropriate."
+    "A forecast is kept for 10 minutes. Identical requests at the same moment share one call.",
+    "If a refresh fails, the older forecast is served for up to an hour instead of an error.",
+    "src/cache.js"
    ],
    [
-    "Display",
-    "Live data is labelled; unavailable requests use clearly marked samples."
+    "Request",
+    "On a cache miss, the server asks Open-Meteo, with an 8-second limit.",
+    "A slow or broken reply becomes its own error type, so the cause isn’t hidden.",
+    "src/weatherService.js"
+   ],
+   [
+    "Answer",
+    "The browser gets the forecast, or an error that says what went wrong.",
+    "Unknown city, too many requests, service down and service slow each get their own status.",
+    "src/app.js"
    ]
   ],
   "notes": [
    [
-    "Why validate?",
-    "Checking requests early makes errors clearer and protects backend endpoints from misuse."
+    "Why put a server in the middle?",
+    "It gives one place to check input, share cached answers and limit abuse. The browser never talks to the weather service directly."
    ],
    [
-    "Why cache?",
-    "Caching can reduce repeated network calls and smooth out brief service disruptions."
+    "Why serve an old forecast?",
+    "A forecast from half an hour ago is more useful than an error page. Past an hour it’s thrown away."
    ],
    [
     "What is simulated?",
-    "When live weather fails, sample data is shown with an explicit label rather than presented as live."
+    "When live weather fails, the demo shows sample data with a label. It is never presented as live."
    ]
   ]
  },
@@ -181,50 +212,60 @@
   "image": "img/budgify-budget.webp",
   "kind": "gallery",
   "demo": null,
-  "about": "A Java Swing desktop project exploring event budgeting, vendor management and object-oriented application structure. Browse screenshots in the portfolio.",
+  "about": "A Java desktop app where event planners set budgets and book vendors, vendors manage their services, and an administrator looks after accounts. Shown here in screenshots.",
   "chips": [
    "Java",
    "Swing",
-   "OOP",
+   "Object-oriented design",
    "Serialization"
   ],
   "link": "https://github.com/azizelwahab/Budgify",
-  "note": "Desktop Java application. This website shows screenshots; it does not claim to run Java Swing in the browser.",
-  "flowTitle": "How an event becomes a managed budget",
+  "note": "A desktop Java application. This website shows screenshots and does not run it. Card payments in the app are simulated.",
+  "flowTitle": "From event plan to booking",
   "steps": [
    [
-    "Create",
-    "A user begins an event plan with basic information."
+    "Plan",
+    "A planner creates an event with a date and a total budget.",
+    "Past events can’t take new bookings.",
+    "src/models/Event.java"
    ],
    [
     "Budget",
-    "Expected costs and spending limits are recorded."
+    "Every expense is checked against what’s left, and against a suggested share for its category.",
+    "An expense that doesn’t fit is refused, unless the planner chooses to go over.",
+    "src/services/BudgetEngine.java"
    ],
    [
-    "Choose",
-    "Vendors or services are evaluated for the event."
+    "Book",
+    "Booking a vendor reserves the date and records the price as an expense.",
+    "A blocked date, a removed service or a duplicate booking is stopped with its own error.",
+    "src/services/BookingService.java"
    ],
    [
-    "Manage",
-    "Budget and booking details are updated in the application."
+    "Pay",
+    "A pretend card payment is checked and produces a one-page PDF receipt.",
+    "An invalid card number is rejected. No real money ever moves.",
+    "src/services/PaymentGatewayService.java"
    ],
    [
-    "Review",
-    "The user reviews planning details before the event."
+    "Save",
+    "Data is written to a temporary file, then swapped into place.",
+    "A crash while saving leaves the last good file untouched.",
+    "src/services/DataManager.java"
    ]
   ],
   "notes": [
    [
-    "Why Java Swing?",
-    "A desktop UI helps practise object-oriented modelling and event-driven interactions."
+    "Why keep the rules out of the screens?",
+    "Several windows can book or cancel. With the rules in one class, every screen behaves the same way."
    ],
    [
-    "Why validation?",
-    "Checking user input keeps budgeting data consistent and understandable."
+    "Why custom exceptions?",
+    "“Over budget” and “date already taken” need different answers, so each has its own type."
    ],
    [
     "Is this a web demo?",
-    "No. The website provides screenshots and the repository link for the Java project."
+    "No. It’s a desktop program, so the website shows screenshots and links to the source."
    ]
   ]
  },
@@ -237,50 +278,53 @@
   "image": "img/pixelquest.webp",
   "kind": "game",
   "demo": null,
-  "about": "An in-development Unity fantasy dungeon game. The public browser playtest is hosted on itch.io; the game loads here only when you click Play.",
+  "about": "A fantasy action game in development with Unity. An early playtest runs in the browser through itch.io, and loads only when you press Play.",
   "chips": [
    "Unity",
    "C#",
-   "WebGL",
-   "Game systems"
+   "WebGL"
   ],
   "link": "https://azizelwahab.itch.io/pixelquest-3d-phoenix-playtest",
-  "note": "Early playtest, not a finished 11-level release. Actual gameplay performance varies by browser and device.",
-  "flowTitle": "How the PixelQuest playtest works",
+  "note": "An early playtest, not a finished game. How well it runs depends on your browser and device.",
+  "flowTitle": "From Unity to your browser",
   "steps": [
    [
-    "Launch",
-    "The browser loads an itch.io-hosted Unity WebGL build on request."
+    "Build",
+    "The Unity project is exported for the browser as WebGL.",
+    "A desktop-only feature can break here, so the browser version is tested separately.",
+    null
    ],
    [
-    "Control",
-    "Keyboard and mouse input drive movement, camera and combat actions."
+    "Host",
+    "itch.io hosts the playtest, so updates don’t touch this website.",
+    "If the player can’t load here, the link opens the game’s own page.",
+    null
    ],
    [
-    "Switch",
-    "Party systems manage hero styles and active abilities."
+    "Load",
+    "Nothing downloads until you press Play.",
+    "Closing the window removes the game completely and frees its memory.",
+    null
    ],
    [
-    "Fight",
-    "Enemies and boss encounters respond to combat states and attacks."
-   ],
-   [
-    "Review",
-    "Builds are tested and iterated; the full game remains in development."
+    "Play",
+    "You explore and fight with a sword or a bow. Enemies react to what you do.",
+    "It needs WebGL and a fairly capable device. Older phones will struggle.",
+    null
    ]
   ],
   "notes": [
    [
-    "Why WebGL?",
-    "It makes an early build accessible through a link, with browser and hardware limitations."
+    "Why a browser version?",
+    "A link is easier to try than a download, which matters when you want feedback early."
    ],
    [
-    "Why load on demand?",
-    "Unity files can be large; the portfolio remains lightweight until the visitor opts in."
+    "Why load it on demand?",
+    "Game files are large. The portfolio stays quick for everyone who doesn’t play."
    ],
    [
     "What is the current scope?",
-    "A playable early release exists on itch.io. Do not confuse it with a completed campaign."
+    "A playable early release. The planned levels and bosses aren’t all built yet."
    ]
   ]
  }

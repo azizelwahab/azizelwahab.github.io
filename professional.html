@@ -1,113 +1,143 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0d2932">
-  <meta name="description" content="Aziz El Wahab — a computer science student in Karachi exploring backend engineering, system reliability and creative software. Interactive project demos and a Unity WebGL playtest.">
-  <meta property="og:title" content="Aziz El Wahab — Backend Developer Portfolio">
-  <meta property="og:description" content="A closer look at how I design, test and learn from software: Uptime Monitor, SafeOps, SkyCast, Budgify and PixelQuest 3D.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://azizelwahab.github.io/professional.html">
-  <link rel="canonical" href="https://azizelwahab.github.io/professional.html">
-  <meta property="og:image" content="https://azizelwahab.github.io/img/social.png">
-  <title>Aziz El Wahab — Backend Developer / Portfolio</title>
-  <link rel="preload" as="font" type="font/woff2" href="img/figtree.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c313d'/%3E%3Ctext x='32' y='42' font-size='27' font-weight='900' fill='%23f6f2e8' text-anchor='middle' font-family='sans-serif'%3EAE%3C/text%3E%3Ccircle cx='53' cy='48' r='5' fill='%23ff7c52'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aziz El Wahab, backend development: projects and experience</title>
+<meta name="description" content="Aziz El Wahab, a computer science student at Bahria University in Karachi, seeking a paid backend development internship. Five projects with architecture, decisions, tests and limits.">
+<meta name="theme-color" content="#f7f2e6">
+<link rel="canonical" href="https://azizelwahab.github.io/professional.html">
+<meta property="og:title" content="Aziz El Wahab: backend projects">
+<meta property="og:description" content="Computer science student seeking a paid backend development internship. Five projects, with how they work and where they fall short.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://azizelwahab.github.io/professional.html">
+<meta property="og:image" content="https://azizelwahab.github.io/img/gate/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c313d'/%3E%3Ctext x='32' y='42' font-size='27' font-weight='900' fill='%23f6f2e8' text-anchor='middle' font-family='sans-serif'%3EAE%3C/text%3E%3Ccircle cx='53' cy='48' r='5' fill='%23ff7c52'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="img/figtree.woff2" crossorigin>
+<link rel="stylesheet" href="pro.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="announcement"><div class="shell announcement-inner"><span><span class="pulse-dot" aria-hidden="true"></span> OPEN TO PAID BACKEND INTERNSHIP OPPORTUNITIES</span><a class="switch" href="./">Switch experience</a></div></div>
-<header class="site-header" id="top">
- <div class="shell nav-inner">
-   <a class="logo" href="#top" aria-label="Aziz El Wahab, go to top"><span class="logo-mark">AE<span>.</span></span><span class="logo-words">AZIZ EL WAHAB <small>BACKEND / CREATIVE BUILDS</small></span></a>
-   <button class="menu-toggle" type="button" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
-   <nav id="navLinks" aria-label="Main navigation"><a href="#work">Work</a><a href="#how">Under the hood</a><a href="#about">About</a><a href="#stack">Stack</a><a href="#contact">Contact</a><a class="nav-cv-mobile" href="./">Switch experience</a><a class="nav-cv-mobile" href="Aziz_El_Wahab_CV.pdf" download>Download CV ↗</a></nav>
-   <a class="nav-cv" href="Aziz_El_Wahab_CV.pdf" download>RESUME <span aria-hidden="true">↗</span></a>
- </div>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bar"><a id="brand" href="#top" aria-label="Aziz El Wahab, back to top"><b>AE<i>.</i></b><span>Aziz El Wahab</span></a>
+  <a class="switch" href="./">Switch experience</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main"><a href="#work">Projects</a><a href="#how">Architecture</a><a href="#stack">Skills</a><a href="#about">Experience</a><a href="#contact">Contact</a><a class="cv" href="Aziz_El_Wahab_CV.pdf" download>Download CV</a></nav></div>
 </header>
 <main id="main">
-  <section class="hero" aria-labelledby="heroTitle">
-    <div class="hero-grain" aria-hidden="true"></div>
-    <div class="shell hero-wrap">
-      <div class="hero-main">
-        <div class="eyebrow light"><span class="mini-square"></span> HELLO, I'M AZIZ <span class="eyebrow-line"></span> KARACHI, PAKISTAN</div>
-        <h1 id="heroTitle">Curious about<br><em>what happens</em><br>behind the screen<span class="orange-stop">.</span></h1>
-        <p class="hero-description">I'm Aziz El Wahab — a computer science student with an operations mindset. I explore backend systems, investigate how they fail, and build software that makes complicated workflows easier to understand.</p>
-        <div class="hero-actions"><a class="button button-coral" href="#work">Explore my work <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="explore-3d.html">Enter 3D world <span aria-hidden="true">↗</span></a></div>
-        <div class="hero-footer"><span><b>01</b> BS COMPUTER SCIENCE <small>Bahria University</small></span><span><b>02</b> PROFESSIONAL BACKGROUND <small>Vendor operations</small></span><span><b>03</b> CURRENT FOCUS <small>Backend development</small></span></div>
-      </div>
-      <div class="hero-art" aria-label="Illustration of a backend request flowing through API, queue, database and verification stages">
-        <div class="diagram-top"><span class="diagram-label">SYSTEMS / NOTES / 001</span><span class="diagram-live"><span></span> LEARNING IN PUBLIC</span></div>
-        <div class="diagram-heading">A request travels<br><strong>further than you think.</strong></div>
-        <svg class="system-svg" viewBox="0 0 500 380" role="img" aria-label="Connected API, queue, database, and test nodes">
-          <defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#9cb0aa" opacity=".28"/></pattern></defs>
-          <rect width="500" height="380" fill="url(#dots)"/>
-          <path class="wire" d="M105 105 H250 V185 H398 V280"/><path class="wire wire-alt" d="M105 105 V280 H250 V185"/>
-          <circle class="packet" r="6"><animateMotion dur="5s" repeatCount="indefinite" path="M105 105 H250 V185 H398 V280"/></circle>
-          <g><rect x="30" y="66" width="150" height="80" rx="12" class="unit"/><rect x="45" y="81" width="32" height="30" rx="6" class="unit-symbol"/><text x="61" y="102" text-anchor="middle" class="unit-icon">{ }</text><text x="88" y="94" class="unit-label">01 / API</text><text x="88" y="115" class="unit-detail">REQUEST</text></g>
-          <g><rect x="180" y="149" width="145" height="76" rx="12" class="unit"/><rect x="195" y="164" width="30" height="27" rx="6" class="unit-symbol"/><text x="210" y="183" text-anchor="middle" class="unit-icon">≋</text><text x="232" y="176" class="unit-label">02 / QUEUE</text><text x="232" y="197" class="unit-detail">PROCESS</text></g>
-          <g><rect x="315" y="244" width="155" height="76" rx="12" class="unit"/><rect x="330" y="259" width="30" height="28" rx="6" class="unit-symbol"/><text x="345" y="279" text-anchor="middle" class="unit-icon">▤</text><text x="366" y="272" class="unit-label">03 / DATA</text><text x="366" y="293" class="unit-detail">PERSIST</text></g>
-          <g><rect x="35" y="255" width="136" height="65" rx="12" class="unit unit-accent"/><text x="51" y="280" class="unit-label">CHECK</text><text x="51" y="299" class="unit-detail">TEST / VERIFY</text><circle cx="141" cy="287" r="7" fill="#50d7a0"/></g>
-          <text x="24" y="31" class="diagram-small">INPUT → PROCESS → OUTCOME</text><text x="352" y="359" class="diagram-small">DIAGRAM / CONCEPTUAL</text>
-        </svg>
-        <div class="diagram-bottom"><span><i class="orange-dot"></i> Build</span><span><i class="green-dot"></i> Test</span><span><i class="aqua-dot"></i> Learn</span></div>
-      </div>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1>Aziz El Wahab</h1>
+      <p class="role">Computer science student, seeking a paid backend development internship</p>
+      <p class="intro">I build backend projects around one question: what happens when something fails? That means APIs, databases, queues, and the parts that keep them honest when a check times out or a service goes down.</p>
+      <div class="acts"><a class="btn" href="#work">See the projects</a><a class="btn quiet" href="Aziz_El_Wahab_CV.pdf" download>Download CV</a><a class="txt" href="mailto:azizelwahab@gmail.com">Email me</a></div>
+      <dl class="facts"><div><dt>Studying</dt><dd>BS Computer Science, Bahria University</dd></div><div><dt>Working</dt><dd>Vendor operations</dd></div><div><dt>Based in</dt><dd>Karachi, Pakistan</dd></div></dl>
     </div>
-    <div class="hero-corner" aria-hidden="true">A / W — 26</div>
-  </section>
-  <div class="ticker" aria-label="Technologies and working areas"><div class="shell ticker-items"><span>NODE.JS</span><b>✳</b><span>EXPRESS</span><b>✳</b><span>POSTGRESQL</span><b>✳</b><span>REDIS</span><b>✳</b><span>REST APIs</span><b>✳</b><span>UNITY</span><b>✳</b><span>TESTING & RELIABILITY</span></div></div>
-
-  <section class="section work-section" id="work" aria-labelledby="workTitle">
-    <div class="shell">
-      <div class="section-top"><div><div class="eyebrow"><span class="mini-square"></span> THE PROJECT ARCHIVE / 2026</div><h2 id="workTitle">Selected <em>work</em><span class="orange-stop">.</span></h2></div><p>Five projects. Different problems. Each one is an opportunity to ask better questions, test assumptions and keep learning.</p></div>
-      <div class="project-grid">
-        <article class="project-card project-lead" data-project="uptime">
-          <div class="project-image"><div class="img-badge">01 / FEATURED BACKEND</div><img src="img/uptime.webp" alt="Uptime Monitor interface screenshot" loading="lazy"><span class="image-corner">EXPLORE SYSTEM ↗</span></div>
-          <div class="project-content"><div class="project-index">01 <span>BACKEND / RELIABILITY</span></div><h3>Uptime Monitor</h3><p>What happens when a website fails—and what happens if the alert system fails too? A monitoring backend with checks, incident rules and delivery workflows.</p><div class="chips"><span>Node.js</span><span>PostgreSQL</span><span>Redis</span><span>BullMQ</span></div><div class="card-actions"><button type="button" data-open="uptime">Try interactive demo <span aria-hidden="true">↗</span></button><a href="https://github.com/azizelwahab/Uptime-Monitor" target="_blank" rel="noopener noreferrer">View repository ↗</a></div></div>
-        </article>
-        <article class="project-card" data-project="safeops"><div class="project-image peach"><div class="img-badge">02 / WORKFLOW</div><img src="img/safeops.webp" alt="SafeOps safety-management interface screenshot" loading="lazy"></div><div class="project-content"><div class="project-index">02 <span>BACKEND / ROLE-BASED ACCESS</span></div><h3>SafeOps</h3><p>Hazard reporting, risk assessments and corrective actions, with role-specific permissions and a complete workflow.</p><div class="chips"><span>Express</span><span>PostgreSQL</span><span>JWT</span></div><div class="card-actions"><button type="button" data-open="safeops">Try interactive demo ↗</button><a href="https://github.com/azizelwahab/SafeOps-Public" target="_blank" rel="noopener noreferrer">View project ↗</a></div></div></article>
-        <article class="project-card" data-project="skycast"><div class="project-image sky"><div class="img-badge">03 / WEATHER API</div><img src="img/skycast.webp" alt="SkyCast weather dashboard screenshot" loading="lazy"></div><div class="project-content"><div class="project-index">03 <span>API / EXTERNAL DATA</span></div><h3>SkyCast</h3><p>A weather dashboard built around API requests, input validation, caching and honest fallbacks when live data is unavailable.</p><div class="chips"><span>Node.js</span><span>Open-Meteo</span><span>Caching</span></div><div class="card-actions"><button type="button" data-open="skycast">Try interactive demo ↗</button><a href="https://github.com/azizelwahab/SkyCast" target="_blank" rel="noopener noreferrer">View repository ↗</a></div></div></article>
-        <article class="project-card" data-project="pixelquest"><div class="project-image lavender"><div class="img-badge">04 / BROWSER PLAYTEST</div><img src="img/pixelquest.webp" alt="Cover art for PixelQuest 3D — Phoenix Playtest" loading="lazy"><span class="small-overlay">Cover art · not gameplay footage</span></div><div class="project-content"><div class="project-index">04 <span>UNITY / WEBGL</span></div><h3>PixelQuest 3D</h3><p>An in-development fantasy dungeon game, with combat, switching heroes and a playable Unity WebGL release on itch.io.</p><div class="chips"><span>Unity</span><span>C#</span><span>WebGL</span></div><div class="card-actions"><button type="button" data-open="pixelquest">Play the game ↗</button><a href="https://azizelwahab.itch.io/pixelquest-3d-phoenix-playtest" target="_blank" rel="noopener noreferrer">Open itch.io ↗</a></div></div></article>
-        <article class="project-card" data-project="budgify"><div class="project-image mint"><div class="img-badge">05 / DESKTOP SOFTWARE</div><img src="img/budgify-budget.webp" alt="Budgify Java desktop application screenshot" loading="lazy"></div><div class="project-content"><div class="project-index">05 <span>JAVA / OBJECT-ORIENTED DESIGN</span></div><h3>Budgify</h3><p>A Java Swing desktop application for event budgeting and vendor management, built to explore object-oriented design.</p><div class="chips"><span>Java</span><span>Swing</span><span>OOP</span></div><div class="card-actions"><button type="button" data-open="budgify">View screenshots ↗</button><a href="https://github.com/azizelwahab/Budgify" target="_blank" rel="noopener noreferrer">View repository ↗</a></div></div></article>
-        <div class="project-outro"><span>NOT ALL PROJECTS START AS PRODUCTS.</span><h3>Sometimes the best thing you build is a better question.</h3><a href="explore-3d.html">Want a different way to explore? <strong>Enter Backend City ↗</strong></a><div class="outro-grid" aria-hidden="true"></div></div>
-      </div>
-    </div>
+    <img class="heroart" src="img/ink/uptime.webp" alt="" width="1200" height="750" fetchpriority="high">
   </section>
 
-  <section class="section underneath" id="how" aria-labelledby="howTitle">
-    <div class="shell"><div class="section-top"><div><div class="eyebrow"><span class="mini-square"></span> TECHNICAL THINKING</div><h2 id="howTitle">Under the <em>hood</em><span class="orange-stop">.</span></h2></div><p>Move between projects to see how the work flows and which engineering decisions matter.</p></div>
-      <div class="flow-shell"><div class="flow-header"><div><span class="eyebrow-small">EXPLORE A WORKFLOW</span><h3 id="flowTitle">From checks to an alert</h3><p id="flowIntro">Five steps, one system, and a few trade-offs worth understanding.</p></div><label class="flow-picker">SELECT PROJECT<select id="flowProject" aria-label="Select project architecture"></select></label></div>
-        <div class="flow-steps" id="flowSteps" aria-live="polite"></div><div class="flow-notes" id="flowNotes"></div><div class="flow-footer"><span>DESIGN NOTES · NOT A PRODUCTION STATUS DASHBOARD</span><a id="flowLink" href="https://github.com/azizelwahab" target="_blank" rel="noopener noreferrer">Explore source ↗</a></div>
+  <section class="wrap" id="work" aria-labelledby="workT">
+    <div class="sec"><h2 id="workT">Projects</h2><p>Five projects, each with the reasoning behind it and what it can’t do yet. The demos run in your browser with sample data. They aren’t live services.</p></div>
+    <ul class="jump" aria-label="Jump to a project"><li><a href="#uptime" data-p="uptime">Uptime Monitor</a></li><li><a href="#safeops" data-p="safeops">SafeOps</a></li><li><a href="#skycast" data-p="skycast">SkyCast</a></li><li><a href="#budgify" data-p="budgify">Budgify</a></li><li><a href="#pixelquest" data-p="pixelquest">PixelQuest 3D</a></li></ul>
+    <article class="case" id="uptime" data-p="uptime" aria-labelledby="h-uptime">
+      <div class="head">
+        <div class="say"><h3 id="h-uptime">Uptime Monitor</h3><p class="lead">Tells you a website is down, without panicking over one bad request.</p><p class="stack"><span>Built with</span> Node.js, Express, PostgreSQL, MongoDB, Redis, BullMQ, Docker</p>
+          <div class="acts"><button class="btn" type="button" data-open="uptime">Try the demo</button><a class="txt" href="https://github.com/azizelwahab/Uptime-Monitor" target="_blank" rel="noopener noreferrer">Read the code</a><a class="txt" href="#how" data-arch="uptime">How it works</a></div></div>
+        <img class="ink" src="img/ink/uptime.webp" alt="Pen drawing of the Uptime Monitor district: a server hall, a control tower and a wall showing a heartbeat" width="1200" height="750" fetchpriority="low">
       </div>
-    </div>
+      <div class="body">
+        <div class="two"><div><h4>The problem</h4><p>Sites fail quietly. But a single failed request proves nothing, so alerting on every one teaches people to ignore the alerts.</p></div><div><h4>The goal</h4><p>Check each site on schedule, open an incident only after three failures in a row, and make sure the owner hears about it once.</p></div></div>
+        <div class="dec"><h4>Decisions that mattered</h4><div class="three"><div><h5>Two databases, two jobs</h5><p>PostgreSQL owns accounts, settings and incidents, where mistakes matter. MongoDB takes the steady stream of check results and deletes them after 30 days.</p></div><div><h5>The alert is saved with the incident</h5><p>Both are written in one transaction. A crash in between can’t leave an incident that nobody is told about.</p></div><div><h5>The address is checked, not just the URL</h5><p>A monitor could be aimed at a private server. The worker checks the real IP before connecting, and again after every redirect.</p></div></div></div>
+        <div class="two"><div><h4>What it does</h4><ul class="feats"><li>Website checks and heartbeats, where your own job reports in and silence is the alarm</li><li>Email and signed webhook alerts, for failure and recovery</li><li>Sign-in with refresh tokens that are replaced on every use. Reusing an old one ends the whole session</li><li>Hourly summaries, so history stays readable after raw checks expire at 30 days</li></ul></div><figure><img src="img/uptime.webp" alt="Uptime Monitor dashboard in the demo, with sample monitors" loading="lazy" width="1200" height="750"><figcaption>Uptime Monitor dashboard in the demo, with sample monitors</figcaption></figure></div>
+        <div class="two truth"><div><h4>How it was tested</h4><p>Unit tests, plus integration tests that use real PostgreSQL, MongoDB and Redis. One stops a worker halfway through a check and confirms the job is recovered. Linting, tests and a dependency audit run on every push.</p></div><div class="limit"><h4>Current limits</h4><p><strong>Alerts can be lost in a long delivery outage.</strong> The sender gives up after four tries. I have tested a fix, but it is not merged. The project runs locally in Docker and isn’t hosted for public use.</p></div></div>
+      </div>
+    </article>
+    <article class="case" id="safeops" data-p="safeops" aria-labelledby="h-safeops">
+      <div class="head">
+        <div class="say"><h3 id="h-safeops">SafeOps</h3><p class="lead">Keeps a safety hazard from being reported and then forgotten.</p><p class="stack"><span>Built with</span> Node.js, Express, PostgreSQL, Prisma, JWT, Zod</p>
+          <div class="acts"><button class="btn" type="button" data-open="safeops">Try the demo</button><a class="txt" href="https://github.com/azizelwahab/SafeOps-Public" target="_blank" rel="noopener noreferrer">Read the code</a><a class="txt" href="#how" data-arch="safeops">How it works</a></div></div>
+        <img class="ink" src="img/ink/safeops.webp" alt="Pen drawing of the SafeOps district: an office, a workshop and four signs that show the steps" width="1200" height="750" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="two"><div><h4>The problem</h4><p>Hazard reports get lost in messages. Nobody is sure who owns the fix, or whether it was ever checked.</p></div><div><h4>The goal</h4><p>Give every hazard an owner, a risk level and a second person who confirms the fix.</p></div></div>
+        <details><summary>Decisions and features</summary><div class="dec"><h4>Decisions that mattered</h4><div class="three"><div><h5>Nobody checks their own work</h5><p>The server refuses a verification from the assignee or the person who submitted it.</p></div><div><h5>Every query is tied to an organization</h5><p>Another organization’s record looks like it doesn’t exist, rather than “forbidden”.</p></div><div><h5>A version check stops silent overwrites</h5><p>If someone else changed the record first, the save is refused and you reload.</p></div></div></div>
+        <div class="two"><div><h4>What it does</h4><ul class="feats"><li>Three roles: employee, safety officer and administrator</li><li>Risk scored by likelihood and severity, with every revision kept</li><li>Corrective actions that can be sent back with a reason</li><li>An audit log written in the same transaction as each change</li></ul></div><figure><img src="img/safeops.webp" alt="SafeOps dashboard in the demo, with sample hazards" loading="lazy" width="1200" height="750"><figcaption>SafeOps dashboard in the demo, with sample hazards</figcaption></figure></div></details>
+        <div class="two truth"><div><h4>How it was tested</h4><p>The repository documents 158 passing tests, 93 of them against a real PostgreSQL database.</p></div><div class="limit"><h4>Current limits</h4><p>It has not been deployed for public use. The demo on this site is a browser simulation of the workflow.</p></div></div>
+      </div>
+    </article>
+    <article class="case" id="skycast" data-p="skycast" aria-labelledby="h-skycast">
+      <div class="head">
+        <div class="say"><h3 id="h-skycast">SkyCast</h3><p class="lead">Turns a city name into a forecast, and says so when it can’t.</p><p class="stack"><span>Built with</span> Node.js, Express, Open-Meteo, plain JavaScript</p>
+          <div class="acts"><button class="btn" type="button" data-open="skycast">Try the demo</button><a class="txt" href="https://github.com/azizelwahab/SkyCast" target="_blank" rel="noopener noreferrer">Read the code</a><a class="txt" href="#how" data-arch="skycast">How it works</a></div></div>
+        <img class="ink" src="img/ink/skycast.webp" alt="Pen drawing of the SkyCast district: an observatory, a radar tower and a weather board" width="1200" height="750" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="two"><div><h4>The problem</h4><p>An app that depends on someone else’s API breaks when that API is slow, down or sends nonsense.</p></div><div><h4>The goal</h4><p>Keep working through short failures, and never show made-up weather as real.</p></div></div>
+        <details><summary>Decisions and features</summary><div class="dec"><h4>Decisions that mattered</h4><div class="three"><div><h5>A small server in the middle</h5><p>It gives one place to validate input, share cached answers and limit abuse.</p></div><div><h5>Old data beats an error page</h5><p>If a refresh fails, the last forecast is used for up to an hour, then dropped.</p></div><div><h5>One call, many visitors</h5><p>Identical requests at the same moment share a single call to the weather service.</p></div></div></div>
+        <div class="two"><div><h4>What it does</h4><ul class="feats"><li>Current weather, the next 12 hours and 7 days</li><li>City search and browser location, with a message for each permission problem</li><li>Saved places, checked and de-duplicated</li><li>Charts with descriptions for screen readers</li></ul></div><figure><img src="img/skycast.webp" alt="SkyCast weather dashboard in the demo" loading="lazy" width="1200" height="750"><figcaption>SkyCast weather dashboard in the demo</figcaption></figure></div></details>
+        <div class="two truth"><div><h4>How it was tested</h4><p>36 automated tests cover the API, validation, caching, rate limits and upstream failures, using a fake weather service.</p></div><div class="limit"><h4>Current limits</h4><p>The cache and rate limits live in memory, so they reset on restart and aren’t shared between servers. There are no browser-level tests yet.</p></div></div>
+      </div>
+    </article>
+    <article class="case" id="budgify" data-p="budgify" aria-labelledby="h-budgify">
+      <div class="head">
+        <div class="say"><h3 id="h-budgify">Budgify</h3><p class="lead">Puts an event’s budget, vendors and bookings in one desktop app.</p><p class="stack"><span>Built with</span> Java, Swing, no outside libraries</p>
+          <div class="acts"><button class="btn" type="button" data-open="budgify">See the screenshots</button><a class="txt" href="https://github.com/azizelwahab/Budgify" target="_blank" rel="noopener noreferrer">Read the code</a><a class="txt" href="#how" data-arch="budgify">How it works</a></div></div>
+        <img class="ink" src="img/ink/budgify.webp" alt="Pen drawing of the Budgify district: an event tent, a stage, market stalls and stacks of coins" width="1200" height="750" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="two"><div><h4>The problem</h4><p>Planning an event means tracking costs in one place and vendors in another, and finding out too late that the money is gone.</p></div><div><h4>The goal</h4><p>Show what’s left before each booking, and stop clashes before they happen.</p></div></div>
+        <details><summary>Decisions and features</summary><div class="dec"><h4>Decisions that mattered</h4><div class="three"><div><h5>Rules live outside the screens</h5><p>Booking, cancelling and paying go through one class, so every window follows the same rules.</p></div><div><h5>Each problem has its own exception</h5><p>“Over budget” and “date taken” need different answers, so they are different types.</p></div><div><h5>Saving can’t corrupt the file</h5><p>Data goes to a temporary file first, then replaces the old one in a single step.</p></div></div></div>
+        <div class="two"><div><h4>What it does</h4><ul class="feats"><li>Separate screens for planners, vendors and an administrator</li><li>Budget bars and warnings by category</li><li>Vendor calendars with blocked dates</li><li>Chat, ratings, and PDF receipts for simulated payments</li></ul></div><figure><img src="img/budgify-events.webp" alt="Budgify’s event list, with a budget bar for each event" loading="lazy" width="1200" height="750"><figcaption>Budgify’s event list, with a budget bar for each event</figcaption></figure></div></details>
+        <div class="two truth"><div><h4>How it was tested</h4><p>The repository has no automated tests yet. That’s the first thing I would add.</p></div><div class="limit"><h4>Current limits</h4><p>Data is stored in local files with Java serialization, which suits one computer. A shared version would need a database. Payments are simulated.</p></div></div>
+      </div>
+    </article>
+    <article class="case" id="pixelquest" data-p="pixelquest" aria-labelledby="h-pixelquest">
+      <div class="head">
+        <div class="say"><h3 id="h-pixelquest">PixelQuest 3D</h3><p class="lead">A fantasy action game I’m building in Unity.</p><p class="stack"><span>Built with</span> Unity, C#, WebGL</p>
+          <div class="acts"><button class="btn" type="button" data-open="pixelquest">Play the early playtest</button><a class="txt" href="https://azizelwahab.itch.io/pixelquest-3d-phoenix-playtest" target="_blank" rel="noopener noreferrer">Open on itch.io</a><a class="txt" href="#how" data-arch="pixelquest">How it works</a></div></div>
+        <img class="ink" src="img/ink/pixel.webp" alt="Pen drawing of the PixelQuest district: a ruined castle gate with a portal, and a sword in a stone" width="1200" height="750" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="two"><div><h4>The problem</h4><p>A game has input, state, rules and performance all working at once, so a small change in one place can break another.</p></div><div><h4>The goal</h4><p>Put a small playable version online early, then build on it.</p></div></div>
+        <details><summary>Decisions and features</summary><div class="dec"><h4>Decisions that mattered</h4><div class="three"><div><h5>Playable early, in a browser</h5><p>A link gets more feedback than a download.</p></div><div><h5>Hosted on itch.io</h5><p>The game can be updated without touching this website.</p></div><div><h5>Loaded only when asked</h5><p>The files are large, so nothing downloads until you press Play.</p></div></div></div>
+        <div class="two"><div><h4>What it does</h4><ul class="feats"><li>Sword and bow combat</li><li>First-person and third-person cameras</li><li>Enemies that react to the player</li><li>Runs in a browser, no install</li></ul></div><figure><img src="img/pixelquest.webp" alt="Cover art for PixelQuest 3D, not gameplay" loading="lazy" width="1200" height="750"><figcaption>Cover art for PixelQuest 3D, not gameplay</figcaption></figure></div></details>
+        <div class="two truth"><div><h4>How it was tested</h4><p>Checked by playing builds in the browser. I have no measured performance figures to share yet.</p></div><div class="limit"><h4>Current limits</h4><p>This is an early playtest, not a finished game. The planned levels and bosses aren’t all built. It’s made with AI assistance, which its itch.io page also states.</p></div></div>
+      </div>
+    </article>
   </section>
 
-  <section class="section about-section" id="about" aria-labelledby="aboutTitle"><div class="shell about-layout">
-    <div><div class="eyebrow"><span class="mini-square"></span> THE HUMAN BEHIND THE CODE</div><h2 id="aboutTitle">Not just a<br><em>tech stack</em><span class="orange-stop">.</span></h2><div class="about-quote">“I care about what happens after someone presses the button.”</div><p>My work in vendor operations involves investigating issues, coordinating across teams and helping people find answers. That perspective follows me into software: who uses this, what could go wrong, and how will we know?</p><p>I'm studying BS Computer Science at Bahria University, Karachi, and building my backend skills through projects, coursework, testing and code review.</p><a class="text-link" href="Aziz_El_Wahab_CV.pdf" download>Read my CV <span aria-hidden="true">↗</span></a></div>
-    <div class="journey"><h3>My journey, so far</h3><div class="journey-row"><span class="journey-year">2026 — PRESENT</span><div><h4>Vendor Operations Executive</h4><p>Customer and merchant issue investigation, escalation coordination and operational problem solving.</p></div></div><div class="journey-row"><span class="journey-year">2026 — 2030*</span><div><h4>BS Computer Science</h4><p>Bahria University, Karachi. Developing my foundations in programming and object-oriented design.</p><small>*Expected graduation year</small></div></div><div class="journey-row"><span class="journey-year">ONGOING</span><div><h4>Backend engineering projects</h4><p>APIs, data modelling, automated verification, system failure cases and documenting what remains unsolved.</p></div></div><div class="journey-note">CURRENT GOAL <strong>Paid backend developer internship</strong><span>Open to learning, feedback and meaningful engineering work.</span></div></div>
+  <section id="how" aria-labelledby="howT"><div class="wrap">
+    <div class="sec"><h2 id="howT">How each one works</h2><p>Pick a project, then a step. Each one shows what happens, what goes wrong there, and the file that does it.</p></div>
+    <div class="arch"><div id="archTabs" role="tablist" aria-label="Project"></div>
+      <div id="archPanel" role="tabpanel"><h3 id="archTitle"></h3><ol id="archSteps"></ol>
+        <div id="archCard" aria-live="polite"><h4 id="stepName"></h4><div><h5>What happens</h5><p id="stepDoes"></p></div><div class="fails"><h5>If it goes wrong here</h5><p id="stepFails"></p></div><div><h5>Where to look</h5><p><a id="stepCode" target="_blank" rel="noopener noreferrer"></a><span id="stepNone" hidden>The game’s source isn’t public.</span></p></div></div></div></div>
+    <noscript><p>This explorer needs JavaScript. Each project’s repository has the same detail.</p></noscript>
   </div></section>
 
-  <section class="section stack-section" id="stack" aria-labelledby="stackTitle"><div class="shell"><div class="section-top"><div><div class="eyebrow"><span class="mini-square"></span> THE TOOLS IN THE TOOLBOX</div><h2 id="stackTitle">What I <em>work with</em><span class="orange-stop">.</span></h2></div><p>Technologies I've used in projects or practical work. This is a learning journey, not a claim to be an expert in everything here.</p></div>
-    <div class="stack-grid"><div class="stack-card"><span class="stack-number">01 /</span><h3>Backend & APIs</h3><p>Where most of my curiosity lives.</p><div class="chips"><span>JavaScript</span><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>JWT</span><span>Prisma</span></div></div><div class="stack-card"><span class="stack-number">02 /</span><h3>Data & queues</h3><p>Storage, background jobs and consistency.</p><div class="chips"><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>BullMQ</span><span>SQL</span></div></div><div class="stack-card"><span class="stack-number">03 /</span><h3>Build & verify</h3><p>Making sure an idea survives contact with reality.</p><div class="chips"><span>Git</span><span>GitHub</span><span>Docker</span><span>Postman</span><span>Testing</span><span>VS Code</span></div></div><div class="stack-card"><span class="stack-number">04 /</span><h3>Beyond backend</h3><p>Creative experiments and complementary skills.</p><div class="chips"><span>Java</span><span>React</span><span>HTML & CSS</span><span>Unity</span><span>C#</span><span>Python basics</span></div></div></div>
+  <section class="wrap" id="stack" aria-labelledby="stackT">
+    <div class="sec"><h2 id="stackT">Skills, and where I used them</h2><p>I’m still learning most of these. The project beside each one is where you can check how I’ve used it.</p></div>
+    <div class="skills"><div><h3>Core backend</h3><dl><div><dt>JavaScript</dt><dd>Uptime Monitor, SafeOps, SkyCast</dd></div><div><dt>Node.js</dt><dd>Uptime Monitor, SafeOps, SkyCast</dd></div><div><dt>Express</dt><dd>Uptime Monitor, SafeOps, SkyCast</dd></div><div><dt>REST APIs</dt><dd>Uptime Monitor, SafeOps, SkyCast</dd></div><div><dt>PostgreSQL</dt><dd>Uptime Monitor, SafeOps</dd></div></dl></div><div><h3>Data and infrastructure</h3><dl><div><dt>Redis</dt><dd>Uptime Monitor</dd></div><div><dt>BullMQ</dt><dd>Uptime Monitor</dd></div><div><dt>MongoDB</dt><dd>Uptime Monitor</dd></div><div><dt>Prisma</dt><dd>SafeOps</dd></div><div><dt>Docker</dt><dd>Uptime Monitor</dd></div></dl></div><div><h3>Tools</h3><dl><div><dt>Git and GitHub</dt><dd>Every project</dd></div><div><dt>Automated tests</dt><dd>Jest, and Node’s own test runner</dd></div><div><dt>Postman</dt><dd>Testing APIs by hand</dd></div><div><dt>VS Code</dt><dd>Editing and debugging</dd></div></dl></div><div><h3>Also used</h3><dl><div><dt>Java</dt><dd>Budgify</dd></div><div><dt>C# and Unity</dt><dd>PixelQuest 3D</dd></div><div><dt>HTML and CSS</dt><dd>SkyCast, SafeOps and this site</dd></div><div><dt>React</dt><dd>Uptime Monitor’s dashboard</dd></div><div><dt>Python</dt><dd>Foundations only</dd></div></dl></div></div>
+  </section>
+
+  <section id="about" aria-labelledby="aboutT"><div class="wrap">
+    <div class="sec"><h2 id="aboutT">Experience and education</h2></div>
+    <ol class="path">
+      <li><p class="when">Jul 2026 to now</p><div><h3>Vendor Operations Executive</h3><p>I investigate merchant, delivery and refund issues, coordinate with operations and support teams, and follow escalations until they’re resolved.</p></div></li>
+      <li><p class="when">2026 to 2030, expected</p><div><h3>BS Computer Science, Bahria University</h3><p>Programming foundations and object-oriented design. Budgify began as an object-oriented programming project.</p></div></li>
+      <li><p class="when">Finishing Jan 2027, expected</p><div><h3>Backend Development Course, Bano Qabil</h3><p>In progress, alongside the projects on this page.</p></div></li>
+    </ol>
+    <h3 class="bridgeT">How operations work shows up in these projects</h3>
+    <div class="bridge"><div><p class="from">One complaint isn’t proof of a fault. You check again before you escalate.</p><p>So Uptime Monitor waits for three failures in a row.</p></div><div><p class="from">A case without an owner doesn’t get fixed.</p><p>So every corrective action in SafeOps has one, and someone else confirms it.</p></div><div><p class="from">When a system is down, people would rather hear it plainly.</p><p>So SkyCast labels sample data instead of passing it off as live.</p></div></div>
   </div></section>
 
-  <section class="section process-section" id="process"><div class="shell process-layout"><div><div class="eyebrow"><span class="mini-square"></span> HOW THE WORK GETS DONE</div><h2>Build. Test.<br><em>Question. Repeat.</em></h2></div><div class="process-body"><p>My projects involve AI-assisted implementation alongside my own requirements, architecture decisions, debugging, review and functional verification. I'm actively developing my ability to write and debug code independently.</p><p>You'll find working browser simulations, real project references and explicit limitations here. The interactive demos are <strong>illustrations</strong>—not claims that the underlying production services are running in this page.</p><a href="classic.html#projects" class="text-link">See the original detailed portfolio ↗</a></div></div></section>
+  <section class="wrap" id="process" aria-labelledby="procT"><div class="plain"><h2 id="procT">How I work</h2><div><p>I use AI coding tools for much of the implementation. I set the requirements, make the design decisions, review the changes, debug, and check that the result does what it should.</p><p>I’m working on writing and debugging more of it on my own. An internship with experienced engineers is the best way I know to get there faster.</p></div></div></section>
 
-  <section class="contact-section" id="contact" aria-labelledby="contactTitle"><div class="shell contact-layout"><div class="eyebrow light"><span class="mini-square"></span> HAVE SOMETHING IN MIND?</div><h2 id="contactTitle">Let's build<br><em>something useful.</em></h2><p>I'm looking for a paid backend internship where I can learn from experienced engineers and contribute with curiosity, persistence and a willingness to test the details.</p><div class="contact-actions"><a class="button button-dark" href="mailto:azizelwahab@gmail.com">Send an email ↗</a><a class="button button-outline-dark" href="https://www.linkedin.com/in/aziz-el-wahab-8932a9297/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button button-outline-dark" href="https://github.com/azizelwahab" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><div class="contact-end"><span>KARACHI · PAKISTAN</span><span>THANKS FOR STOPPING BY.</span></div></div></section>
+  <section id="contact" aria-labelledby="conT"><div class="wrap">
+    <h2 id="conT">Hiring a backend intern?</h2><p>I’m looking for a paid internship, remote or in Karachi, where I can learn from experienced engineers and do careful, useful work.</p>
+    <div class="acts"><a class="btn" href="mailto:azizelwahab@gmail.com">azizelwahab@gmail.com</a><a class="txt" href="https://www.linkedin.com/in/aziz-el-wahab-8932a9297/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="txt" href="https://github.com/azizelwahab" target="_blank" rel="noopener noreferrer">GitHub</a><a class="txt" href="Aziz_El_Wahab_CV.pdf" download>Download CV</a></div>
+  </div></section>
 </main>
-<footer class="site-footer"><div class="shell footer-inner"><span>AZIZ EL WAHAB <b>↗</b></span><div><a href="./">Switch experience</a><a href="classic.html">Classic site</a><a href="explore-3d.html">3D world</a><a href="#top">Back to top ↑</a></div></div></footer>
-
-<div class="modal" id="projectModal" hidden>
-  <div class="modal-shade" data-close="true"></div>
-  <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
-    <div class="modal-bar"><span id="modalKicker">PROJECT / 01</span><button id="modalClose" type="button">Close <span aria-hidden="true">×</span></button></div>
-    <div class="modal-scroll"><div class="modal-intro"><h2 id="modalTitle">Project</h2><p id="modalDescription"></p><div id="modalChips" class="chips"></div></div>
-    <div class="modal-preview"><div class="modal-prompt" id="modalPrompt"><img id="modalPoster" src="img/uptime.webp" alt="Project preview"><div class="prompt-overlay"><button id="modalLaunch" type="button">Launch interactive demo ↗</button><span id="modalDisclaimer">Browser simulation, not a production service</span></div></div><div id="modalMount" class="modal-mount" hidden></div></div>
-    <div class="modal-bottom"><div id="modalNote"></div><div class="modal-actions"><button type="button" id="modalStop" hidden>Stop demo</button><button type="button" id="modalFullscreen">Full screen ↗</button><a id="modalExternal" href="https://github.com/azizelwahab" target="_blank" rel="noopener noreferrer">View project ↗</a></div></div></div>
-  </section>
-</div>
+<footer><div class="wrap"><a href="explore-3d.html">Explore the same projects in 3D</a><a href="./">Switch experience</a><a href="classic.html">Classic site</a><a href="#top">Back to top</a></div></footer>
+<dialog id="demo" aria-labelledby="demoName"><div class="dbar"><div><h2 id="demoName"></h2><p id="demoNote"></p></div><a id="demoLink" target="_blank" rel="noopener noreferrer">Code</a><button id="demoStop" type="button" hidden>Stop game</button><button id="demoFull" type="button">Full screen</button><button id="demoClose" type="button">Close</button></div><div id="demoBody"></div></dialog>
 <script src="main.js" defer></script>
 </body>
 </html>
