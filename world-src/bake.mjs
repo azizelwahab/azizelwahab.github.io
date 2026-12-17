@@ -29,7 +29,7 @@ for (const m of marks.turbine) { chunks.skycast.at(m[0], m[1], m[2], .5, () => P
 const pads = Object.values(L.PLACES), clear = (x, z, m) => pads.every((p) => Math.hypot(x - p.x, z - p.z) > p.r + m) && L.nearRoad(x, z)[0] > m;
 for (let i = 0; i < 5200; i++) {
   const x = -76 + R() * 156, z = -97 + R() * 154, h = hAt(x, z), s = slope(x, z); if (h < -1.6 || h > 16 || L.nearRoad(x, z)[0] < 1.4 || pads.some((p) => Math.hypot(x - p.x, z - p.z) < p.r)) continue; if (s < 1.05 && !(h < .5 && R() < .05)) continue;
-  const north = z < -50, r = .55 + R() * 1.15 + Math.min(1, s * .3), cs = north ? ['#57556f', '#6d6a86', '#474560'] : ['#c79a73', '#b5835e', '#d8b08a', '#a87452']; rocks.rock(x, h - r * .25, z, r, cs[Math.floor(R() * cs.length)], { sy: .8 + R() * .7, d: R() < .25 ? 1 : 0, j: .55, jit: .12 });
+  const north = z < -50, r = .55 + R() * 1.15 + Math.min(1, s * .3), cs = north ? ['#57556f', '#6d6a86', '#474560'] : ['#c79a73', '#b5835e', '#d8b08a', '#a87452']; if (r > .62 && h > .3) solids.push([x, z, r * .72]); rocks.rock(x, h - r * .25, z, r, cs[Math.floor(R() * cs.length)], { sy: .8 + R() * .7, d: R() < .25 ? 1 : 0, j: .55, jit: .12 });
 }
 for (let i = 0; i < 26; i++) { const a = -2.9 + i * .111 + R() * .05, rr = 17 + R() * 5, x = -3 + Math.cos(a) * rr * 1.05, z = -71 + Math.sin(a) * rr; if (hAt(x, z) < 1) continue; const k = 2.4 + R() * 2.6; rocks.rock(x, hAt(x, z) + k * .2, z, k, ['#4b4964', '#5e5b78', '#3d3b54'][i % 3], { sy: 1.9 + R() * 1.4, d: 1, j: .4 }); solids.push([x, z, k * .85]); }
 say('models', Object.entries(chunks).map(([k, b]) => `${k} ${b.tris}`).join(', '), 'rocks', rocks.tris);
@@ -53,6 +53,15 @@ for (let i = 0; i < 2600 && trunks.length < 250; i++) {
 }
 L.PATHS.slice(0, 3).forEach((r) => { let run = 0; for (let i = 1; i < r.pts.length; i++) { const [x, z] = r.pts[i], [ax, az] = r.pts[i - 1], l = Math.hypot(x - ax, z - az) || 1; run += l; if (run > 5.2) { run = 0; for (const s of [-1, 1]) { const px = x - (z - az) / l * s * 5, pz = z + (x - ax) / l * s * 5; if (clear(px, pz, 1.2) && hAt(px, pz) > 1 && slope(px, pz) < .5 && Math.hypot(px + 10, pz - 33) > 13) tree('cypress', px, pz, 1 + R() * .2); } } } });
 for (let i = 0; i < 9000; i++) { const x = -75 + R() * 152, z = -95 + R() * 150, h = hAt(x, z); if (h < .95 || slope(x, z) > .8 || !clear(x, z, .5)) continue; const g = L.fbm(x * .09, z * .09 + 30, 2); if (z < -50 && R() < .8) continue; if (g > .05) { if (inst.grass?.length > 2600) continue; put('grass', x, z, .8 + R() * .9); if (R() < .16) put('bloom', x + .3, z + .2, .8 + R() * .7); } else if (R() < .05) put('bush', x, z, .7 + R() * .8); }
+
+// ---- the rule for roads: nothing solid inside the lanes, or this build stops here
+{
+  const bad = [], G = (p, d) => bad.push(`${p}: ${d}`), gap = (s, x, z) => { const dx = x - s[0], dz = z - s[1]; if (s.length === 3) return Math.hypot(dx, dz) - s[2]; const k = Math.cos(s[4]), n = Math.sin(s[4]); return Math.hypot(Math.max(0, Math.abs(dx * k - dz * n) - s[2]), Math.max(0, Math.abs(dx * n + dz * k) - s[3])); };
+  const walk = (name, pts, room, skip = () => false) => { const seen = new Set(); for (const [x, z] of pts) { if (skip(x, z)) continue; for (const s of solids) if (gap(s, x, z) < room && !seen.has(s)) { seen.add(s); G(name, `solid at ${s.slice(0, 3).map((v) => v.toFixed(1))}, ${gap(s, x, z).toFixed(2)} from the middle`); } for (const k of ['cone', 'crate']) for (const m of marks[k]) if (Math.hypot(m[0] - x, m[2] - z) < room + .7 && !seen.has(m)) { seen.add(m); G(name, `${k} at ${m[0].toFixed(1)}, ${m[2].toFixed(1)}`); } } };
+  L.PATHS.forEach((r, i) => walk('road ' + i, r.pts, 2.5, (x, z) => Math.hypot(x, z) < 7)); walk('roundabout', [...Array(72)].map((_, i) => [Math.sin(i / 72 * 6.283) * 6.9, Math.cos(i / 72 * 6.283) * 6.9]), 1.7);
+  for (const id in L.STOPS) { const [sx, sz] = L.at(id, ...L.STOPS[id]); for (const i of [0, 1, 2, 3, 4, 5, 6, 7]) for (const e of [L.PATHS[i].pts[0], L.PATHS[i].pts.at(-1)]) if (Math.hypot(e[0] - sx, e[1] - sz) < 14) walk(`${id}, road ${i} to the stop`, [...Array(12)].map((_, k) => [e[0] + (sx - e[0]) * k / 11, e[1] + (sz - e[1]) * k / 11]), 1.7); }
+  if (bad.length) { console.error('ROADS BLOCKED\n' + bad.join('\n')); process.exit(1); } say('roads clear'); if (process.argv.includes('--check')) process.exit(0);
+}
 say('plants', Object.entries(inst).map(([k, a]) => `${k} ${a.length}`).join(', '));
 
 // ---- everything that blocks light, for the soft shading

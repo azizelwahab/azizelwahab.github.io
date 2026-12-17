@@ -46,7 +46,7 @@ export function uptime(b) {
   tops.forEach(([x, z]) => b.at(x, 0, z, () => { b.box(0, 0, 0, 1, .4, 1, C.concrete); for (const [i, k] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) b.beam([i * .34, .3, k * .34], [i * .1, 5, k * .1], .05, C.steel, { m: .4 }); for (let k = 0; k < 4; k++) { const r = .34 - k * .06, y = .8 + k * 1.1; for (let q = 0; q < 4; q++) { const a = q * PI / 2 + PI / 4, e = a + PI / 2; b.beam([Math.cos(a) * r * 1.4, y, Math.sin(a) * r * 1.4], [Math.cos(e) * r * 1.2, y + 1, Math.sin(e) * r * 1.2], .03, C.steel); } } b.ball(0, 5.3, 0, .38, C.aqua, { e: .8 }); b.ring(0, 5.3, 0, .58, .035, C.white, { seg: 18 }); b.round(0, 0, .6); }));
   for (const [x, z] of tops) b.sag([8.6, 11.8, -4.6], [x, 5.3, z], 1.6, .035, '#2c4550');
   b.at(-13.2, 0, -6, PI / 2, () => { b.box(0, 0, 0, 4.4, 2.1, 1.9, C.coral, { b: .09 }); for (let k = 0; k < 14; k++) b.box(-1.95 + k * .3, .2, .96, .09, 1.7, .06, '#e5633f', { b: 0 }); b.solid(0, 0, 4.4, 1.9); });
-  planter(b, -4.2, -.6, 3, .9); planter(b, 1.2, -.6, 3, .9); lamp(b, -6.6, 10.8, '#b9fff0'); lamp(b, 6, 12.8, '#b9fff0');
+  planter(b, -4.2, -.6, 3, .9); planter(b, 1.2, -.6, 3, .9); lamp(b, -5.4, 5.6, '#b9fff0'); lamp(b, 13.4, 6.4, '#b9fff0');
   b.person(-7.4, 7.2, -2.6, { top: C.navy, arm: .5 }); b.person(3.2, 3.1, 1.2, { top: C.coral, board: 1 }); b.person(2.1, 3.7, 2.2, { top: C.white });
   b.at(-3.2, 5.66, -2.35, () => { b.text('Uptime Monitor', 1.5, .42, C.coral, { r: .5 }); for (let i = 0; i < 6; i++) b.box(-5 + i * 2, -.42, -.25, .12, .62, .5, C.dark, { b: 0 }); b.box(0, -.02, -.3, 11.2, .12, .12, C.dark, { b: 0 }); });
 }
@@ -80,7 +80,7 @@ export function safeops(b) {
   for (let i = 0; i < 4; i++) b.at(-4 + i * 3.1, 0, 3.8 - (i % 2) * .1, () => { b.cyl(0, 0, 0, .5, .16, C.concrete, { seg: 12 }); b.cyl(0, .1, 0, .07, 1.5, C.dark, { seg: 6, b: 0 }); b.box(0, 1.45, 0, 1.7, 1.7, .22, C.white, { b: .09 }); b.box(0, 1.55, .09, 1.48, 1.48, .06, C.greenDark, { b: .05 }); b.at(0, 2.3, .16, () => icon(b, i)); b.mark('step', 0, 3.35, 0); b.round(0, 0, .45); if (i < 3) for (let k = 0; k < 3; k++) b.at(1.05 + k * .32, .05, 0, () => b.at(0, 0, 0, () => b.inlay([[-.1, -.16], [.1, 0], [-.1, .16]], C.yellow), -PI / 2)); });
   // Gantry crane
   b.at(5.4, 0, 8.4, -.5, () => { for (const s of [-2.6, 2.6]) { for (const k of [-.8, .8]) b.beam([s, .2, k], [s, 4.3, k * .2], .11, C.yellow, { seg: 4 }); b.box(s, 0, 0, .4, .3, 2.1, C.dark); b.round(s, 0, .9); } b.box(0, 4.2, 0, 6.6, .42, .5, C.yellow); stripe(0, 4.24, .27, 3, .34); b.box(.5, 3.9, 0, .8, .34, .8, C.dark); for (const s of [-.16, .16]) b.beam([.5 + s, 3.9, 0], [.5 + s, 2.6, 0], .02, C.dark); b.box(.5, 1.5, 0, 1.3, 1.1, 1.3, C.wood, { b: .04 }); for (const s of [-.4, 0, .4]) b.box(.5 + s, 1.48, 0, .06, 1.14, 1.34, C.woodDark, { b: 0 }); });
-  for (const [x, z] of [[-1, 9.6], [.4, 9.1], [1.8, 9.9], [9.8, 5.2], [10.8, 5.9], [8.9, 6.1]]) b.mark('cone', x, 0, z);
+  for (const [x, z] of [[6, 6.9], [11.2, 3.2], [12.2, 2.4], [9.8, 5.2], [10.8, 5.9], [8.9, 6.1]]) b.mark('cone', x, 0, z);
   b.person(-9.2, 5.2, .6, { top: C.yellow, hat: C.yellow, arm: .6 }); b.person(-.8, 5.6, 2.8, { top: C.green, hat: C.white, board: 1 }); b.person(8.4, 2, -.4, { top: C.yellow, hat: C.red }); b.person(9.4, 2.5, -1.4, { top: C.navy, hat: C.yellow, board: 1 });
   lamp(b, -14.2, 1.5); lamp(b, 3.4, .2); planter(b, -10.6, -.4, 2.2, .8, C.yellow); planter(b, -2.2, -.6, 2.4, .8, C.white); b.at(7.2, 4.08, -2.95, () => { b.box(0, 0, 0, 8.2, .16, .7, C.dark, { b: .03 }); b.at(0, .16, -.1, () => b.text('SafeOps', 1.9, .42, C.yellow, { r: .5 })); });
 }
@@ -123,7 +123,7 @@ export function skycast(b) {
   b.mark('turbine', 12.2, 0, -8.5); b.mark('turbine', -12.6, 0, -6.4); b.mark('anemo', 2.2, 0, 1); b.at(2.2, 0, 1, () => { b.cyl(0, 0, 0, .05, 3.4, C.white, { seg: 6, b: 0 }); b.box(0, 2.2, 0, 1, .05, .05, C.white, { b: 0 }); });
   for (let i = 0; i < 3; i++) b.at(10.2 + i * .1, 0, 6.2 + i * 1.75, -1.3, () => { b.beam([0, 0, -.2], [0, .8, -.2], .06, C.steel); b.at(0, .85, 0, 0, () => { b.box(0, 0, 0, 1.6, .08, 1.15, C.steel, { b: .02 }); for (let u = 0; u < 4; u++) for (let v = 0; v < 3; v++) b.box(-.57 + u * .38, .07, -.36 + v * .36, .34, .03, .32, '#1c3f78', { b: 0, r: .2, m: .4 }); }, .5); b.round(0, 0, .8); });
   for (const [x, y, z, s] of [[-4, 12.2, -5, 1.25], [5, 13.8, -3.5, 1], [10.5, 11, 3.5, .8], [-11, 10.6, 2.5, .75]]) b.mark('cloud', x, y, z), b.marks.cloud.at(-1).push(s);
-  b.person(1, 6, .5, { top: C.sky, board: 1 }); b.person(4.8, 2.2, 2.4, { top: C.copper, arm: .7 }); lamp(b, -11.2, 3.6, '#dff3ff'); lamp(b, 7.4, 11, '#dff3ff'); bench(b, 10.4, -1.6, -1.3); name(b, -6.6, 5.2, 'SkyCast', 1.7, '#12567e', .42);
+  b.person(1, 6, .5, { top: C.sky, board: 1 }); b.person(4.8, 2.2, 2.4, { top: C.copper, arm: .7 }); lamp(b, -11.2, 3.6, '#dff3ff'); lamp(b, 8.6, 9.6, '#dff3ff'); bench(b, 10.4, -1.6, -1.3); name(b, -6.6, 5.2, 'SkyCast', 1.7, '#12567e', .42);
 }
 
 export function budgify(b) {
@@ -157,9 +157,9 @@ export function budgify(b) {
   for (const [x, z, c] of [[-7.2, 4.4, C.coral], [-9.2, 7.6, C.yellow], [9, 9.4, C.aqua]]) b.at(x, 0, z, () => { b.cyl(0, 0, 0, .4, .08, C.dark, { seg: 10 }); b.cyl(0, 0, 0, .05, 2.6, C.woodDark, { seg: 6, b: 0 }); b.cyl(0, .8, 0, .75, .08, C.white, { seg: 16 }); for (let i = 0; i < 8; i++) b.lathe(0, 2.2, 0, [[1.5, 0], [.06, .62]], i % 2 ? c : C.white, { seg: 1, from: i * PI / 4, arc: PI / 4 }); for (let i = 0; i < 3; i++) { const a = i * 2.1 + .5; b.cyl(Math.sin(a) * 1.15, 0, Math.cos(a) * 1.15, .22, .45, C.wood, { seg: 10 }); } b.round(0, 0, .9); });
   const poles = [[-9.6, 1.4], [-5, 8.4], [5.4, 8], [10.4, -1.8]]; poles.forEach(([x, z]) => { b.cyl(x, 0, z, .09, 4.6, C.woodDark, { seg: 7, b: 0 }); b.ball(x, 4.65, z, .16, C.gold, { m: .6, r: .35, seg: 8 }); b.round(x, z, .2); });
   festoon([-9.6, 4.5, 1.4], [-5, 4.5, 8.4], .9); festoon([-5, 4.5, 8.4], [5.4, 4.5, 8], 1.1, 12); festoon([5.4, 4.5, 8], [10.4, 4.5, -1.8], 1, 11); bunting([-9.6, 4.3, 1.4], [-6.8, 5.2, -1.6], .6, 7); bunting([10.4, 4.3, -1.8], [4, 4.3, -4], .6, 8); bunting([-5, 4.1, 8.4], [5.4, 4.1, 8], 1.3, 14);
-  b.mark('balloon', 13.4, 0, -9.4); for (const [x, z] of [[-11, 11], [-12.2, 10.2], [-10.4, 12]]) b.mark('crate', x, 0, z);
+  b.mark('balloon', 13.4, 0, -9.4); for (const [x, z] of [[15.2, 3.6], [15.6, 2.4], [14.5, 1.9]]) b.mark('crate', x, 0, z);
   b.person(2.2, 5.6, -2.6, { top: C.yellow, arm: .6 }); b.person(3.2, 5.9, -3.2, { top: C.coral }); b.person(-6.4, 5.6, 2.4, { top: C.aqua }); b.person(-10.4, -1.3, -1.7, { top: C.red }); b.person(9.4, 2.4, 1.6, { top: C.green }); b.person(6.2, -1.6, 2.7, { top: C.navy, arm: .8 }); b.person(7.4, -1.2, 3.1, { top: C.coral }); b.person(-1.6, 1.2, 3, { top: C.white });
-  planter(b, -15, 6.2, .9, 2, C.coral); planter(b, 14.6, 9.4, 1.6, .9, C.yellow); name(b, 7.3, 11.2, 'Budgify', 1.7, C.coral, -.12);
+  planter(b, -15.4, 1.4, .9, 2, C.coral); planter(b, 14.6, 9.4, 1.6, .9, C.yellow); name(b, 7.7, 10.7, 'Budgify', 1.7, C.coral, -.12);
 }
 
 export function pixel(b) {
@@ -204,16 +204,16 @@ export function hub(b) {
     b.cyl(0, 0, 0, .35, .25, C.concrete, { seg: 10 }); b.cyl(0, .2, 0, .09, 4.7, C.woodDark, { seg: 7, b: 0 }); b.ball(0, 4.95, 0, .18, C.gold, { m: .6, r: .35 }); b.round(0, 0, .4);
     [['Uptime Monitor', PLACES.uptime, C.navy], ['SafeOps', PLACES.safeops, C.greenDark], ['SkyCast', PLACES.skycast, '#2b7fa8'], ['Budgify', PLACES.budgify, '#d9552f'], ['PixelQuest 3D', PLACES.pixel, '#5b4b8a']].forEach(([s, p, c], i) => { const a = Math.atan2(-(p.z - 7), p.x - 7.4), left = Math.cos(a) < 0, w = b.width(s, .36) + .7; b.at(0, 4.25 - i * .58, 0, left ? a + PI : a, () => { const k = left ? -1 : 1; const pts = [[.1, 0], [w, 0], [w + .3, .24], [w, .48], [.1, .48]].map(([x, y]) => [x * k, y]); if (left) pts.reverse(); b.at(0, 0, -.05, () => b.poly(pts, .12, c, { b: .02 })); b.at(k * (w / 2 + .12), .12, .07, () => b.text(s, .36, .03, C.white, { b: 0 })); b.at(k * (w / 2 + .12), .12, -.05, PI, () => b.text(s, .36, .03, C.white, { b: 0 })); }); });
   });
-  for (let i = 0; i < 5; i++) { const a = [.62, 2.35, 3.95, 5.4, 5.95][i]; bench(b, Math.sin(a) * 9.6, Math.cos(a) * 9.6, a + PI); } for (const a of [.35, 2.62, 4.2, 5.2]) lamp(b, Math.sin(a) * 10.2, Math.cos(a) * 10.2);
-  for (const a of [1, 2.1, 4.35]) b.at(Math.sin(a) * 10, 0, Math.cos(a) * 10, a, () => planter(b, 0, 0, 2.6, .9, C.coral)); b.person(-7.6, 5.4, 2, { top: C.coral }); b.person(-7, 6.3, 3.4, { top: C.navy, arm: .5 });
+  for (let i = 0; i < 5; i++) { const a = [1.28, 2.34, 3.66, 5.22, 5.72][i]; bench(b, Math.sin(a) * 9.6, Math.cos(a) * 9.6, a + PI); } for (const a of [.5, 2.6, 4.06, 5.02]) lamp(b, Math.sin(a) * 10.2, Math.cos(a) * 10.2);
+  for (const a of [1.06, 3.88, 5.47]) b.at(Math.sin(a) * 10, 0, Math.cos(a) * 10, a, () => planter(b, 0, 0, 2.6, .9, C.coral)); b.person(-7.6, 5.4, 2, { top: C.coral }); b.person(-7, 6.3, 3.4, { top: C.navy, arm: .5 });
 }
 
 export function start(b) {
   // Name, set big beside the road, the way you would sign a place
   b.at(-14.6, height(-11.6, 30.6) - 1.5, -7.4, .34, () => { const w = b.width('Aziz El Wahab', 2.75), a = b.width('Aziz ', 2.75); b.box(0, -.6, .35, w + 2, 1, 3, '#d8c9a8', { b: .12 }); b.at(-w / 2, .4, -.1, () => b.text('Aziz', 2.75, .9, C.coral, { r: .5, left: 1 })); b.at(-w / 2 + a, .4, -.1, () => b.text('El Wahab', 2.75, .9, C.white, { r: .5, left: 1 })); b.solid(0, .35, w + 1.4, 2.4); });
   b.at(9.2, 0, -6.2, -.25, () => { for (const s of [-2.4, 2.4]) { b.cyl(s, 0, 0, .12, 2, C.woodDark, { seg: 7, b: 0 }); b.round(s, 0, .3); } b.box(0, 1.5, 0, 6.2, 2.5, .24, C.navy, { b: .08 }); b.box(0, 1.6, .1, 5.95, 2.3, .08, '#164a5e', { b: .04 }); b.at(0, 3.05, .18, () => b.text('Backend City', .72, .07, C.yellow, { b: .01 })); b.at(0, 2.4, .18, () => b.text('Every stop is a project', .39, .05, C.white, { b: 0 })); b.at(0, 1.85, .18, () => b.text('Five to visit', .39, .05, C.white, { b: 0 })); });
-  lamp(b, 7.8, 2.4); lamp(b, -5.4, 3.2); for (const [x, z] of [[8.4, 5.6], [9.4, 6], [8.8, 6.8]]) b.mark('crate', x, 0, z);
-  for (let i = 0; i < 6; i++) b.mark('cone', -5.5 + i * .02 - (i % 3) * .9, 0, 7.2 + Math.floor(i / 3) * 1.1);
+  lamp(b, 7.6, -2.7); lamp(b, -5.2, -2.4); for (const [x, z] of [[8.2, 6.9], [9.3, 7.2], [8.6, 8.1]]) b.mark('crate', x, 0, z);
+  for (let i = 0; i < 6; i++) b.mark('cone', -5.0 + i * .02 - (i % 3) * .9, 0, 8.9 + Math.floor(i / 3) * 1.1);
 }
 
 export function bridge(b) {
