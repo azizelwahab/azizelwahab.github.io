@@ -7,6 +7,8 @@
 <script>
 /* Links from before this page existed, like /#work, go straight to that part of the portfolio */
 if (/^#(work|how|about|stack|process|contact|projects|main|top)$/.test(location.hash)) location.replace('professional.html' + location.search + location.hash.replace('#projects', '#work'));
+/* The opening title plays once per visit, and never for someone coming back from another page of this site */
+else try { if (!sessionStorage.getItem('intro') && !(document.referrer && new URL(document.referrer).origin === location.origin) && !location.hash) { document.documentElement.classList.add('title'); titleGuard = setTimeout(function () { document.documentElement.classList.remove('title'); }, 6000); } } catch (e) {}
 </script>
 <meta name="description" content="Aziz El Wahab, a computer science student in Karachi looking for a paid backend internship. Read the professional portfolio, or drive through it in 3D.">
 <meta name="theme-color" content="#f7f2e6">
@@ -36,18 +38,23 @@ if (/^#(work|how|about|stack|process|contact|projects|main|top)$/.test(location.
 </header>
 <main>
   <div id="stage">
-    <div class="side ink">
+    <div class="side ink"><i class="veil"></i>
       <div class="intro"><p>Backend Developer · Creative Technologist</p><p>Two ways to explore my work. Choose your experience.</p></div>
-      <h1>Aziz El Wahab</h1>
+      <h1><span>Aziz</span> <span>El</span> <span>Wahab</span></h1>
       <div class="scene"><img src="img/gate/ink.webp" srcset="img/gate/ink-s.webp 1200w, img/gate/ink.webp 1920w" sizes="(max-aspect-ratio: 4/5) max(100vw, 80vh), max(100vw, 160vh)" draggable="false" width="1920" height="1200" alt="" fetchpriority="high"><i class="truck"></i></div>
       <div class="sheet"><img src="img/gate/page.webp" width="560" height="1708" alt="" loading="lazy"></div>
     </div>
-    <div class="side city" aria-hidden="true">
+    <div class="side city" aria-hidden="true"><i class="veil"></i>
       <div class="intro"><p>Backend Developer · Creative Technologist</p><p>Two ways to explore my work. Choose your experience.</p></div>
-      <div class="name">Aziz El Wahab</div>
+      <div class="name"><span>Aziz</span> <span>El</span> <span>Wahab</span></div>
       <div class="scene"><img src="img/gate/city.webp" srcset="img/gate/city-s.webp 1200w, img/gate/city.webp 1920w" sizes="(max-aspect-ratio: 4/5) max(100vw, 80vh), max(100vw, 160vh)" draggable="false" width="1920" height="1200" alt="" fetchpriority="high"><i class="truck"></i></div>
     </div>
   </div>
+  <section id="title" aria-label="Introduction">
+    <p>Backend Developer · Creative Technologist</p>
+    <div><button id="enter" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path class="w" d="M15.8 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="x" hidden d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Enter with Sound</button><button id="quiet" type="button">Continue Muted</button></div>
+    <button id="skip" type="button">Skip Intro</button>
+  </section>
   <div id="choose" tabindex="-1">
     <section class="pick paper" aria-labelledby="ha">
       <span class="thumb"><img src="img/gate/page.webp" width="560" height="1708" alt="" loading="lazy"></span>
@@ -62,7 +69,8 @@ if (/^#(work|how|about|stack|process|contact|projects|main|top)$/.test(location.
       <a class="go" id="goCity" href="explore-3d.html">Enter Backend City</a>
     </section>
   </div>
+  <div id="tools"><button id="mute" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path class="w" d="M15.8 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Enable sound</span></button><button id="replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay intro</span></button></div>
 </main>
-<script src="gate.js" defer></script>
+<script src="gate.js" defer onerror="document.documentElement.classList.remove('title')"></script>
 </body>
 </html>

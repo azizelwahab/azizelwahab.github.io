@@ -8,7 +8,7 @@
     "build": "sh build.sh",
     "build:fast": "sh build.sh --fast",
     "build:js": "sh build.sh js",
-    "test": "python3 test.py && python3 test_gate.py && python3 test_v4.py"
+    "test": "python3 test.py && python3 test_gate.py && python3 test_v4.py && python3 test_audio.py"
   },
   "license": "UNLICENSED",
   "devDependencies": {

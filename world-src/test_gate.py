@@ -10,8 +10,8 @@ def ok(name, v, info=''):
     good, bad = good + bool(v), bad + (not v); print(('  ok   ' if v else '  FAIL ') + name + (f'  [{info}]' if info != '' else ''), flush=True)
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-    def page(path='', w=1440, h=900, touch=False, reduce=False, js=True):
-        c = b.new_context(viewport=dict(width=w, height=h), has_touch=touch, is_mobile=touch, reduced_motion='reduce' if reduce else 'no-preference', java_script_enabled=js); g = c.new_page(); g.set_default_timeout(60000); g.reqs = []
+    def page(path='', w=1440, h=900, touch=False, reduce=False, js=True, title=False):
+        c = b.new_context(viewport=dict(width=w, height=h), has_touch=touch, is_mobile=touch, reduced_motion='reduce' if reduce else 'no-preference', java_script_enabled=js); c.add_init_script("try{sessionStorage.setItem('intro','1')}catch{}") if js and not title else None; g = c.new_page(); g.set_default_timeout(60000); g.reqs = [] # the opening title has its own tests in test_audio.py
         g.on('request', lambda r: g.reqs.append(r.url.replace(BASE, ''))); g.on('pageerror', lambda e: errors.append(str(e)[:200])); g.on('console', lambda m: m.type == 'error' and 'focus-without-user' not in m.text and 'ERR_FAILED' not in m.text and errors.append(m.text[:200])); g.on('response', lambda r: r.status >= 400 and r.url.startswith(BASE) and errors.append(f'{r.status} {r.url}'))
         g.route(lambda u: not u.startswith((BASE, 'data:', 'blob:')), lambda r: r.abort()); g.goto(BASE + path); return g
     J = lambda g, s, *a: g.evaluate(s, *a); X = "parseFloat(getComputedStyle(document.querySelector('#stage')).getPropertyValue('--x'))/innerWidth"; at = lambda g: g.url.replace(BASE, '').split('?')[0]

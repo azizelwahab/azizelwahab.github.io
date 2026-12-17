@@ -28,7 +28,7 @@ with sync_playwright() as p:
         g.on('pageerror', lambda e: errors.append(str(e)[:300])); g.on('console', lambda m: m.type == 'error' and 'focus-without-user-activation' not in m.text and errors.append(m.text[:300])); g.on('response', lambda r: r.status >= 400 and errors.append(f'{r.status} {r.url}'))
         if init: g.add_init_script(init)
         g.goto(BASE + 'explore-3d.html' + q)
-        if 'test' in q and still: g.wait_for_function('window.city', polling=50); g.evaluate('window.requestAnimationFrame = () => 0')
+        if 'test' in q and still: g.wait_for_function('window.city?.renderer', polling=50); g.evaluate('window.requestAnimationFrame = () => 0')
         return g
     J = lambda g, s, *a: g.evaluate(s, *a)
 
@@ -99,7 +99,7 @@ with sync_playwright() as p:
     if OUT: g.screenshot(path=f'{OUT}/flat-1280.png')
     g.context.close(); g = page(); J(g, "city.renderer.getContext().getExtension('WEBGL_lose_context').loseContext()"); g.wait_for_selector('#flat:not([hidden])'); ok('3D view lost: simple version takes over', True); g.context.close()
     c = b.new_context(java_script_enabled=False); g = c.new_page(); g.goto(BASE + 'explore-3d.html'); ok('no JavaScript: points to the portfolio', 'professional portfolio' in g.inner_text('body')); c.close()
-    g = page(q='?test', still=False); g.wait_for_function('window.city', polling=50); g.wait_for_timeout(4000); ok('runs on its own loop without errors', J(g, "city.U?0:1") == 1 and J(g, "!document.body.classList.contains('loading')")); g.context.close()
+    g = page(q='?test', still=False); g.wait_for_function('window.city?.renderer', polling=50); g.wait_for_timeout(4000); ok('runs on its own loop without errors', J(g, "city.U?0:1") == 1 and J(g, "!document.body.classList.contains('loading')")); g.context.close()
 
     print('Found in review'); g = page(); g.click('#go'); g.click('#dock li:nth-child(2) button'); g.click('#pClose'); g.wait_for_timeout(120); g.keyboard.down('w'); J(g, "city.run(.3)"); g.keyboard.press('Space'); ok('Space after closing a project brakes, and does not reopen it', not g.locator('#panel').evaluate('e=>e.open')); g.keyboard.up('w')
     g.click('#reset'); g.wait_for_function('!city.lock', polling=50); g.keyboard.down('w'); J(g, "city.run(1)"); z = J(g, "city.c.z"); g.keyboard.press('Space'); ok('Space after the reset button does not reset again', J(g, "city.c.z") == z); g.keyboard.down('ArrowUp'); g.keyboard.up('w'); ok('W and Up together: letting go of one keeps driving', J(g, "city.keys.has('up')")); g.keyboard.up('ArrowUp'); ok('...and letting go of both stops', not J(g, "city.keys.has('up')")); g.context.close()

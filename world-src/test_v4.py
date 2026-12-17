@@ -45,7 +45,7 @@ with sync_playwright() as p:
             return r.fulfill(status=200, content_type='text/html', body='<p>stub</p>')
         g.route('**/*', net); g.on('pageerror', lambda e: errors.append(str(e)[:300])); g.on('console', lambda m: m.type == 'error' and not any(x in m.text for x in ('focus-without-user', '429', '500', '503', 'ERR_FAILED')) and errors.append(m.text[:300]))
         g.add_init_script(CLOCK); g.goto(BASE + 'explore-3d.html' + q)
-        if 'flat' not in q: g.wait_for_function('window.city', polling=50); g.evaluate("window.REAL=city.renderer.render.bind(city.renderer);city.renderer.render=()=>{};STEP(5)"); go and (g.tap if touch else g.click)('#go')
+        if 'flat' not in q: g.wait_for_function('window.city?.renderer', polling=50); g.evaluate("window.REAL=city.renderer.render.bind(city.renderer);city.renderer.render=()=>{};STEP(5)"); go and (g.tap if touch else g.click)('#go')
         return g
     J = lambda g, s, *a: g.evaluate(s, *a); step = lambda g, n: J(g, f'STEP({n})'); SPAWN = "city.warp(3.4,47,Math.PI);STEP(5)"
     def settle(g): # wait out a fast-travel fade, which uses real time
@@ -127,7 +127,7 @@ with sync_playwright() as p:
         g.check(f'input[name=wx][value={m}]', force=True); J(g, 'city.run(6)'); r = J(g, 'city.live.wx'); ok(f'{m}: sky changes and is labelled simulated', g.inner_text('#nowTag') == 'Simulated weather' and (k is None or r[k] > .7), {a: round(b, 2) for a, b in r.items()} if isinstance(r, dict) else r)
     ok('presets never call the weather service', len(meteo) == n0); g.click('#skyClose')
     J(g, "city.sky.set('rainy');city.run(5)"); J(g, "city.teleport('pixel')"); settle(g); ok('rain follows you to the next district', J(g, 'city.live.wx.rain') > .6); J(g, SPAWN); g.keyboard.down('w'); step(g, 60); ok('driving feels the same in the rain', abs(J(g, 'city.c.v') - 9) < 4); g.keyboard.up('w')
-    g.reload(); g.wait_for_function('window.city', polling=50); ok('the choice is remembered', J(g, 'city.sky.mode') == 'rainy'); J(g, "city.sky.set('default')"); g.context.close()
+    g.reload(); g.wait_for_function('window.city?.renderer', polling=50); ok('the choice is remembered', J(g, 'city.sky.mode') == 'rainy'); J(g, "city.sky.set('default')"); g.context.close()
 
     print('Real weather, with mocked answers')
     before = len(meteo); g = page(permissions=['geolocation'], geolocation=dict(latitude=24.860812, longitude=67.010398), answer=lambda u: wx(61, 19.6, 92, 14)); step(g, 60); step(g, 1500); ok('nothing is asked or sent before you choose', len(meteo) == before and J(g, 'city.sky.wx') is None); g.click('#now'); g.click('#skySync'); g.wait_for_function("city.sky.state==='ok'", polling=50); J(g, 'city.run(6)'); u = meteo[-1]
