@@ -123,7 +123,7 @@ export function skycast(b) {
   b.mark('turbine', 12.2, 0, -8.5); b.mark('turbine', -12.6, 0, -6.4); b.mark('anemo', 2.2, 0, 1); b.at(2.2, 0, 1, () => { b.cyl(0, 0, 0, .05, 3.4, C.white, { seg: 6, b: 0 }); b.box(0, 2.2, 0, 1, .05, .05, C.white, { b: 0 }); });
   for (let i = 0; i < 3; i++) b.at(10.2 + i * .1, 0, 6.2 + i * 1.75, -1.3, () => { b.beam([0, 0, -.2], [0, .8, -.2], .06, C.steel); b.at(0, .85, 0, 0, () => { b.box(0, 0, 0, 1.6, .08, 1.15, C.steel, { b: .02 }); for (let u = 0; u < 4; u++) for (let v = 0; v < 3; v++) b.box(-.57 + u * .38, .07, -.36 + v * .36, .34, .03, .32, '#1c3f78', { b: 0, r: .2, m: .4 }); }, .5); b.round(0, 0, .8); });
   for (const [x, y, z, s] of [[-4, 12.2, -5, 1.25], [5, 13.8, -3.5, 1], [10.5, 11, 3.5, .8], [-11, 10.6, 2.5, .75]]) b.mark('cloud', x, y, z), b.marks.cloud.at(-1).push(s);
-  b.person(1, 6, .5, { top: C.sky, board: 1 }); b.person(4.8, 2.2, 2.4, { top: C.copper, arm: .7 }); lamp(b, -6.5, 7.2, '#dff3ff'); lamp(b, 7.4, 11, '#dff3ff'); bench(b, 10.4, -1.6, -1.3); name(b, -6.6, 5.2, 'SkyCast', 1.7, '#2b7fa8', .42);
+  b.person(1, 6, .5, { top: C.sky, board: 1 }); b.person(4.8, 2.2, 2.4, { top: C.copper, arm: .7 }); lamp(b, -11.2, 3.6, '#dff3ff'); lamp(b, 7.4, 11, '#dff3ff'); bench(b, 10.4, -1.6, -1.3); name(b, -6.6, 5.2, 'SkyCast', 1.7, '#12567e', .42);
 }
 
 export function budgify(b) {

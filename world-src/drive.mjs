@@ -69,7 +69,7 @@ export function rig(camera, city) {
   r.drag = (dx, dy) => { r.orbit = clamp(r.orbit - dx * .0052, -1.5, 1.5); r.tilt = clamp(r.tilt + dy * .0032, -.26, .42); r.idle = 0; };
   r.update = (dt, t, car, o) => {
     const tall = o.h > o.w, wide = clamp(o.w / o.h, .45, 2), far = tall ? lerp(1.62, 1.12, (wide - .45) / .55) : lerp(1.1, .96, (wide - 1)); r.idle += dt; if (r.idle > 2.2 && Math.abs(car.v) > 1.5) { r.orbit = lerp(r.orbit, 0, ease(dt, 1.5)); r.tilt = lerp(r.tilt, 0, ease(dt, 1.5)); }
-    let k = 4.2; if (r.mode === 'intro') { Object.assign(want, { az: .56 + (o.still ? 0 : Math.sin(t * .07) * .3), pitch: tall ? .62 : .5, dist: tall ? 262 : 212, x: 1, y: 2, z: -9 }); k = 1.5; }
+    let k = 4.2; if (r.mode === 'intro') { Object.assign(want, { az: .56 + (o.still ? 0 : Math.sin(t * .07) * .3), pitch: tall ? .62 : .5, dist: tall ? 290 : clamp(152 * o.h / (.536 * .97 * o.room), 190, 330), x: 1, y: 2, z: -9 }); k = 1.5; }
     else {
       const v = Math.abs(car.v), id = r.shot || o.near, sh = id && SHOTS[id]; Object.assign(want, { az: .5, pitch: .63, dist: 33 + v * .42, x: car.x + car.vx * .36, y: car.ground + 1.4, z: car.z + car.vz * .36 });
       if (sh) { const p = city.head.places[id], a = r.shot ? 1 : clamp(1 - v / 7, 0, 1) * .8, c = Math.cos(p.yaw), s = Math.sin(p.yaw), tx = p.x + sh[3] * c + sh[5] * s, tz = p.z - sh[3] * s + sh[5] * c; want.az = lerp(want.az, sh[0], a); want.pitch = lerp(want.pitch, sh[1], a); want.dist = lerp(want.dist, sh[2], a); want.x = lerp(want.x, tx, a * .82); want.y = lerp(want.y, p.h + sh[4], a); want.z = lerp(want.z, tz, a * .82); k = r.shot ? 2.1 : lerp(4.2, 1.9, a); }

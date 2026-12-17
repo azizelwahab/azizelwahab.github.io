@@ -35,13 +35,14 @@
   <canvas id="scene" tabindex="-1" role="img" aria-label="A 3D island with five project districts. Every project is also in the list below."></canvas>
   <section id="intro" aria-labelledby="title">
     <h1 id="title">Backend City</h1>
-    <p>I’m Aziz, a computer science student in Karachi looking for a backend internship. Each district is one of my projects. Drive there, or pick one from the list below.</p>
+    <p>I’m Aziz, a computer science student in Karachi looking for a backend internship. The five districts are my projects. Drive there, or pick one from the list below.</p>
     <div class="row"><button id="go" type="button">Start driving</button><a href="index.html">Read the normal portfolio</a></div>
   </section>
   <section id="flat" hidden aria-label="Projects">
     <p id="why"></p><h2>Five projects</h2><div id="cards"></div>
   </section>
   <p id="status" role="status"></p>
+  <p id="slow" hidden>Running slowly? <a href="explore-3d.html?flat">Use the simple version</a></p>
   <button id="open" type="button" hidden><kbd>E</kbd><span>Open <b id="openName"></b></span></button>
   <div id="help" aria-hidden="true"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive</span><span><kbd>Shift</kbd> Boost</span><span><kbd>Space</kbd> Brake</span><span><kbd>R</kbd> Reset</span><span>Drag to look</span></div>
   <nav id="projects" aria-label="Projects"><ul id="dock" tabindex="-1"></ul></nav>
@@ -66,6 +67,6 @@
   <div id="dBody"></div>
 </dialog>
 <noscript><p class="nojs">This page needs JavaScript. <a href="index.html">The normal portfolio</a> has all five projects.</p></noscript>
-<script src="world.js" defer></script>
+<script src="world.js" defer onerror="location.replace('index.html')"></script>
 </body>
 </html>
