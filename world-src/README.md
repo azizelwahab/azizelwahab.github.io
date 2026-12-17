@@ -15,7 +15,7 @@ The source of `explore-3d.html`. The website doesn't need this folder to run and
 | `test.py` | Drives the real page in a browser and checks it |
 | `test_gate.py` | Checks the welcome page, every route and the professional portfolio |
 
-Project text comes from `main.js` (the homepage), through `src-data.mjs`. Change it there once, then run `npm run build:js`.
+Project text comes from `main.js` (the professional portfolio), through `src-data.mjs`. Change it there once, then run `npm run build:js`.
 
 ## Change something
 

@@ -7,7 +7,7 @@
 - `index.html`, `gate.css`, `gate.js`, `img/gate/`: the welcome page. One view of Backend City, half pen drawing and half real, leads to the two experiences. It loads no 3D code.
 - `professional.html`, `style.css`, `main.js`: the professional portfolio (this was `index.html` until version 2.1). Old links such as `/#work` still land here. Editorial page with original systems illustration, five project cards, live project workflow selector, skills, experience, accessible contact actions and on-demand interactive previews.
 - `classic.html`: preserved v2.6 homepage. It remains accessible from the new footer; all of its prior dynamic workflow and demo functionality stays in its own HTML.
-- `explore-3d.html`, `world.js`, `world.css`, `world/`: Backend City 2.0, the drivable 3D island. Optional: every project is also on the homepage, and a simple version appears when 3D isn't available. Source, build steps and tests are in `world-src/README.md`.
+- `explore-3d.html`, `world.js`, `world.css`, `world/`: Backend City 2.0, the drivable 3D island. Optional: every project is also in the professional portfolio, and a simple version appears when 3D isn't available. Source, build steps and tests are in `world-src/README.md`.
 - `explore-3d-v1.html`, `world-v1.js`, `world-v1.css`: the earlier 3D page, kept unchanged apart from its file names.
 - `demos/`: the original Uptime Monitor, SafeOps and SkyCast HTML demos. Unchanged from v2.6, with the strict `allow-scripts allow-forms` iframe sandbox.
 - `img/`: original screenshots and licensed Figtree webfont, plus a new preview image at `img/social.png`.

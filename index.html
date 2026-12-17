@@ -6,7 +6,7 @@
 <title>Aziz El Wahab, backend developer: choose your experience</title>
 <script>
 /* Links from before this page existed, like /#work, go straight to that part of the portfolio */
-if (/^#(work|how|about|stack|process|contact|projects|main|top)$/.test(location.hash)) location.replace('professional.html' + location.hash);
+if (/^#(work|how|about|stack|process|contact|projects|main|top)$/.test(location.hash)) location.replace('professional.html' + location.search + location.hash.replace('#projects', '#work'));
 </script>
 <meta name="description" content="Aziz El Wahab, a computer science student in Karachi looking for a paid backend internship. Read the professional portfolio, or drive through it in 3D.">
 <meta name="theme-color" content="#f7f2e6">
@@ -39,19 +39,20 @@ if (/^#(work|how|about|stack|process|contact|projects|main|top)$/.test(location.
     <div class="side ink">
       <div class="intro"><p>Backend Developer · Creative Technologist</p><p>Two ways to explore my work. Choose your experience.</p></div>
       <h1>Aziz El Wahab</h1>
-      <div class="scene"><img src="img/gate/ink.webp" srcset="img/gate/ink-s.webp 1200w, img/gate/ink.webp 1920w" sizes="max(100vw, 160vh)" width="1920" height="1200" alt="" fetchpriority="high"><i class="truck"></i></div>
+      <div class="scene"><img src="img/gate/ink.webp" srcset="img/gate/ink-s.webp 1200w, img/gate/ink.webp 1920w" sizes="(max-aspect-ratio: 4/5) max(100vw, 80vh), max(100vw, 160vh)" draggable="false" width="1920" height="1200" alt="" fetchpriority="high"><i class="truck"></i></div>
       <div class="sheet"><img src="img/gate/page.webp" width="560" height="1708" alt="" loading="lazy"></div>
     </div>
     <div class="side city" aria-hidden="true">
       <div class="intro"><p>Backend Developer · Creative Technologist</p><p>Two ways to explore my work. Choose your experience.</p></div>
       <div class="name">Aziz El Wahab</div>
-      <div class="scene"><img src="img/gate/city.webp" srcset="img/gate/city-s.webp 1200w, img/gate/city.webp 1920w" sizes="max(100vw, 160vh)" width="1920" height="1200" alt="" fetchpriority="high"><i class="truck"></i></div>
+      <div class="scene"><img src="img/gate/city.webp" srcset="img/gate/city-s.webp 1200w, img/gate/city.webp 1920w" sizes="(max-aspect-ratio: 4/5) max(100vw, 80vh), max(100vw, 160vh)" draggable="false" width="1920" height="1200" alt="" fetchpriority="high"><i class="truck"></i></div>
     </div>
   </div>
   <div id="choose" tabindex="-1">
     <section class="pick paper" aria-labelledby="ha">
       <span class="thumb"><img src="img/gate/page.webp" width="560" height="1708" alt="" loading="lazy"></span>
       <div><h2 id="ha">Professional portfolio</h2>
+      <p class="who">CS student, open to a paid backend internship</p>
       <p>Explore my backend projects, engineering decisions, technical skills and professional journey.</p></div>
       <a class="go" id="goPro" href="professional.html">Explore Professional Portfolio</a>
     </section>
