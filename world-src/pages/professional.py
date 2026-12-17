@@ -22,7 +22,7 @@ P=[
   problem='An app that depends on someone else’s API breaks when that API is slow, down or sends nonsense.',
   goal='Keep working through short failures, and never show made-up weather as real.',
   feats=['Current weather, the next 12 hours and 7 days','City search and browser location, with a message for each permission problem','Saved places, checked and de-duplicated','Charts with descriptions for screen readers'],
-  dec=[('A small server in the middle','It gives one place to validate input, share cached answers and limit abuse.'),('Old data beats an error page','If a refresh fails, the last forecast is used for up to an hour, then dropped.'),('One call, many visitors','Identical requests at the same moment share a single call to the weather service.')],
+  dec=[('A small server in the middle','It gives one place to validate input, share cached answers and limit abuse.'),('Old data beats an error page','If a refresh fails, visitors get the last good forecast. It still needs a firm age limit for long outages.'),('One call, many visitors','Identical requests at the same moment share a single call to the weather service.')],
   test='36 automated tests cover the API, validation, caching, rate limits and upstream failures, using a fake weather service.',
   limit='The cache and rate limits live in memory, so they reset on restart and aren’t shared between servers. There are no browser-level tests yet.'),
  dict(id='budgify',name='Budgify',ink='budgify',alt='Pen drawing of the Budgify district: an event tent, a stage, market stalls and stacks of coins',solves='Puts an event’s budget, vendors and bookings in one desktop app.',
@@ -30,7 +30,7 @@ P=[
   problem='Planning an event means tracking costs in one place and vendors in another, and finding out too late that the money is gone.',
   goal='Show what’s left before each booking, and stop clashes before they happen.',
   feats=['Separate screens for planners, vendors and an administrator','Budget bars and warnings by category','Vendor calendars with blocked dates','Chat, ratings, and PDF receipts for simulated payments'],
-  dec=[('Rules live outside the screens','Booking, cancelling and paying go through one class, so every window follows the same rules.'),('Each problem has its own exception','“Over budget” and “date taken” need different answers, so they are different types.'),('Saving can’t corrupt the file','Data goes to a temporary file first, then replaces the old one in a single step.')],
+  dec=[('Rules live outside the screens','Booking, cancelling and rating go through one class, so every window follows the same rules.'),('Each problem has its own exception','“Over budget” and “date taken” need different answers, so they are different types.'),('Saving can’t corrupt the file','Data goes to a temporary file first, then replaces the old one in a single step.')],
   test='The repository has no automated tests yet. That’s the first thing I would add.',
   limit='Data is stored in local files with Java serialization, which suits one computer. A shared version would need a database. Payments are simulated.'),
  dict(id='pixelquest',name='PixelQuest 3D',ink='pixel',alt='Pen drawing of the PixelQuest district: a ruined castle gate with a portal, and a sword in a stone',solves='A fantasy action game I’m building in Unity.',
@@ -104,7 +104,7 @@ html=f'''<!doctype html>
   </section>
 
   <section class="wrap" id="work" aria-labelledby="workT">
-    <div class="sec"><h2 id="workT">Projects</h2><p>Five projects, each with the reasoning behind it and what it can’t do yet. The demos run in your browser with sample data. They aren’t live services.</p></div>
+    <div class="sec"><h2 id="workT">Projects</h2><p>Five projects, each with the reasoning behind it and what it can’t do yet. The demos run in your browser. Uptime Monitor and SafeOps use sample data, and SkyCast asks for real weather first.</p></div>
     <ul class="jump" aria-label="Jump to a project">{''.join(f'<li><a href="#{p["id"]}" data-p="{p["id"]}">{p["name"]}</a></li>' for p in P)}</ul>{''.join(case(p,i) for i,p in enumerate(P))}
   </section>
 
@@ -129,7 +129,7 @@ html=f'''<!doctype html>
       <li><p class="when">Finishing Jan 2027, expected</p><div><h3>Backend Development Course, Bano Qabil</h3><p>In progress, alongside the projects on this page.</p></div></li>
     </ol>
     <h3 class="bridgeT">How operations work shows up in these projects</h3>
-    <div class="bridge"><div><p class="from">One complaint isn’t proof of a fault. You check again before you escalate.</p><p>So Uptime Monitor waits for three failures in a row.</p></div><div><p class="from">A case without an owner doesn’t get fixed.</p><p>So every corrective action in SafeOps has one, and someone else confirms it.</p></div><div><p class="from">When a system is down, people would rather hear it plainly.</p><p>So SkyCast labels sample data instead of passing it off as live.</p></div></div>
+    <div class="bridge"><div><p class="from">One complaint isn’t proof of a fault. You check again before you escalate.</p><p>So Uptime Monitor waits for three failures in a row.</p></div><div><p class="from">A case without an owner doesn’t get fixed.</p><p>So every corrective action in SafeOps has one, and someone else confirms it.</p></div><div><p class="from">When a system is down, people would rather hear it plainly.</p><p>So the SkyCast demo labels sample data instead of passing it off as live.</p></div></div>
   </div></section>
 
   <section class="wrap" id="process" aria-labelledby="procT"><div class="plain"><h2 id="procT">How I work</h2><div><p>I use AI coding tools for much of the implementation. I set the requirements, make the design decisions, review the changes, debug, and check that the result does what it should.</p><p>I’m working on writing and debugging more of it on my own. An internship with experienced engineers is the best way I know to get there faster.</p></div></div></section>

@@ -49,3 +49,4 @@ footer{background:var(--deep);color:var(--cream)}footer .wrap{display:flex;flex-
 @media print{header,.acts,#how,#demo,footer,.jump{display:none}details{display:block}}
 
 @media(max-width:720px){.hero .facts>div{display:grid;grid-template-columns:86px 1fr;align-items:baseline}}
+@media(max-width:345px){header .wrap,header{--pad:12px}#menu{padding-inline:12px}.switch{font-size:15px}}

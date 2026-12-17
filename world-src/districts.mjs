@@ -114,6 +114,8 @@ export function skycast(b) {
   });
   // Radome
   b.at(8.9, 0, 1.6, () => { b.cyl(0, 0, 0, 1.75, .7, C.cream, { seg: 12 }); const g = new T.IcosahedronGeometry(1.85, 1); g.translate(0, 2.2, 0); b.add(g, (p, n) => n.y > .3 ? '#ffffff' : n.x > 0 ? '#eef5f6' : '#dbe9ee', { jit: 0, r: .5 }); b.round(0, 0, 1.8); });
+  // A low fence closes the narrow corner between the radome and the rocks
+  for (const [x, z, w, r] of [[12.5, -1.6, 4.2, .35], [12.9, 3.5, 3.6, -.25]]) b.at(x, 0, z, r, () => { for (const s of [-.5, 0, .5]) b.box(s * w, 0, 0, .16, .95, .16, C.white, { b: .03 }); for (const y of [.4, .72]) b.box(0, y, 0, w, .12, .07, C.sky, { b: .02 }); b.solid(0, 0, w, .3); });
   // Weather garden
   b.at(2.4, 0, 3.4, () => {
     for (const [x, z, h] of [[0, 0, 1.2], [1.8, .7, .9]]) b.at(x, 0, z, .3, () => { for (const [i, k] of [[-.3, -.25], [.3, -.25], [.3, .25], [-.3, .25]]) b.beam([i, 0, k], [i, h, k], .04, C.white); for (let s = 0; s < 6; s++) b.box(0, h + s * .13, 0, .84, .07, .66, C.white, { b: .02 }); b.box(0, h + .82, 0, 1, .09, .8, C.sky, { b: .02 }); b.round(0, 0, .5); });
@@ -205,7 +207,7 @@ export function hub(b) {
     [['Uptime Monitor', PLACES.uptime, C.navy], ['SafeOps', PLACES.safeops, C.greenDark], ['SkyCast', PLACES.skycast, '#2b7fa8'], ['Budgify', PLACES.budgify, '#d9552f'], ['PixelQuest 3D', PLACES.pixel, '#5b4b8a']].forEach(([s, p, c], i) => { const a = Math.atan2(-(p.z - 7), p.x - 7.4), left = Math.cos(a) < 0, w = b.width(s, .36) + .7; b.at(0, 4.25 - i * .58, 0, left ? a + PI : a, () => { const k = left ? -1 : 1; const pts = [[.1, 0], [w, 0], [w + .3, .24], [w, .48], [.1, .48]].map(([x, y]) => [x * k, y]); if (left) pts.reverse(); b.at(0, 0, -.05, () => b.poly(pts, .12, c, { b: .02 })); b.at(k * (w / 2 + .12), .12, .07, () => b.text(s, .36, .03, C.white, { b: 0 })); b.at(k * (w / 2 + .12), .12, -.05, PI, () => b.text(s, .36, .03, C.white, { b: 0 })); }); });
   });
   for (let i = 0; i < 5; i++) { const a = [1.28, 2.34, 3.66, 5.22, 5.72][i]; bench(b, Math.sin(a) * 9.6, Math.cos(a) * 9.6, a + PI); } for (const a of [.5, 2.6, 4.06, 5.02]) lamp(b, Math.sin(a) * 10.2, Math.cos(a) * 10.2);
-  for (const a of [1.06, 3.88, 5.47]) b.at(Math.sin(a) * 10, 0, Math.cos(a) * 10, a, () => planter(b, 0, 0, 2.6, .9, C.coral)); b.person(-7.6, 5.4, 2, { top: C.coral }); b.person(-7, 6.3, 3.4, { top: C.navy, arm: .5 });
+  for (const a of [1.06, 3.88, 5.47]) b.at(Math.sin(a) * 10, 0, Math.cos(a) * 10, a, () => planter(b, 0, 0, 2.6, .9, C.coral)); b.person(-8.1, 5.9, 2, { top: C.coral }); b.person(-7.4, 6.9, 3.4, { top: C.navy, arm: .5 });
 }
 
 export function start(b) {

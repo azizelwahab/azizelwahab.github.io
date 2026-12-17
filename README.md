@@ -13,7 +13,7 @@
 | `demos/` | The Uptime Monitor, SafeOps and SkyCast browser demos, always opened in `sandbox="allow-scripts allow-forms"` |
 | `Aziz_El_Wahab_CV.pdf` | The CV. **It contains a phone number**, so decide whether that should be public |
 
-The case studies are in `professional.html`. The architecture steps and demo links are in `main.js`, which the 3D city also reads: after changing it, run `npm run build:js` in `world-src`.
+The case studies are written in `world-src/pages/professional.py`, which writes `professional.html` (run `python3 world-src/pages/professional.py`). The architecture steps and demo links are in `main.js`, which the 3D city also reads: after changing it, run `npm run build:js` in `world-src`.
 
 ## What is real and what is simulated
 

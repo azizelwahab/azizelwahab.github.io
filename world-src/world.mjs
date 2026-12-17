@@ -131,7 +131,7 @@ export function build(renderer, city, textures, q) {
 
   // Sea
   const seaU = { uTime: U.time, uSd: { value: sd }, uTex: { value: new T.Vector3(tx.x0, tx.z0, tx.size) }, uDeep: { value: new T.Color() }, uShal: { value: new T.Color() }, uFog: { value: new T.Color() }, uSun: { value: new T.Color() }, uDir: { value: SUN }, uFogR: { value: new T.Vector2() }, uNight: U.night };
-  const sea = new T.Mesh(new T.PlaneGeometry(900, 900, 1, 1).rotateX(-Math.PI / 2), new T.ShaderMaterial({ uniforms: seaU, vertexShader: 'varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: `
+  const sea = new T.Mesh(new T.PlaneGeometry(2600, 2600, 1, 1).rotateX(-Math.PI / 2), new T.ShaderMaterial({ uniforms: seaU, vertexShader: 'varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: `
     varying vec3 vW; uniform float uTime, uNight; uniform sampler2D uSd; uniform vec3 uTex, uDeep, uShal, uFog, uSun, uDir; uniform vec2 uFogR;
     float h(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
     float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
@@ -151,7 +151,7 @@ export function build(renderer, city, textures, q) {
     }` })); sea.position.y = 0; scene.add(sea);
 
   const skyU = { uTop: { value: new T.Color() }, uFog: { value: new T.Color() }, uSun: { value: new T.Color() }, uDir: { value: SUN }, uNight: U.night };
-  const dome = new T.Mesh(new T.SphereGeometry(420, 24, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, uniforms: skyU, vertexShader: 'varying vec3 vD; void main() { vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `varying vec3 vD; uniform vec3 uTop, uFog, uSun, uDir; uniform float uNight; float h(vec3 p) { return fract(sin(dot(p, vec3(12.9, 78.2, 37.7))) * 43758.5); } void main() { float y = max(0., vD.y); vec3 c = mix(uFog, uTop, smoothstep(0., .26, y)); c += uSun * pow(max(0., dot(normalize(vD), uDir)), 90.) * .25; c += step(.9975, h(floor(vD * 130.))) * uNight * smoothstep(.1, .5, y) * .7; gl_FragColor = vec4(c, 1.);
+  const dome = new T.Mesh(new T.SphereGeometry(1100, 24, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, uniforms: skyU, vertexShader: 'varying vec3 vD; void main() { vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `varying vec3 vD; uniform vec3 uTop, uFog, uSun, uDir; uniform float uNight; float h(vec3 p) { return fract(sin(dot(p, vec3(12.9, 78.2, 37.7))) * 43758.5); } void main() { float y = max(0., vD.y); vec3 c = mix(uFog, uTop, smoothstep(0., .26, y)); c += uSun * pow(max(0., dot(normalize(vD), uDir)), 90.) * .25; c += step(.9975, h(floor(vD * 130.))) * uNight * smoothstep(.1, .5, y) * .7; gl_FragColor = vec4(c, 1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     }` })); scene.add(dome);
@@ -257,7 +257,7 @@ export function build(renderer, city, textures, q) {
     for (const k of ['si', 'hi', 'n', 'near', 'far']) { const m = lerp(A[k], B[k], D.t); let v = 0; for (const id in MOODS) { const c = MOODS[id][k], o = own(id); v += live.mix[id] * (id === 'pixel' ? c : k === 'n' ? lerp(m, Math.max(m, c), o) : lerp(m, m * clamp(c / G[k], .3, 1.6), o)); } base[k] = hardDay ? v : lerp(base[k], v, ease(dt, 2.4)); now[k] = base[k]; }
     // Weather on top: clouds take the sun down, rain and fog close the view in
     const veil = clamp(wx.cloud * .8 + wx.fog * .3, 0, 1), lum = Math.max(.12, (now.f.r + now.f.g + now.f.b) / 2.1); now.si *= (1 - veil * .7) * (1 - wx.rain * .45); now.hi *= (1 + veil * .3) * (1 - wx.rain * .4 * (1 - now.n * .6)); now.s.lerp(K.copy(GREY), veil * .6); now.f.lerp(K.copy(GREY).multiplyScalar(lum), veil * .85); now.t.lerp(K.copy(GREYTOP).multiplyScalar(lum), veil * .88); now.k.lerp(K.copy(GREY).multiplyScalar(Math.max(.4, lum)), veil * .5 + wx.rain * .25); now.g.lerp(K.copy(GREYTOP), wx.rain * .5); now.deep.lerp(K.copy(GREYTOP).multiplyScalar(.28 * lum), veil * .5); now.n = Math.max(now.n, veil * .34, wx.storm * .5);
-    const shut = clamp(wx.fog + wx.rain * .6 + wx.snow * .5, 0, 1); now.near = lerp(now.near, 12, shut); now.far = lerp(now.far, 74, shut);
+    const shut = clamp(wx.fog + wx.rain * .6 + wx.snow * .5, 0, 1); now.near = lerp(now.near, 10, shut); now.far = lerp(now.far, lerp(74, 60, wx.fog), shut);
     flash = Math.max(0, flash - dt * 3.2); if (wx.storm > .4 && !still && (nextFlash -= dt) < 0) { flash = 1; nextFlash = 6 + Math.random() * 7; } now.hi += flash * 1.1;
     U.wet.value = Math.max(wx.rain, live.mix.skycast * live.local * .55); U.snow.value = wx.snow; U.cloud.value = wx.cloud * (1 - now.n * .6); U.wind.value = .55 + wx.wind * 3.4;
     { const d = clamp(D.sun, 0, 1), up = D.a === 'night' && D.b === 'night', x = Math.PI * d; if (up) sunTo.set(-.42, .74, .5); else sunTo.set(Math.cos(x) * .95, .34 + Math.sin(x) * .62, .34 + Math.sin(x) * .22); SUN.lerp(sunTo.normalize(), kd).normalize(); }

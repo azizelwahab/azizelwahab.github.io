@@ -8,6 +8,7 @@ export const USUAL = { rise: 375, set: 1095 }; // 6:15 and 18:15, used when the 
 
 // Which two looks to blend for a minute of the day, how far between them, where the sun is (0 sunrise, 1 sunset), and the name to show
 export function dayState(min, rise = USUAL.rise, set = USUAL.set) {
+  if (min < rise - 62 && min + 1440 < set + 62) min += 1440; // a sunset after midnight
   const at = PHASES.map(([n, f]) => [n, f(rise, set)]), last = at.length - 1, sun = (min - rise) / (set - rise); let a = 'night', b = 'night', t = 0;
   if (min >= at[0][1] && min < at[last][1]) for (let i = 0; i < last; i++) if (min >= at[i][1] && min < at[i + 1][1]) { a = at[i][0]; b = at[i + 1][0]; t = (min - at[i][1]) / (at[i + 1][1] - at[i][1]); t = t * t * (3 - 2 * t); }
   return { a, b, t, sun, name: t < .5 ? a : b };
@@ -43,8 +44,8 @@ async function get(url, ms = 8000) {
 export async function fetchWeather(lat, lon, ms) {
   const q = new URLSearchParams({ latitude: lat.toFixed(2), longitude: lon.toFixed(2), current: 'temperature_2m,weather_code,cloud_cover,wind_speed_10m,is_day', daily: 'sunrise,sunset', forecast_days: '1', timezone: 'auto' }), d = await get('https://api.open-meteo.com/v1/forecast?' + q, ms), c = d?.current;
   if (!c || !num(c.temperature_2m) || !num(c.weather_code) || !num(c.cloud_cover) || !num(c.wind_speed_10m) || Math.abs(c.temperature_2m) > 75 || c.cloud_cover < 0 || c.cloud_cover > 100 || c.wind_speed_10m < 0) throw new SkyError('bad', 'The weather service sent incomplete data.');
-  const hm = (s) => { const m = /T(\d\d):(\d\d)/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; }, rise = hm(d.daily?.sunrise?.[0]), set = hm(d.daily?.sunset?.[0]); let tz = d.timezone; try { clock(tz); } catch { tz = null; }
-  return { temp: Math.round(c.temperature_2m), wind: Math.round(c.wind_speed_10m), cover: c.cloud_cover, ...fromCode(c.weather_code, c.cloud_cover, c.wind_speed_10m), code: c.weather_code, tz, rise: rise && set && set - rise > 120 ? rise : null, set: rise && set && set - rise > 120 ? set : null, at: Date.now() };
+  const hm = (s) => { const m = /T(\d\d):(\d\d)/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; }, rise = hm(d.daily?.sunrise?.[0]), set = hm(d.daily?.sunset?.[0]); let [r, s] = [rise, set]; if (rise !== null && set !== null) { if (s < r) s += 1440; if (s - r < 120 || s - r > 1320) [r, s] = c.is_day ? [-120, 1560] : [null, null]; } const dark = rise !== null && set !== null && r === null; let tz = d.timezone; try { clock(tz); } catch { tz = null; }
+  return { temp: Math.round(c.temperature_2m), wind: Math.round(c.wind_speed_10m), cover: c.cloud_cover, ...fromCode(c.weather_code, c.cloud_cover, c.wind_speed_10m), code: c.weather_code, tz, rise: rise === null || set === null ? null : r, set: rise === null || set === null ? null : s, dark, at: Date.now() };
 }
 export async function findCity(name) {
   name = name.trim().slice(0, 80); if (name.length < 2) throw new SkyError('city', 'Type at least two letters of a city.'); const d = await get('https://geocoding-api.open-meteo.com/v1/search?' + new URLSearchParams({ name, count: '5', language: 'en' })), list = (Array.isArray(d?.results) ? d.results : []).filter((r) => num(r.latitude) && num(r.longitude) && typeof r.name === 'string');

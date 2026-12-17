@@ -13,7 +13,7 @@ const PROJECTS = {
       ['Schedule', 'PostgreSQL holds every monitor’s settings. A scheduler copies them into Redis and repairs any difference every 30 seconds.', 'If Redis loses its schedules, they are rebuilt from PostgreSQL.', 'src/queues/monitors.js'],
       ['Check', 'A worker requests the address with a time limit. It looks up the real IP address first and refuses private networks.', 'A site that never answers ends as a timeout, and that counts as a failed check.', 'src/utils/ssrf.js'],
       ['Count', 'The result is saved in MongoDB. Then the monitor’s row is locked in PostgreSQL while failures are counted.', 'If the worker crashes after saving, the job runs again and reuses the saved result.', 'src/repositories/incidents.js'],
-      ['Open', 'The third failure in a row opens an incident. The alert to send is written in the same transaction.', 'Both are saved or neither is, so an incident can’t exist without its alert.', 'src/repositories/alertCapture.js'],
+      ['Open', 'The third failure in a row opens an incident. The alert to send is written in the same transaction.', 'Both are saved or neither is, so with alerts switched on, an incident can’t lose its alert here.', 'src/repositories/alertCapture.js'],
       ['Deliver', 'A dispatcher picks up waiting alerts and hands them to a queue that sends an email or a signed webhook.', 'This is the weak point. It stops after four tries, so a long outage can still lose an alert.', 'src/repositories/alertOutbox.js'],
     ],
     notes: [
@@ -50,15 +50,15 @@ const PROJECTS = {
     note: 'Live weather depends on Open-Meteo being available. Places saved inside this demo are forgotten when it closes.',
     flowTitle: 'From city name to forecast',
     steps: [
-      ['Validate', 'The server checks the city name or coordinates before anything else happens.', 'Bad input gets a clear message and never reaches the weather service.', 'src/validation.js'],
-      ['Limit', 'Each visitor can make 60 requests a minute.', 'Past that, the server answers “too many requests” and says how long to wait.', 'src/rateLimit.js'],
-      ['Cache', 'A forecast is kept for 10 minutes. Identical requests at the same moment share one call.', 'If a refresh fails, the older forecast is served for up to an hour instead of an error.', 'src/cache.js'],
+      ['Limit', 'First, each visitor can make 60 requests a minute.', 'Past that, the server answers “too many requests” and says how long to wait.', 'src/rateLimit.js'],
+      ['Validate', 'Then the server checks the city name or coordinates.', 'Bad input gets a clear message and never reaches the weather service.', 'src/validation.js'],
+      ['Cache', 'A forecast is kept for 10 minutes. Identical requests at the same moment share one call.', 'If a refresh fails, the last good forecast is served instead of an error.', 'src/cache.js'],
       ['Request', 'On a cache miss, the server asks Open-Meteo, with an 8-second limit.', 'A slow or broken reply becomes its own error type, so the cause isn’t hidden.', 'src/weatherService.js'],
       ['Answer', 'The browser gets the forecast, or an error that says what went wrong.', 'Unknown city, too many requests, service down and service slow each get their own status.', 'src/app.js'],
     ],
     notes: [
       ['Why put a server in the middle?', 'It gives one place to check input, share cached answers and limit abuse. The browser never talks to the weather service directly.'],
-      ['Why serve an old forecast?', 'A forecast from half an hour ago is more useful than an error page. Past an hour it’s thrown away.'],
+      ['Why serve an old forecast?', 'A forecast from half an hour ago is more useful than an error page. There’s a gap, though: in a long outage the server has no firm age limit on it yet.'],
       ['What is simulated?', 'When live weather fails, the demo shows sample data with a label. It is never presented as live.'],
     ],
   },
@@ -72,7 +72,7 @@ const PROJECTS = {
     steps: [
       ['Plan', 'A planner creates an event with a date and a total budget.', 'Past events can’t take new bookings.', 'src/models/Event.java'],
       ['Budget', 'Every expense is checked against what’s left, and against a suggested share for its category.', 'An expense that doesn’t fit is refused, unless the planner chooses to go over.', 'src/services/BudgetEngine.java'],
-      ['Book', 'Booking a vendor reserves the date and records the price as an expense.', 'A blocked date, a removed service or a duplicate booking is stopped with its own error.', 'src/services/BookingService.java'],
+      ['Book', 'Booking a vendor reserves the date and records the price as an expense.', 'A blocked date, a removed service or a duplicate booking is refused, with a message that says why.', 'src/services/BookingService.java'],
       ['Pay', 'A pretend card payment is checked and produces a one-page PDF receipt.', 'An invalid card number is rejected. No real money ever moves.', 'src/services/PaymentGatewayService.java'],
       ['Save', 'Data is written to a temporary file, then swapped into place.', 'A crash while saving leaves the last good file untouched.', 'src/services/DataManager.java'],
     ],

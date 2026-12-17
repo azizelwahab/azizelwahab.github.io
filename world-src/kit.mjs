@@ -87,7 +87,7 @@ export class Build {
   // People: small, simple and the same family everywhere.
   person(x, z, ry, o = {}) {
     return this.at(x, 0, z, ry, () => {
-      const skin = ['#c98d63', '#a86b45', '#8b5636', '#dba878'][Math.floor(this.rand() * 4)], top = o.top || C.coral, leg = o.leg || '#2d3f4b';
+      this.round(0, 0, .3); const skin = ['#c98d63', '#a86b45', '#8b5636', '#dba878'][Math.floor(this.rand() * 4)], top = o.top || C.coral, leg = o.leg || '#2d3f4b';
       this.cyl(-.11, 0, 0, .1, .52, leg, { seg: 7, b: .02 }).cyl(.11, 0, 0, .1, .52, leg, { seg: 7, b: .02 });
       this.lathe(0, .48, 0, [[0, 0], [.24, 0], [.27, .25], [.2, .58], [.09, .66], [0, .66]], top, { seg: 9, smooth: true });
       const arm = o.arm ?? .3; for (const s of [-1, 1]) this.beam([s * .22, 1.04, 0], [s * (.32 + (s > 0 ? arm * .3 : 0)), s > 0 ? .7 + arm : .7, s > 0 ? arm * .9 : .05], .07, top, { seg: 6 });

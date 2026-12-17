@@ -43,7 +43,7 @@
    [
     "Open",
     "The third failure in a row opens an incident. The alert to send is written in the same transaction.",
-    "Both are saved or neither is, so an incident can’t exist without its alert.",
+    "Both are saved or neither is, so with alerts switched on, an incident can’t lose its alert here.",
     "src/repositories/alertCapture.js"
    ],
    [
@@ -158,21 +158,21 @@
   "flowTitle": "From city name to forecast",
   "steps": [
    [
-    "Validate",
-    "The server checks the city name or coordinates before anything else happens.",
-    "Bad input gets a clear message and never reaches the weather service.",
-    "src/validation.js"
-   ],
-   [
     "Limit",
-    "Each visitor can make 60 requests a minute.",
+    "First, each visitor can make 60 requests a minute.",
     "Past that, the server answers “too many requests” and says how long to wait.",
     "src/rateLimit.js"
    ],
    [
+    "Validate",
+    "Then the server checks the city name or coordinates.",
+    "Bad input gets a clear message and never reaches the weather service.",
+    "src/validation.js"
+   ],
+   [
     "Cache",
     "A forecast is kept for 10 minutes. Identical requests at the same moment share one call.",
-    "If a refresh fails, the older forecast is served for up to an hour instead of an error.",
+    "If a refresh fails, the last good forecast is served instead of an error.",
     "src/cache.js"
    ],
    [
@@ -195,7 +195,7 @@
    ],
    [
     "Why serve an old forecast?",
-    "A forecast from half an hour ago is more useful than an error page. Past an hour it’s thrown away."
+    "A forecast from half an hour ago is more useful than an error page. There’s a gap, though: in a long outage the server has no firm age limit on it yet."
    ],
    [
     "What is simulated?",
@@ -238,7 +238,7 @@
    [
     "Book",
     "Booking a vendor reserves the date and records the price as an expense.",
-    "A blocked date, a removed service or a duplicate booking is stopped with its own error.",
+    "A blocked date, a removed service or a duplicate booking is refused, with a message that says why.",
     "src/services/BookingService.java"
    ],
    [
