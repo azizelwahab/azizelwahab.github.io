@@ -6,10 +6,11 @@
 
 | Page | What it is |
 |---|---|
-| `index.html`, `gate.css`, `gate.js` | Welcome page with two ways in. Loads no 3D code. Old links such as `/#work` go to the portfolio |
+| `index.html`, `gate.css`, `gate.js` | Opening title, then the welcome page with two ways in. The title plays once per visit. Loads no 3D code. Old links such as `/#work` go to the portfolio |
 | `professional.html`, `pro.css`, `main.js` | The portfolio: five case studies, architecture explorer, skills, experience, contact |
 | `explore-3d.html`, `world.css`, `world.js`, `world/` | Backend City, the drivable 3D island. Source, build steps and tests: `world-src/README.md` |
 | `portfolio-v3.html`, `classic.html`, `explore-3d-v1.html` | Earlier versions, kept working |
+| `sound/` | Original music and effects, made for this site. Off until someone asks. Details: `world-src/sound/README.md` |
 | `demos/` | The Uptime Monitor, SafeOps and SkyCast browser demos, always opened in `sandbox="allow-scripts allow-forms"` |
 | `Aziz_El_Wahab_CV.pdf` | The CV. **It contains a phone number**, so decide whether that should be public |
 

@@ -1,4 +1,4 @@
-Backend City uses these open-source parts. Every 3D model, texture, sign and colour in it was made for this site in code (world-src).
+Backend City uses these open-source parts. Every 3D model, texture, sign and colour in it was made for this site in code (world-src). So was all the music and every sound (world-src/sound/make.py): nothing is sampled or borrowed, so no audio licence or credit is needed.
 
 ======================================================================
 three 0.187.0: 3D engine, bundled in world.js

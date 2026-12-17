@@ -13,10 +13,13 @@ The source of `explore-3d.html`. The website doesn't need this folder to run and
 | `sky.mjs` | Time of day, time zones, weather codes and the weather service. Pure logic, no drawing |
 | `map.mjs` | Draws the island map and the small map from the real land and road data |
 | `app.mjs` | Keys, touch, project panels, demos, map, fast travel, time and weather, fallback |
+| `sound.mjs`, `audio.mjs`, `sound/` | The sound engine, what the city sounds like, and the script that makes every sound |
+| `gate.mjs` | The welcome page and its opening title. Built into `gate.js` |
 | `pages/professional.py` | Holds the case-study text and writes `professional.html` |
 | `gate.py`, `gate-views.json` | Renders the welcome page's pictures from the 3D city, and with `--places` the five district drawings |
 | `test.py` | Drives the real page in a browser and checks it |
 | `test_gate.py` | Checks the welcome page, every route and the professional portfolio |
+| `test_audio.py` | Checks sound and the opening title with the browser's real audio engine |
 | `test_v4.py` | Checks boost, roads, map, fast travel, time, weather (with mocked answers) and how they work together |
 
 Project text comes from `main.js` (the professional portfolio), through `src-data.mjs`. Change it there once, then run `npm run build:js`.
