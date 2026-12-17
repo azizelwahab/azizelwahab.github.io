@@ -163,6 +163,8 @@ with sync_playwright() as p:
         for f, s in (("city.openMap()", '#map'), ("document.querySelector('#now').click()", '#skybox')):
             J(g, f); g.wait_for_timeout(350); r = J(g, "(s)=>{const d=document.querySelector(s),r=d.getBoundingClientRect(),x=d.querySelector('.x').getBoundingClientRect();return [d.open,r.left>=0,r.right<=innerWidth+1,r.top>=0,r.bottom<=innerHeight+1,x.height>=44,d.scrollWidth<=d.clientWidth+1]}", s); ok(f'{w}x{h}: {s[1:]} fits', all(r), r); J(g, f"document.querySelector('{s}').close()")
         g.context.close()
+    for w, h in ((900, 560), (1000, 640), (1100, 620), (1180, 700)):
+        g = page(w, h, go=False); g.click('#go', timeout=5000); ok(f'{w}x{h}: nothing invisible covers Start driving', J(g, "city.mode") == 'drive'); g.context.close()
     if os.environ.get('AXE'):
         g = page()
         for what, pre in (('driving', SPAWN), ('map', 'city.openMap()'), ('time and weather', "city.mapBox.close();document.querySelector('#now').click()")): J(g, pre); g.wait_for_timeout(400); g.add_script_tag(path=os.environ['AXE']); r = J(g, "axe.run({iframes:false}).then(r=>r.violations.map(v=>v.id+': '+v.nodes.map(n=>n.target).join(' ')))"); ok(f'axe: {what}', not r, r)
