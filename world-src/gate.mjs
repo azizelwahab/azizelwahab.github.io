@@ -61,8 +61,8 @@ const T0 = .2, T1 = 1.5, depth = (t) => { const u = Math.min(1, Math.max(0, (t -
   function open(again) {
     title.on = true; title.run++; root.classList.add('title'); root.classList.remove('flying'); x = goal = .5; px = sx = 0; draw(); pose(); for (const e of CUT) e.inert = true; if (again) scrollTo(0, 0); Sound.load('whoosh'); requestAnimationFrame(() => root.classList.add('lit')); if (again) $('enter').focus({ preventScroll: true }); clearTimeout(idle); idle = setTimeout(() => leave('wait'), again ? 12000 : 7500);
   }
-  async function leave(how) { // 'sound', 'muted', 'skip', or 'wait' when nobody chose
-    if (!title.on || title.going) return; title.going = true; clearTimeout(idle); const keyed = how !== 'wait' && $('title').contains(document.activeElement) && document.activeElement.matches(':focus-visible'); if (how === 'muted' || how === 'skip') Sound.mute(); try { sessionStorage.setItem('intro', '1'); } catch {}
+  async function leave(how) { // 'sound', 'skip', or 'wait' when nobody chose
+    if (!title.on || title.going) return; title.going = true; clearTimeout(idle); const keyed = how !== 'wait' && $('title').contains(document.activeElement) && document.activeElement.matches(':focus-visible'); try { sessionStorage.setItem('intro', '1'); } catch {}
     let wait = 0; title.sound = null; if (how === 'sound') { const buf = await Promise.race([Promise.all([Sound.enable(), Sound.load('whoosh')]).then(([yes, b]) => yes && b), new Promise((r) => setTimeout(() => r(null), 450))]); title.buf = buf; wait = buf ? .1 : 0; }
     // The movement starts first. Its true start time then places the sound, so a slow first frame can't pull them apart.
     const follow = (a) => a.ready.then(() => { const c = Sound.ctx, buf = title.buf, zero = a.startTime + wait * 1000, late = (zero - document.timeline.currentTime) / 1000; title.began = zero; title.buf = null; if (!buf || !c) return; const heard = Math.min(.15, c.outputLatency || c.baseLatency || 0), at = c.currentTime + late - heard, cut = Math.max(0, c.currentTime + .01 - at), [n] = Sound.source(buf, { gain: .9 }); n.start(at + cut, buf.lead + cut + (calm.matches ? T1 - .2 : 0)); title.sound = { at, heard, cut }; }).catch(() => {});
@@ -74,9 +74,8 @@ const T0 = .2, T1 = 1.5, depth = (t) => { const u = Math.min(1, Math.max(0, (t -
     for (const e of scenes) { const K = []; for (let j = 0; j <= N; j++) { const d = depth(j / N * D); K.push({ transform: `translateY(${((1 - d) * 11).toFixed(2)}%) scale(${(1 + (1 - d) * .2).toFixed(4)})` }); } title.anims.push(e.animate(K, opt)); } // the world comes up to meet it
     follow(title.anims[0]); title.anims[0].onfinish = () => { for (const a of title.anims) a.cancel(); land(); };
   }
-  $('enter').onclick = () => leave('sound'); $('quiet').onclick = () => leave('muted'); $('skip').onclick = () => leave('skip'); addEventListener('keydown', (e) => { if (e.key === 'Escape' && title.on) leave('skip'); }); document.querySelector('.skip').addEventListener('click', () => { if (title.on) leave('skip'); });
+  $('enter').onclick = () => leave('sound'); $('skip').onclick = () => leave('skip'); addEventListener('keydown', (e) => { if (e.key === 'Escape' && title.on) leave('skip'); }); document.querySelector('.skip').addEventListener('click', () => { if (title.on) leave('skip'); });
   addEventListener('resize', () => { if (title.on && !title.going) pose(); }); $('replay').onclick = () => { if (!title.on) open(true); };
-  const snd = $('mute'); Sound.watch(() => { const on = Sound.on || Sound.wanted && !Sound.broken; snd.setAttribute('aria-pressed', on); snd.querySelector('span').textContent = on ? 'Mute sound' : 'Enable sound'; snd.hidden = Sound.broken; }); snd.onclick = async () => { if (Sound.on || Sound.wanted) return Sound.mute(); if (await Sound.enable()) Sound.play('good', { gain: .5 }); };
   if (new URLSearchParams(location.search).has('test')) window.gate = { title, depth, leave, open, Sound, words, T1 };
   addEventListener('pageshow', (e) => { if (e.persisted && title.on) { title.going = false; for (const a of title.anims) a.cancel(); } });
 

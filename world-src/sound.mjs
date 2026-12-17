@@ -1,29 +1,28 @@
-// The sound system both pages share. Silent until someone asks for sound. Nothing here can stop the page from working.
-// "On" lasts for this visit only (sessionStorage), so every new visit starts muted. Only the two volumes are remembered.
+// The sound system both pages share. It is always on, and there is no switch for it on the page.
+// Browsers only let sound start after a click, a tap or a key press, so that is when it begins. Nothing here can stop the page from working.
 import LV from './sound/levels.json';
-const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, read = (s, k) => { try { return s()[k]; } catch { return null; } }, write = (s, k, v) => { try { s()[k] = v; } catch {} }, S = () => sessionStorage, L = () => localStorage;
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 const MARK = .05, HEAD = .2; // one-shot files start with a click nobody hears: finding it cancels out each browser's decoder delay
 const AC = globalThis.AudioContext || globalThis.webkitAudioContext, subs = new Set(), hushes = new Set(), files = new Map(), layers = [];
 let ctx = null, out, music, fx, duckM, duckF, sleep = 0, broken = !AC; const vol = { music: .7, fx: .8 };
-try { const v = JSON.parse(read(L, 'volume')); for (const k of ['music', 'fx']) if (typeof v?.[k] === 'number') vol[k] = clamp(v[k]); } catch {}
 const level = (v) => v ** 1.7, ramp = (p, v, tau = .08) => { if (ctx) { p.cancelScheduledValues(ctx.currentTime); p.setTargetAtTime(v, ctx.currentTime, tau); } };
 
 export const Sound = {
-  on: false, vol, get ctx() { return ctx; }, get broken() { return broken; }, get wanted() { return read(S, 'sound') === 'on'; }, get running() { return !!ctx && ctx.state === 'running'; }, layers, files, hushes,
+  on: false, vol, get ctx() { return ctx; }, get broken() { return broken; }, wanted: true, get running() { return !!ctx && ctx.state === 'running'; }, layers, files, hushes,
   nodes: () => ({ out, music, fx, duckM, duckF }), watch: (f) => { subs.add(f); f(); },
   // Must be called from a click, tap or key press. Resolves to false if the browser says no.
   async enable() {
     if (broken) return false; try {
       if (!ctx) { try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch {} ctx = new AC({ latencyHint: 'interactive' }); const lim = ctx.createDynamicsCompressor(); Object.assign(lim.threshold, { value: -9 }); lim.ratio.value = 12; lim.knee.value = 6; lim.attack.value = .003; lim.release.value = .22; out = ctx.createGain(); out.gain.value = 0; out.connect(lim).connect(ctx.destination); [music, fx, duckM, duckF] = [0, 0, 0, 0].map(() => ctx.createGain()); music.gain.value = level(vol.music); fx.gain.value = level(vol.fx); music.connect(duckM).connect(out); fx.connect(duckF).connect(out); Sound.duck(); for (const e of ['pointerup', 'keydown']) addEventListener(e, () => { if (Sound.on && !Sound.running && ![...hushes].some((h) => h !== 'panel')) ctx.resume().catch(() => {}); }); } // a phone call can stop the sound: the next touch brings it back
-      clearTimeout(sleep); Sound.on = true; write(S, 'sound', 'on'); if (![...hushes].some((h) => h !== 'panel')) { await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 400))]); ramp(out.gain, 1, .12); } tell(); return ctx.state === 'running';
+      clearTimeout(sleep); Sound.on = Sound.wanted = true; if (![...hushes].some((h) => h !== 'panel')) { await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 400))]); ramp(out.gain, 1, .12); } tell(); return ctx.state === 'running';
     } catch (e) { broken = true; Sound.on = false; tell(); return false; }
   },
-  mute() { Sound.on = false; write(S, 'sound', 'off'); if (ctx) { ramp(out.gain, 0, .05); clearTimeout(sleep); sleep = setTimeout(() => { if (!Sound.on) ctx.suspend().catch(() => {}); }, 400); } tell(); },
-  volume(k, v) { vol[k] = clamp(+v || 0); write(L, 'volume', JSON.stringify(vol)); if (ctx) ramp((k === 'music' ? music : fx).gain, level(vol[k]), .04); tell(); },
+  stop() { Sound.on = Sound.wanted = false; // only for the simple version, which has no world to hear
+    if (ctx) { ramp(out.gain, 0, .05); clearTimeout(sleep); sleep = setTimeout(() => { if (!Sound.on) ctx.suspend().catch(() => {}); }, 400); } tell(); },
   // Reasons to be quiet: 'panel' turns things down; 'hidden', 'game' and 'leave' stop the sound completely, then bring it back
   hush(why, yes) { if (yes === hushes.has(why)) return; yes ? hushes.add(why) : hushes.delete(why); if (!ctx) return; Sound.duck(); const stop = [...hushes].some((h) => h !== 'panel'); clearTimeout(sleep); if (stop) { ramp(out.gain, 0, .05); sleep = setTimeout(() => ctx.suspend().catch(() => {}), 260); } else if (Sound.on) ctx.resume().then(() => ramp(out.gain, 1, .25)).catch(() => {}); },
   duck() { const p = hushes.has('panel'); ramp(duckM.gain, p ? .4 : 1, .25); ramp(duckF.gain, p ? .25 : 1, .2); },
-  // Sound was on when the last page closed: wait for the first touch or key here, then carry on
+  // Start with the first touch or key. Coming straight from the welcome page, try at once
   carry(now) { if (!Sound.wanted || Sound.on || broken) return; const EV = ['pointerup', 'keydown', 'click'], go = () => { if (Sound.running || !Sound.wanted) return off(); Sound.enable().then((r) => r && off()); }, off = () => EV.forEach((e) => removeEventListener(e, go, true)); EV.forEach((e) => addEventListener(e, go, true)); if (now) Sound.enable().then((r) => r && off()); tell(); },
   // Files are fetched when first needed and can be decoded before anyone clicks
   load(name) { if (!files.has(name)) files.set(name, (async () => { const r = await fetch(`sound/${name}.mp3`); if (!r.ok) throw 0; const raw = await r.arrayBuffer(), dec = ctx || new (globalThis.OfflineAudioContext || globalThis.webkitOfflineAudioContext)(2, 1, 44100), b = await new Promise((ok, no) => { const q = dec.decodeAudioData(raw, ok, no); q?.catch?.(no); }); if (name === 'fx' || name === 'whoosh') { const d = b.getChannelData(0); let i = 0; while (i < b.sampleRate * .19 && Math.abs(d[i]) < .3) i++; b.lead = (i < b.sampleRate * .19 ? i / b.sampleRate - MARK : 0) + HEAD; } return b; })().catch(() => { setTimeout(() => files.delete(name), 20000); return null; })); return files.get(name); },

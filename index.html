@@ -52,7 +52,7 @@ else try { if (!sessionStorage.getItem('intro') && !(document.referrer && new UR
   </div>
   <section id="title" aria-label="Introduction">
     <p>Backend Developer · Creative Technologist</p>
-    <div><button id="enter" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path class="w" d="M15.8 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="x" hidden d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Enter with Sound</button><button id="quiet" type="button">Continue Muted</button></div>
+    <div><button id="enter" type="button">Enter</button></div>
     <button id="skip" type="button">Skip Intro</button>
   </section>
   <div id="choose" tabindex="-1">
@@ -69,7 +69,7 @@ else try { if (!sessionStorage.getItem('intro') && !(document.referrer && new UR
       <a class="go" id="goCity" href="explore-3d.html">Enter Backend City</a>
     </section>
   </div>
-  <div id="tools"><button id="mute" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path class="w" d="M15.8 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Enable sound</span></button><button id="replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay intro</span></button></div>
+  <div id="tools"><button id="replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay intro</span></button></div>
 </main>
 <script src="gate.js" defer onerror="document.documentElement.classList.remove('title')"></script>
 </body>

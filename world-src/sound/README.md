@@ -9,17 +9,17 @@ The music is at 84 beats a minute in D Dorian, over an eight-beat keherwa groove
 | File | What | Loads |
 |---|---|---|
 | `whoosh` | The opening move | With the opening title |
-| `island`, `sea`, `engine`, `fx` | Main music, shore and birds, truck, all short effects | When someone turns sound on |
+| `island`, `sea`, `engine`, `fx` | Main music, shore and birds, truck, all short effects | With the first click, tap or key in the city |
 | `uptime`, `safeops`, `skycast`, `budgify` | District ambience | On the way to that district |
 | `portal` | Fantasy layer for PixelQuest 3D | Near the portal |
 | `wind`, `rain`, `night`, `turbo`, `chains` | Weather, crickets, boost rush, truck chains | When first needed |
 
 ## How it behaves
-- Every visit starts muted. No audio engine exists and no sound file except the small whoosh is fetched until someone asks for sound.
-- "On" lasts for the visit (`sessionStorage`). Only the two volume levels are remembered (`localStorage`).
-- A project panel turns music and effects down. PixelQuest 3D, a hidden tab and leaving the page stop the sound completely, and it returns only if it was on.
+- Sound is always on in the intro and the city, and the page has no switch for it. Browsers only allow audio after a click, a tap or a key press, so that is when it starts. Before that, only the small whoosh file is fetched.
+- Nothing about sound is stored.
+- A project panel turns music and effects down. PixelQuest 3D, a hidden tab and leaving the page stop the sound completely, and it returns afterwards.
 - The professional portfolio has no audio code at all.
-- If audio can't run, the button says so or stays quiet, and everything else works.
+- If audio can't run, everything else still works.
 
 ## Code
 `sound.mjs` is the shared engine: volumes, limiter, fades, loading, loops. `audio.mjs` decides what the city sounds like. `gate.mjs` is the welcome page, and its `depth()` curve is the same one `make.py` uses to shape the whoosh.
