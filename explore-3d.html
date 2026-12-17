@@ -1,54 +1,71 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aziz El Wahab — Backend City · Interactive Portfolio</title>
-<meta name="description" content="Drive through Aziz El Wahab's interactive backend development portfolio: Uptime Monitor, SafeOps, SkyCast, Budgify and PixelQuest 3D. A computer science student in Karachi.">
-<meta name="theme-color" content="#102e45"><meta property="og:title" content="Aziz El Wahab — Backend City"><meta property="og:description" content="Five projects. One interactive 3D world. Explore Aziz's developer portfolio."><meta property="og:image" content="https://azizelwahab.github.io/img/social.png"><meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%230a52d5'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='27' font-weight='900' fill='white' text-anchor='middle'%3EAE%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="img/figtree.woff2"><link rel="stylesheet" href="world.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Backend City, by Aziz El Wahab</title>
+<meta name="description" content="Drive a Karachi courier truck around five backend and software projects by Aziz El Wahab, a computer science student looking for a backend internship.">
+<meta name="theme-color" content="#092b37">
+<meta property="og:title" content="Backend City, by Aziz El Wahab">
+<meta property="og:description" content="Five projects you can drive to, or open with one tap.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://azizelwahab.github.io/explore-3d.html">
+<meta property="og:image" content="https://azizelwahab.github.io/img/backend-city.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small 3D island at golden hour with five project districts joined by roads">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c313d'/%3E%3Ctext x='32' y='42' font-size='27' font-weight='900' fill='%23f6f2e8' text-anchor='middle' font-family='sans-serif'%3EAE%3C/text%3E%3Ccircle cx='53' cy='48' r='5' fill='%23ff7c52'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="img/figtree.woff2" crossorigin>
+<link rel="preload" as="fetch" href="world/city.bin" crossorigin>
+<link rel="stylesheet" href="world.css">
 </head>
-<body>
-<a href="#projectNavigation" class="skip">Skip interactive world to project list</a>
-<header class="topbar">
-  <a class="brand" href="index.html" aria-label="Aziz El Wahab, home"><span class="brandmark">AE<span class="accent">.</span></span><span class="brandwords"><strong>AZIZ EL WAHAB</strong><small>BACKEND CITY / PORTFOLIO</small></span></a>
-  <nav class="toplinks" aria-label="Main navigation"><span class="online"><span class="online-dot"></span>WORLD ONLINE</span><a href="index.html">Classic portfolio <span aria-hidden="true">↗</span></a><a href="Aziz_El_Wahab_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a><a class="contact-link" href="mailto:azizelwahab@gmail.com">LET'S TALK <span aria-hidden="true">↗</span></a></nav>
+<body class="loading">
+<a class="skip" href="#dock">Skip to the project list</a>
+<header>
+  <a id="brand" href="index.html" aria-label="Aziz El Wahab, home"><b>AE<i>.</i></b><span>Aziz El Wahab</span></a>
+  <nav aria-label="Main">
+    <a href="index.html">Portfolio</a>
+    <a class="wide" href="https://github.com/azizelwahab" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="wide" href="https://www.linkedin.com/in/aziz-el-wahab-8932a9297/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="Aziz_El_Wahab_CV.pdf" download>CV</a>
+    <a class="cta" href="mailto:azizelwahab@gmail.com">Email me</a>
+  </nav>
 </header>
-<main id="world" class="world">
-  <canvas id="scene" aria-label="Interactive 3D city with a drivable blue rover and five project stations"></canvas>
-  <div id="noWebGL" class="fallback" hidden><h2>Explore the projects below</h2><p>This device can't display the 3D city. Every project and demonstration is still accessible from the project list.</p></div>
-  <div id="stationLayer" class="station-layer" aria-label="3D world project markers"></div>
-  <section class="intro" aria-label="Welcome to Backend City">
-    <div class="micro"><span class="micro-dot"></span> INTERACTIVE PORTFOLIO — 2026</div>
-    <h1>Backend<br><em>City<span class="period">.</span></em></h1>
-    <p class="introduce">Hey, I'm <strong>Aziz El Wahab.</strong> I build APIs, investigate failures and turn ideas into working software.</p>
-    <p class="instruction">Drive the little rover around. Every stop is a project.</p>
-    <div class="intro-actions"><button id="startDrive" class="primary-action" type="button">START EXPLORING <span aria-hidden="true">→</span></button><a class="quiet-action" href="index.html">Skip the game ↗</a></div>
-    <div class="hero-stat"><span>BASED IN <strong>KARACHI, PK</strong></span><span>STATUS <strong>OPEN TO BACKEND INTERNSHIPS</strong></span></div>
+<main>
+  <canvas id="scene" tabindex="-1" role="img" aria-label="A 3D island with five project districts. Every project is also in the list below."></canvas>
+  <section id="intro" aria-labelledby="title">
+    <h1 id="title">Backend City</h1>
+    <p>I’m Aziz, a computer science student in Karachi looking for a backend internship. Each district is one of my projects. Drive there, or pick one from the list below.</p>
+    <div class="row"><button id="go" type="button">Start driving</button><a href="index.html">Read the normal portfolio</a></div>
   </section>
-  <section class="destinations" id="projectNavigation" aria-label="Explore five projects">
-    <div class="dest-heading"><span>THE DISTRICTS</span><span id="visitedCount">0 / 5 SEEN</span></div>
-    <p class="dest-sub">Choose a stop or drive there yourself.</p>
-    <div id="projectButtons" class="dest-buttons"></div>
-    <a class="browse-all" href="index.html#projects">READ ALL PROJECTS <span aria-hidden="true">↗</span></a>
+  <section id="flat" hidden aria-label="Projects">
+    <p id="why"></p><h2>Five projects</h2><div id="cards"></div>
   </section>
-  <div class="world-label" aria-hidden="true">AZIZ'S<br>WORLD<span>.</span></div>
-  <div class="world-footer"><span class="coords" id="locationText">HOME BASE · 0, 0</span><div class="control-guide" aria-label="Driving controls"><span><kbd>W A S D</kbd> DRIVE</span><span><kbd>SHIFT</kbd> BOOST</span><span><kbd>E</kbd> OPEN NEARBY</span><button id="resetCar" type="button">↺ RESET</button></div></div>
-  <div class="mobile-controls" aria-label="Touch driving controls"><button data-drive="forward" aria-label="Accelerate">↑</button><button data-drive="left" aria-label="Turn left">←</button><button data-drive="back" aria-label="Reverse">↓</button><button data-drive="right" aria-label="Turn right">→</button><button id="mobileInteract" class="touch-open" aria-label="Open nearby project">OPEN</button></div>
-  <button id="nearPrompt" class="near-prompt" hidden type="button"><span id="nearText">PRESS E TO EXPLORE</span> <strong>↗</strong></button>
+  <p id="status" role="status"></p>
+  <button id="open" type="button" hidden><kbd>E</kbd><span>Open <b id="openName"></b></span></button>
+  <div id="help" aria-hidden="true"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive</span><span><kbd>Shift</kbd> Boost</span><span><kbd>Space</kbd> Brake</span><span><kbd>R</kbd> Reset</span><span>Drag to look</span></div>
+  <nav id="projects" aria-label="Projects"><ul id="dock" tabindex="-1"></ul></nav>
+  <button id="reset" type="button" aria-label="Back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="boost" type="button" tabindex="-1" aria-hidden="true">Boost</button>
+  <div id="stick" aria-hidden="true"><i id="knob"></i></div>
+  <div id="load" aria-hidden="true"><b>AE<i>.</i></b><span><i id="bar"></i></span></div>
 </main>
-<div id="projectModal" class="modal-wrap" hidden>
-  <div class="modal-backdrop" data-dismiss="true"></div>
-  <section class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
-    <button id="closeModal" class="close-modal" type="button" aria-label="Close project">✕</button>
-    <div class="modal-index" id="modalIndex">01 / 05 — DISTRICT</div>
-    <h2 id="modalTitle">Project</h2><div id="modalStatus" class="modal-subtitle"></div>
-    <div class="modal-image-wrap"><img id="modalImage" alt="" loading="lazy"></div>
-    <div class="modal-main"><p id="modalDescription"></p><div class="stack-row" id="modalStack"></div><div id="modalNote" class="modal-note"></div>
-    <div class="modal-actions"><button id="demoOpen" class="action-blue" type="button">OPEN INTERACTIVE DEMO</button><a id="modalSource" class="action-outline" href="https://github.com/azizelwahab" target="_blank" rel="noopener noreferrer">VIEW PROJECT ↗</a><button id="demoClose" type="button" class="action-outline" hidden>STOP DEMO ✕</button></div></div>
-    <div id="demoArea" class="demo-area" hidden><div id="demoHelp" class="demo-help"></div><div id="demoMount"></div></div>
-  </section>
-</div>
+<dialog id="panel" aria-labelledby="pName">
+  <div class="sheet"><div class="top"><button id="pNext" type="button"></button><button id="pClose" type="button" aria-label="Close project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+  <div id="pScroll">
+    <h2 id="pName" tabindex="-1"></h2><p id="pSolves"></p>
+    <figure><img id="pImage" alt=""><figcaption id="pCaption"></figcaption></figure>
+    <div class="row"><button id="pRun" type="button"></button><a id="pLink" target="_blank" rel="noopener noreferrer"></a></div>
+    <p id="pAbout"></p><ul id="pChips" aria-label="Built with"></ul>
+    <p id="pNote"></p>
+    <h3 id="pFlowTitle"></h3><ol id="pSteps"></ol><div id="pNotes"></div>
+  </div></div>
+</dialog>
+<dialog id="demo" aria-labelledby="dName">
+  <div class="bar"><div><h2 id="dName"></h2><p id="dNote"></p></div><a id="dLink" target="_blank" rel="noopener noreferrer" hidden>Open on itch.io</a><button id="dFull" type="button">Full screen</button><button id="dClose" type="button">Close</button></div>
+  <div id="dBody"></div>
+</dialog>
+<noscript><p class="nojs">This page needs JavaScript. <a href="index.html">The normal portfolio</a> has all five projects.</p></noscript>
 <script src="world.js" defer></script>
 </body>
 </html>

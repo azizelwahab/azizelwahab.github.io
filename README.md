@@ -6,7 +6,8 @@
 
 - `index.html`, `style.css`, `main.js`: new editorial homepage with original systems illustration, five project cards, live project workflow selector, skills, experience, accessible contact actions and on-demand interactive previews.
 - `classic.html`: preserved v2.6 homepage. It remains accessible from the new footer; all of its prior dynamic workflow and demo functionality stays in its own HTML.
-- `explore-3d.html`, `world.js`, `world.css`: optional drivable WebGL experiment — Backend City. The 3D experience is **not required** to access projects; it may not run on all GPUs or browsers.
+- `explore-3d.html`, `world.js`, `world.css`, `world/`: Backend City 2.0, the drivable 3D island. Optional: every project is also on the homepage, and a simple version appears when 3D isn't available. Source, build steps and tests are in `world-src/README.md`.
+- `explore-3d-v1.html`, `world-v1.js`, `world-v1.css`: the earlier 3D page, kept unchanged apart from its file names.
 - `demos/`: the original Uptime Monitor, SafeOps and SkyCast HTML demos. Unchanged from v2.6, with the strict `allow-scripts allow-forms` iframe sandbox.
 - `img/`: original screenshots and licensed Figtree webfont, plus a new preview image at `img/social.png`.
 - `Aziz_El_Wahab_CV.pdf`: existing CV PDF; **contains personal contact information including a phone number**, so review before public deployment.
@@ -19,7 +20,7 @@
 - PixelQuest 3D loads the official itch.io WebGL embed `https://itch.io/embed-upload/21460630?color=333333` only on request, with direct itch.io fallback. The *real Unity game* has not been independently tested in this site.
 - Budgify opens a gallery of two images; it is a Java desktop program, not a browser game.
 - The **Under the hood** switcher changes heading, five architecture steps, three design notes, and destination link per project.
-- `explore-3d.html` provides optional steering controls and a direct project list when WebGL isn't supported. This 3D experiment is not independently validated on physical devices.
+- `explore-3d.html` can be driven with a keyboard or a thumb, and every project opens from the list at the bottom without driving.
 
 ## Preview before publishing
 

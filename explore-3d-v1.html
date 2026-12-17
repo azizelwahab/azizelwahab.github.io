@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aziz El Wahab — Backend City · Interactive Portfolio</title>
+<meta name="description" content="Drive through Aziz El Wahab's interactive backend development portfolio: Uptime Monitor, SafeOps, SkyCast, Budgify and PixelQuest 3D. A computer science student in Karachi.">
+<meta name="theme-color" content="#102e45"><meta property="og:title" content="Aziz El Wahab — Backend City"><meta property="og:description" content="Five projects. One interactive 3D world. Explore Aziz's developer portfolio."><meta property="og:image" content="https://azizelwahab.github.io/img/social.png"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%230a52d5'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='27' font-weight='900' fill='white' text-anchor='middle'%3EAE%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="img/figtree.woff2"><link rel="stylesheet" href="world-v1.css">
+</head>
+<body>
+<a href="#projectNavigation" class="skip">Skip interactive world to project list</a>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Aziz El Wahab, home"><span class="brandmark">AE<span class="accent">.</span></span><span class="brandwords"><strong>AZIZ EL WAHAB</strong><small>BACKEND CITY / PORTFOLIO</small></span></a>
+  <nav class="toplinks" aria-label="Main navigation"><span class="online"><span class="online-dot"></span>WORLD ONLINE</span><a href="index.html">Classic portfolio <span aria-hidden="true">↗</span></a><a href="Aziz_El_Wahab_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a><a class="contact-link" href="mailto:azizelwahab@gmail.com">LET'S TALK <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="world" class="world">
+  <canvas id="scene" aria-label="Interactive 3D city with a drivable blue rover and five project stations"></canvas>
+  <div id="noWebGL" class="fallback" hidden><h2>Explore the projects below</h2><p>This device can't display the 3D city. Every project and demonstration is still accessible from the project list.</p></div>
+  <div id="stationLayer" class="station-layer" aria-label="3D world project markers"></div>
+  <section class="intro" aria-label="Welcome to Backend City">
+    <div class="micro"><span class="micro-dot"></span> INTERACTIVE PORTFOLIO — 2026</div>
+    <h1>Backend<br><em>City<span class="period">.</span></em></h1>
+    <p class="introduce">Hey, I'm <strong>Aziz El Wahab.</strong> I build APIs, investigate failures and turn ideas into working software.</p>
+    <p class="instruction">Drive the little rover around. Every stop is a project.</p>
+    <div class="intro-actions"><button id="startDrive" class="primary-action" type="button">START EXPLORING <span aria-hidden="true">→</span></button><a class="quiet-action" href="index.html">Skip the game ↗</a></div>
+    <div class="hero-stat"><span>BASED IN <strong>KARACHI, PK</strong></span><span>STATUS <strong>OPEN TO BACKEND INTERNSHIPS</strong></span></div>
+  </section>
+  <section class="destinations" id="projectNavigation" aria-label="Explore five projects">
+    <div class="dest-heading"><span>THE DISTRICTS</span><span id="visitedCount">0 / 5 SEEN</span></div>
+    <p class="dest-sub">Choose a stop or drive there yourself.</p>
+    <div id="projectButtons" class="dest-buttons"></div>
+    <a class="browse-all" href="index.html#projects">READ ALL PROJECTS <span aria-hidden="true">↗</span></a>
+  </section>
+  <div class="world-label" aria-hidden="true">AZIZ'S<br>WORLD<span>.</span></div>
+  <div class="world-footer"><span class="coords" id="locationText">HOME BASE · 0, 0</span><div class="control-guide" aria-label="Driving controls"><span><kbd>W A S D</kbd> DRIVE</span><span><kbd>SHIFT</kbd> BOOST</span><span><kbd>E</kbd> OPEN NEARBY</span><button id="resetCar" type="button">↺ RESET</button></div></div>
+  <div class="mobile-controls" aria-label="Touch driving controls"><button data-drive="forward" aria-label="Accelerate">↑</button><button data-drive="left" aria-label="Turn left">←</button><button data-drive="back" aria-label="Reverse">↓</button><button data-drive="right" aria-label="Turn right">→</button><button id="mobileInteract" class="touch-open" aria-label="Open nearby project">OPEN</button></div>
+  <button id="nearPrompt" class="near-prompt" hidden type="button"><span id="nearText">PRESS E TO EXPLORE</span> <strong>↗</strong></button>
+</main>
+<div id="projectModal" class="modal-wrap" hidden>
+  <div class="modal-backdrop" data-dismiss="true"></div>
+  <section class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <button id="closeModal" class="close-modal" type="button" aria-label="Close project">✕</button>
+    <div class="modal-index" id="modalIndex">01 / 05 — DISTRICT</div>
+    <h2 id="modalTitle">Project</h2><div id="modalStatus" class="modal-subtitle"></div>
+    <div class="modal-image-wrap"><img id="modalImage" alt="" loading="lazy"></div>
+    <div class="modal-main"><p id="modalDescription"></p><div class="stack-row" id="modalStack"></div><div id="modalNote" class="modal-note"></div>
+    <div class="modal-actions"><button id="demoOpen" class="action-blue" type="button">OPEN INTERACTIVE DEMO</button><a id="modalSource" class="action-outline" href="https://github.com/azizelwahab" target="_blank" rel="noopener noreferrer">VIEW PROJECT ↗</a><button id="demoClose" type="button" class="action-outline" hidden>STOP DEMO ✕</button></div></div>
+    <div id="demoArea" class="demo-area" hidden><div id="demoHelp" class="demo-help"></div><div id="demoMount"></div></div>
+  </section>
+</div>
+<script src="world-v1.js" defer></script>
+</body>
+</html>
