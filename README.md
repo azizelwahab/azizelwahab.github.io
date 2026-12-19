@@ -20,7 +20,7 @@ The case studies are written in `world-src/pages/professional.py`, which writes 
 
 - The Uptime Monitor and SafeOps demos are browser simulations with sample data. SkyCast’s demo tries live weather and labels its sample data when it can’t connect.
 - PixelQuest 3D is the real early playtest, hosted on itch.io and loaded only when someone asks for it.
-- In the city, weather is simulated unless someone presses **Sync My Weather** or picks a city. Then it comes from [Open-Meteo](https://open-meteo.com/) (free for non-commercial use, CC BY 4.0, credited in the dialog). The position is rounded to about a kilometre and is never stored.
+- In the city, the light follows the visitor's clock, and the weather is live on arrival for the main city of their time zone (Asia/Karachi gives Karachi). No permission prompt: only that city's name goes to [Open-Meteo](https://open-meteo.com/) (free for non-commercial use, CC BY 4.0, credited in the dialog). **Sync My Weather** asks for the exact area; that position is rounded to about a kilometre and never stored. Visitors can switch to Default or a simulated sky, and that choice is remembered. If the service fails, the usual sky stays and nothing is made up.
 - Uptime Monitor’s alert-delivery patch is not merged. Keep that note on the site until it is.
 
 ## Look at it on your computer

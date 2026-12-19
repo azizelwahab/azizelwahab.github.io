@@ -114,7 +114,7 @@ with sync_playwright() as p:
 
     print('Time of day')
     g = page(timezone_id='Asia/Karachi'); step(g, 90); r = J(g, "(()=>{const S=city.Sky,D=s=>new Date(s);return {khi:S.clock('Asia/Karachi',D('2026-12-17T12:00Z')).text,lonW:S.clock('Europe/London',D('2026-01-15T12:00Z')).text,lonS:S.clock('Europe/London',D('2026-07-15T12:00Z')).text,nyW:S.clock('America/New_York',D('2026-03-08T06:59Z')).text,nyS:S.clock('America/New_York',D('2026-03-08T07:01Z')).text,ktm:S.clock('Asia/Kathmandu',D('2026-12-17T12:00Z')).text}})()"); ok('time zones, half hours and daylight saving', r == dict(khi='17:00', lonW='12:00', lonS='13:00', nyW='01:59', nyS='03:01', ktm='17:45'), r)
-    ok('starts from the visitor’s own clock, with no request', J(g, "city.sky.now.clock===city.Sky.clock('Asia/Karachi').text") and not meteo); r = J(g, "[[0,'night'],[368,'dawn'],[480,'morning'],[785,'afternoon'],[1030,'golden'],[1092,'sunset'],[1300,'night']].map(([m,n])=>[city.Sky.dayState(m).name,n])"); ok('each part of the day falls where it should', all(a == b for a, b in r), r)
+    ok('starts from the visitor’s own clock', J(g, "city.sky.now.clock===city.Sky.clock('Asia/Karachi').text")); r = J(g, "[[0,'night'],[368,'dawn'],[480,'morning'],[785,'afternoon'],[1030,'golden'],[1092,'sunset'],[1300,'night']].map(([m,n])=>[city.Sky.dayState(m).name,n])"); ok('each part of the day falls where it should', all(a == b for a, b in r), r)
     ok('light changes smoothly all day', J(g, "(()=>{let w=0,p=null;for(let m=0;m<1440;m+=1){const s=city.Sky.dayState(m);if(p&&s.a===p.a&&s.b===p.b)w=Math.max(w,Math.abs(s.t-p.t));p=s}return w})()") < .05)
     J(g, 'REAL(city.scene,city.camera)'); lum = {}
     g.click('#now')
@@ -129,8 +129,28 @@ with sync_playwright() as p:
     J(g, "city.sky.set('rainy');city.run(5)"); J(g, "city.teleport('pixel')"); settle(g); ok('rain follows you to the next district', J(g, 'city.live.wx.rain') > .6); J(g, SPAWN); g.keyboard.down('w'); step(g, 60); ok('driving feels the same in the rain', abs(J(g, 'city.c.v') - 9) < 4); g.keyboard.up('w')
     g.reload(); g.wait_for_function('window.city?.renderer', polling=50); ok('the choice is remembered', J(g, 'city.sky.mode') == 'rainy'); J(g, "city.sky.set('default')"); g.context.close()
 
+    print('Automatic live weather from the time zone (no permission prompt)')
+    GEO = "window.GEO=0;const G=navigator.geolocation;if(G){G.getCurrentPosition=()=>{window.GEO++};G.watchPosition=()=>{window.GEO++;return 0}}"
+    def auto(tz, answer=lambda u: wx(61, 19.6, 92, 14)):
+        c = b.new_context(viewport=dict(width=1280, height=760), timezone_id=tz); c.add_init_script(GEO); return page(keep=c, answer=answer)
+    n0 = len(meteo); g = auto('Asia/Karachi'); g.wait_for_function("city.sky.state==='ok'", polling=50); J(g, 'city.run(6)'); sent = meteo[n0:]
+    ok('Karachi time zone: live weather on arrival', g.inner_text('#nowTag') == 'Live weather' and 'Karachi' in g.inner_text('#nowText') and '20°' in g.inner_text('#nowText') and J(g, 'city.live.wx.rain') > .4, g.inner_text('#nowText'))
+    ok('no location prompt: geolocation never called', J(g, 'window.GEO') == 0)
+    ok('only the time-zone city name is looked up', any('name=Karachi' in u for u in sent) and any('latitude=24.86&' in u for u in sent), [u.split('?')[1][:40] for u in sent])
+    ok('real sunrise and sunset, and the clock of that zone', J(g, 'city.sky.now.solar') and J(g, "city.sky.now.clock===city.Sky.clock('Asia/Karachi').text"))
+    g.click('#now'); ok('the dialog explains where it came from', 'time zone' in g.inner_text('#skyNow') and g.is_checked('input[name=wx][value=local]'), g.inner_text('#skyNow')[:160])
+    ok('nothing about the place is saved', 'Karachi' not in J(g, "localStorage.getItem('sky')||''") and 'local' in J(g, "localStorage.getItem('sky')||'local'"))
+    g.check('input[name=wx][value=default]', force=True); n1 = len(meteo); g.reload(); g.wait_for_function('window.city?.renderer', polling=50); g.wait_for_timeout(400)
+    ok('picking Default turns it off and is remembered', J(g, 'city.sky.mode') == 'default' and len(meteo) == n1 and J(g, 'city.sky.wx') is None)
+    J(g, "city.sky.set('local')"); g.wait_for_function("city.sky.state==='ok'", polling=50); ok('picking Live turns it back on', J(g, 'city.sky.wx.temp') == 20); g.context.close()
+    g = auto('Asia/Karachi', answer=lambda u: 500); g.wait_for_function("city.sky.state==='error'", polling=50); J(g, 'city.run(2)')
+    ok('service down: usual sky, nothing invented', g.inner_text('#nowTag') == 'Default weather' and J(g, 'city.sky.wx') is None); g.context.close()
+    n0 = len(meteo); g = auto('America/Argentina/Ushuaia'); g.wait_for_function("city.sky.state!=='busy'", polling=50); J(g, 'city.run(2)')
+    ok('a zone city the service does not know: usual sky, no forecast request', g.inner_text('#nowTag') == 'Default weather' and not any('forecast' in u for u in meteo[n0:])); g.context.close()
+    ok('zone names: cities found, UTC-style zones skipped', J(g0 := page(go=False), "['Asia/Karachi','America/New_York','Asia/Kolkata','UTC','Etc/GMT+5','Europe/London'].map(z=>city.Sky.zoneCity(z))") == ['Karachi', 'New York', 'Kolkata', None, None, 'London']); g0.context.close()
+
     print('Real weather, with mocked answers')
-    before = len(meteo); g = page(permissions=['geolocation'], geolocation=dict(latitude=24.860812, longitude=67.010398), answer=lambda u: wx(61, 19.6, 92, 14)); step(g, 60); step(g, 1500); ok('nothing is asked or sent before you choose', len(meteo) == before and J(g, 'city.sky.wx') is None); g.click('#now'); g.click('#skySync'); g.wait_for_function("city.sky.state==='ok'", polling=50); J(g, 'city.run(6)'); u = meteo[-1]
+    before = len(meteo); g = page(permissions=['geolocation'], geolocation=dict(latitude=24.860812, longitude=67.010398), answer=lambda u: wx(61, 19.6, 92, 14), timezone_id='UTC'); step(g, 60); step(g, 1500); ok('a time zone with no city (UTC): nothing is asked or sent before you choose', len(meteo) == before and J(g, 'city.sky.wx') is None); g.click('#now'); g.click('#skySync'); g.wait_for_function("city.sky.state==='ok'", polling=50); J(g, 'city.run(6)'); u = meteo[-1]
     ok('location allowed: city matches it', g.inner_text('#nowTag') == 'Live weather' and '20°' in g.inner_text('#nowText') and 'light rain' in g.inner_text('#nowText') and J(g, 'city.live.wx.rain') > .4, g.inner_text('#nowText')); ok('only a rounded position leaves the browser', 'latitude=24.86&' in u and 'longitude=67.01&' in u, u.split('?')[1][:60]); ok('real sunrise and sunset are used', J(g, 'city.sky.now.solar'))
     st = J(g, "JSON.stringify(localStorage)+document.cookie+location.href"); ok('no place or position is stored', not any(x in st for x in ('24.8', '67.0', 'Karachi', 'Your area')), st);
     g.click('#skyClose'); g.wait_for_timeout(50); J(g, "city.teleport('budgify')"); settle(g); ok('live weather survives fast travel', J(g, 'city.sky.now.real') and J(g, 'city.near') == 'budgify')
@@ -139,7 +159,7 @@ with sync_playwright() as p:
     J(g, "window.D0=Date.now;window.SH=0;Date.now=()=>D0()+SH"); tags = []
     for k in range(6): J(g, "SH+=20*60000;city.run(11)"); g.wait_for_timeout(250); tags.append(J(g, "document.querySelector('#nowTag').textContent"))
     ok('two hours of failures: never called live, and dropped after an hour', 'Live weather' not in tags and tags[-1] == 'Default weather', tags); g.context.close()
-    g = page(); g.click('#now'); g.click('#skySync'); g.wait_for_function("city.sky.state==='error'", polling=50); ok('location refused: says so, offers a city, usual sky stays', 'type a city' in g.inner_text('#skyNote') and g.inner_text('#nowTag') == 'Default weather', g.inner_text('#skyNote'))
+    g = page(timezone_id='UTC'); g.click('#now'); g.click('#skySync'); g.wait_for_function("city.sky.state==='error'", polling=50); ok('location refused: says so, offers a city, usual sky stays', 'type a city' in g.inner_text('#skyNote') and g.inner_text('#nowTag') == 'Default weather', g.inner_text('#skyNote'))
     def city(n): g.fill('#city', n); g.click('#cityGo'); g.wait_for_function("city.sky.state!=='busy'", polling=50)
     city('Karachi'); ok('choose a city by name', 'Karachi' in g.inner_text('#nowText') and g.inner_text('#nowTag') == 'Live weather', g.inner_text('#nowText')); g.answer = lambda u: wx(3, 8, 100, 20, 'Europe/London', '2026-12-17T08:02', '2026-12-17T15:52'); city('London'); ok('two Londons: asks which', g.locator('#cityList button').count() == 2); g.click('#cityList button >> nth=0'); g.wait_for_function("city.sky.state==='ok'", polling=50); ok('uses that city’s clock', J(g, "city.sky.now.clock===city.Sky.clock('Europe/London').text"), g.inner_text('#skyNow'))
     g.check('input[name=tod][value=night]', force=True); ok('a picked time of day works on top of live weather', 'Night' in g.inner_text('#nowText') and g.inner_text('#nowTag') == 'Live weather'); city('Zzqx'); ok('unknown city: clear message, working weather stays', 'No city' in g.inner_text('#skyNote') and g.inner_text('#nowTag') == 'Live weather', g.inner_text('#skyNote'))
